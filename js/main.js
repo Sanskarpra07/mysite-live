@@ -1,4 +1,51 @@
 // =====================================================
+//  CAREER MOTION — TUNABLE CONSTANTS
+// =====================================================
+const CAREER_MOTION = {
+  FOCUS_BAND_RATIO: 0.42,
+  FOCUS_RECALC_DELAY: 120,
+  TIMELINE_CLASS: 'has-career-timeline',
+  SECTIONS: {
+    study: {
+      phaseAttr: 'data-study-phase',
+      timelineClass: 'has-study-timeline',
+      artSelector: '.career-art--study',
+      phases: [
+        { test: /higher secondary/i, value: 'plus-two' },
+        { test: /bachelor in computer applications/i, value: 'bachelor' },
+      ],
+    },
+    work: {
+      phaseAttr: 'data-work-phase',
+      timelineClass: 'has-work-timeline',
+      artSelector: '.career-art--work',
+      phases: [
+        { test: /receptionist/i, value: 'reception' },
+        { test: /content writer/i, value: 'writer' },
+      ],
+    },
+  },
+  PARALLAX: {
+    study: {
+      tiltVar: '--study-hover-tilt',
+      distanceVar: '--study-parallax-distance',
+      fallbackTilt: 5,
+      fallbackDistance: 8,
+      properties: ['person', 'book', 'icons', 'cup', 'code', 'laptop'],
+      depth: { person: 0.45, book: 0.25, icons: -0.55, cup: 0.6, code: -0.7, laptop: 0.35 },
+    },
+    work: {
+      tiltVar: '--work-hover-tilt',
+      distanceVar: '--work-parallax-distance',
+      fallbackTilt: 4,
+      fallbackDistance: 6,
+      properties: ['sheet', 'pen', 'cursor', 'tab', 'clock', 'mail'],
+      depth: { sheet: 0.2, pen: 0.5, cursor: -0.5, tab: 0.6, clock: -0.4, mail: 0.35 },
+    },
+  },
+};
+
+// =====================================================
 //  THEME TOGGLE (data-theme on <html>)
 // =====================================================
 const themeToggle = document.getElementById('theme-toggle');
@@ -258,133 +305,195 @@ sections.forEach(s => navObserver.observe(s));
 })();
 
 // =====================================================
-//  STUDY TIMELINE FOCUS + ILLUSTRATION RESPONSE
+//  CAREER TIMELINE FOCUS + ILLUSTRATION RESPONSE
 // =====================================================
 (() => {
-  const section = document.querySelector('#study');
-  const art = section && section.querySelector('.career-art--study');
-  const entries = section ? Array.from(section.querySelectorAll('.career-entry')) : [];
-  if (!section || !art || !entries.length || !('IntersectionObserver' in window)) return;
+  const setupSection = (sectionId) => {
+    const config = CAREER_MOTION.SECTIONS[sectionId];
+    const section = document.getElementById(sectionId);
+    const art = section && section.querySelector(config.artSelector);
+    const list = section && section.querySelector('.career-list');
+    const entries = section ? Array.from(section.querySelectorAll('.career-entry')) : [];
+    if (!section || !art || !list || !entries.length) return;
 
-  let observer;
-  let resizeTimer;
-  const focusedEntries = new Set();
-  const updateFocus = () => {
-    const center = window.innerHeight / 2;
-    const active = Array.from(focusedEntries)
-      .sort((a, b) => {
-        const aRect = a.getBoundingClientRect();
-        const bRect = b.getBoundingClientRect();
-        return Math.abs((aRect.top + aRect.bottom) / 2 - center)
-          - Math.abs((bRect.top + bRect.bottom) / 2 - center);
-      })[0];
-    entries.forEach(entry => entry.classList.toggle('is-current', entry === active));
-    art.classList.toggle('is-reacting', Boolean(active));
-  };
-  const observeFocusBand = () => {
-    if (observer) observer.disconnect();
-    focusedEntries.clear();
-    updateFocus();
-    const inset = Math.round(window.innerHeight * 0.42);
-    observer = new IntersectionObserver((records) => {
-      records.forEach(record => {
-        if (record.isIntersecting) focusedEntries.add(record.target);
-        else focusedEntries.delete(record.target);
-      });
+    const phaseOf = (entry) => {
+      const text = entry.textContent || '';
+      const match = config.phases.find(phase => phase.test.test(text));
+      return match ? match.value : '';
+    };
+    const recognized = entries.some(entry => phaseOf(entry));
+    art.classList.toggle(CAREER_MOTION.TIMELINE_CLASS, recognized);
+    art.classList.toggle(config.timelineClass, recognized);
+
+    let inView = true;
+    let pageHidden = Boolean(document.hidden);
+    let observer;
+    let pauseObserver;
+    let resizeTimer;
+    const focusedEntries = new Set();
+    const syncPaused = () => art.classList.toggle('is-paused', !inView || pageHidden);
+
+    const updateFocus = () => {
+      const center = window.innerHeight / 2;
+      const active = Array.from(focusedEntries)
+        .sort((a, b) => {
+          const aRect = a.getBoundingClientRect();
+          const bRect = b.getBoundingClientRect();
+          return Math.abs((aRect.top + aRect.bottom) / 2 - center)
+            - Math.abs((bRect.top + bRect.bottom) / 2 - center);
+        })[0];
+      entries.forEach(entry => entry.classList.toggle('is-current', entry === active));
+      art.classList.toggle('is-reacting', Boolean(active));
+
+      const phase = active ? phaseOf(active) : '';
+      if (phase) art.setAttribute(config.phaseAttr, phase);
+      else art.removeAttribute(config.phaseAttr);
+
+      const index = entries.indexOf(active);
+      const progress = index < 0 ? 0 : (index + 1) / entries.length;
+      list.classList.toggle('has-current', Boolean(active));
+      list.style.setProperty('--career-progress', progress.toFixed(3));
+    };
+
+    const observeFocusBand = () => {
+      if (observer) observer.disconnect();
+      focusedEntries.clear();
       updateFocus();
-    }, { rootMargin: `-${inset}px 0px -${inset}px 0px`, threshold: 0 });
-    entries.forEach(entry => observer.observe(entry));
+      if (!('IntersectionObserver' in window)) return;
+      const inset = Math.round(window.innerHeight * CAREER_MOTION.FOCUS_BAND_RATIO);
+      observer = new IntersectionObserver((records) => {
+        records.forEach(record => {
+          if (record.isIntersecting) focusedEntries.add(record.target);
+          else focusedEntries.delete(record.target);
+        });
+        updateFocus();
+      }, { rootMargin: `-${inset}px 0px -${inset}px 0px`, threshold: 0 });
+      entries.forEach(entry => observer.observe(entry));
+    };
+
+    const observeArtVisibility = () => {
+      if (!('IntersectionObserver' in window)) {
+        inView = true;
+        syncPaused();
+        return;
+      }
+      if (pauseObserver) pauseObserver.disconnect();
+      pauseObserver = new IntersectionObserver(([record]) => {
+        inView = record.isIntersecting;
+        syncPaused();
+      }, { threshold: 0 });
+      pauseObserver.observe(art);
+    };
+
+    const reobserve = () => {
+      observeFocusBand();
+      observeArtVisibility();
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      pageHidden = Boolean(document.hidden);
+      syncPaused();
+    });
+
+    reobserve();
+    syncPaused();
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(reobserve, CAREER_MOTION.FOCUS_RECALC_DELAY);
+    });
   };
 
-  observeFocusBand();
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(observeFocusBand, 120);
-  });
+  Object.keys(CAREER_MOTION.SECTIONS).forEach(setupSection);
 })();
 
 // =====================================================
-//  STUDY ARTWORK POINTER PARALLAX
+//  CAREER ARTWORK POINTER PARALLAX
 // =====================================================
 (() => {
-  const art = document.querySelector('#study .career-art--study');
-  if (!art || prefersReducedMotion.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (prefersReducedMotion.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  const styles = getComputedStyle(root);
-  const maxTilt = parseFloat(styles.getPropertyValue('--study-hover-tilt')) || 6;
-  const maxParallax = parseFloat(styles.getPropertyValue('--study-parallax-distance')) || 8;
-  const properties = [
-    '--study-tilt-x', '--study-tilt-y',
-    '--study-person-x', '--study-person-y',
-    '--study-book-x', '--study-book-y',
-    '--study-icons-x', '--study-icons-y',
-  ];
-  let pointerBounds;
-  let latestPointer;
-  let frame = 0;
+  const setupArt = (sectionId) => {
+    const config = CAREER_MOTION.PARALLAX[sectionId];
+    const art = document.querySelector(`#${sectionId} ${CAREER_MOTION.SECTIONS[sectionId].artSelector}`);
+    if (!art) return;
 
-  const reset = () => {
-    pointerBounds = null;
-    latestPointer = null;
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    art.classList.remove('is-tilting');
-    properties.forEach(property => art.style.removeProperty(property));
-  };
-  const capturePointerBounds = () => {
-    const bounds = art.getBoundingClientRect();
-    pointerBounds = {
-      left: bounds.left + window.scrollX,
-      top: bounds.top + window.scrollY,
-      right: bounds.right + window.scrollX,
-      bottom: bounds.bottom + window.scrollY,
-      width: bounds.width,
-      height: bounds.height,
+    const styles = getComputedStyle(root);
+    const maxTilt = parseFloat(styles.getPropertyValue(config.tiltVar)) || config.fallbackTilt;
+    const maxParallax = parseFloat(styles.getPropertyValue(config.distanceVar)) || config.fallbackDistance;
+    const properties = [`--${sectionId}-tilt-x`, `--${sectionId}-tilt-y`];
+    config.properties.forEach(name => {
+      properties.push(`--${sectionId}-${name}-x`, `--${sectionId}-${name}-y`);
+    });
+    let pointerBounds;
+    let latestPointer;
+    let frame = 0;
+
+    const reset = () => {
+      pointerBounds = null;
+      latestPointer = null;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      art.classList.remove('is-tilting');
+      properties.forEach(property => art.style.removeProperty(property));
     };
-  };
-  const update = () => {
-    frame = 0;
-    if (!pointerBounds || !latestPointer || prefersReducedMotion.matches) return reset();
+    const capturePointerBounds = () => {
+      const bounds = art.getBoundingClientRect();
+      pointerBounds = {
+        left: bounds.left + window.scrollX,
+        top: bounds.top + window.scrollY,
+        right: bounds.right + window.scrollX,
+        bottom: bounds.bottom + window.scrollY,
+        width: bounds.width,
+        height: bounds.height,
+      };
+    };
+    const update = () => {
+      frame = 0;
+      if (!pointerBounds || !latestPointer || prefersReducedMotion.matches) return reset();
 
-    const x = Math.max(-1, Math.min(1, ((latestPointer.x - pointerBounds.left) / pointerBounds.width - 0.5) * 2));
-    const y = Math.max(-1, Math.min(1, ((latestPointer.y - pointerBounds.top) / pointerBounds.height - 0.5) * 2));
-    const magnitude = Math.hypot(x, y) || 1;
-    const scale = Math.min(1, 1 / magnitude);
-    const parallaxX = x * maxParallax;
-    const parallaxY = y * maxParallax;
+      const x = Math.max(-1, Math.min(1, ((latestPointer.x - pointerBounds.left) / pointerBounds.width - 0.5) * 2));
+      const y = Math.max(-1, Math.min(1, ((latestPointer.y - pointerBounds.top) / pointerBounds.height - 0.5) * 2));
+      const magnitude = Math.hypot(x, y) || 1;
+      const scale = Math.min(1, 1 / magnitude);
+      const parallaxX = x * maxParallax;
+      const parallaxY = y * maxParallax;
 
-    art.style.setProperty('--study-tilt-x', `${(-y * maxTilt * scale).toFixed(2)}deg`);
-    art.style.setProperty('--study-tilt-y', `${(x * maxTilt * scale).toFixed(2)}deg`);
-    art.style.setProperty('--study-person-x', `${(parallaxX * 0.45).toFixed(2)}px`);
-    art.style.setProperty('--study-person-y', `${(parallaxY * 0.45).toFixed(2)}px`);
-    art.style.setProperty('--study-book-x', `${(parallaxX * 0.25).toFixed(2)}px`);
-    art.style.setProperty('--study-book-y', `${(parallaxY * 0.25).toFixed(2)}px`);
-    art.style.setProperty('--study-icons-x', `${(-parallaxX * 0.55).toFixed(2)}px`);
-    art.style.setProperty('--study-icons-y', `${(-parallaxY * 0.55).toFixed(2)}px`);
-    art.classList.add('is-tilting');
-  };
-  const onPointerMove = (event) => {
-    if (!pointerBounds) {
-      if (!art.contains(event.target)) return;
-      capturePointerBounds();
-    }
-    const x = event.clientX + window.scrollX;
-    const y = event.clientY + window.scrollY;
-    if (x < pointerBounds.left || x > pointerBounds.right || y < pointerBounds.top || y > pointerBounds.bottom) {
-      reset();
-      return;
-    }
-    latestPointer = { x, y };
-    if (!frame) frame = requestAnimationFrame(update);
+      const setParallax = (name, offsetX, offsetY) => {
+        art.style.setProperty(`--${sectionId}-${name}-x`, `${offsetX.toFixed(2)}px`);
+        art.style.setProperty(`--${sectionId}-${name}-y`, `${offsetY.toFixed(2)}px`);
+      };
+      art.style.setProperty(`--${sectionId}-tilt-x`, `${(-y * maxTilt * scale).toFixed(2)}deg`);
+      art.style.setProperty(`--${sectionId}-tilt-y`, `${(x * maxTilt * scale).toFixed(2)}deg`);
+      config.properties.forEach(name => {
+        setParallax(name, parallaxX * config.depth[name], parallaxY * config.depth[name]);
+      });
+      art.classList.add('is-tilting');
+    };
+    const onPointerMove = (event) => {
+      if (!pointerBounds) {
+        if (!art.contains(event.target)) return;
+        capturePointerBounds();
+      }
+      const x = event.clientX + window.scrollX;
+      const y = event.clientY + window.scrollY;
+      if (x < pointerBounds.left || x > pointerBounds.right || y < pointerBounds.top || y > pointerBounds.bottom) {
+        reset();
+        return;
+      }
+      latestPointer = { x, y };
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    art.addEventListener('pointerenter', capturePointerBounds);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('resize', reset);
+    window.addEventListener('blur', reset);
+    prefersReducedMotion.addEventListener?.('change', () => {
+      if (prefersReducedMotion.matches) reset();
+    });
   };
 
-  art.addEventListener('pointerenter', capturePointerBounds);
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('resize', reset);
-  window.addEventListener('blur', reset);
-  prefersReducedMotion.addEventListener?.('change', () => {
-    if (prefersReducedMotion.matches) reset();
-  });
+  Object.keys(CAREER_MOTION.PARALLAX).forEach(setupArt);
 })();
 
 // =====================================================

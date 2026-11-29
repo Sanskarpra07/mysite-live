@@ -42,7 +42,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 720px) 280px, 320px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/home-editorial.css?v=25" />
+    <link rel="stylesheet" href="css/home-editorial.css?v=27" />
     <noscript>
       <style>
         @media (max-width: 980px) {
@@ -347,13 +347,13 @@
         <div class="section-head" data-reveal><span class="section-index">02</span><div><h2 id="experience-heading" class="section-title">Experience</h2><p class="eyebrow section-kicker">Where I’ve contributed</p></div></div>
         <div class="career-layout career-layout--work">
           <div class="career-list" data-reveal aria-label="Work experience">
-            <article class="career-entry" data-reveal>
+            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
               <div class="career-entry-meta"><span class="career-entry-no">01</span><span class="career-entry-kind">Work</span><span class="career-entry-date">Aug — Nov 2023</span></div>
               <h3>Receptionist</h3>
               <p class="career-entry-place">Swornim Multipurpose Co-operative</p>
               <ul><li>Managed front-desk service and daily visitor communication.</li><li>Kept office operations running smoothly behind the scenes.</li></ul>
             </article>
-            <article class="career-entry" data-reveal>
+            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
               <div class="career-entry-meta"><span class="career-entry-no">02</span><span class="career-entry-kind">Work</span><span class="career-entry-date">Aug 2024 — Present</span></div>
               <h3>Content Writer</h3>
               <p class="career-entry-place">Longtail E-Media</p>
@@ -362,18 +362,59 @@
           </div>
           <figure class="career-art career-art--work" data-reveal aria-hidden="true">
             <svg viewBox="0 0 420 340" focusable="false">
-              <circle class="career-art__halo" cx="210" cy="170" r="127" />
-              <ellipse class="career-art__orbit" cx="210" cy="170" rx="157" ry="78" transform="rotate(-27 210 170)" />
-              <circle class="career-art__orbit-dot" cx="210" cy="92" r="5" />
-              <rect class="career-art__sheet" x="112" y="46" width="196" height="245" rx="17" />
-              <circle class="career-art__badge" cx="145" cy="79" r="10" />
-              <path class="career-art__rule" d="M166 79h84" />
-              <path class="career-art__rule career-art__rule--short" d="M136 116h143M136 137h117M136 158h133" />
-              <path class="career-art__draw" d="M137 197c25-25 43 23 67-1s42-20 66-4" />
-              <path class="career-art__rule career-art__rule--short" d="M137 231h92M137 252h124" />
-              <path class="career-art__pen" d="m268 219 27-44 12 8-27 44-15 8z" />
-              <path class="career-art__pen-tip" d="m265 235 15-8-12-8z" />
-              <circle class="career-art__cursor" cx="279" cy="116" r="4" />
+              <g id="work-halo" class="work-halo-layer">
+                <circle class="career-art__halo work-circle" cx="210" cy="170" r="127" />
+                <g class="work-orbit">
+                  <ellipse class="career-art__orbit" cx="210" cy="170" rx="157" ry="78" transform="rotate(-27 210 170)" />
+                  <circle class="career-art__orbit-dot" cx="210" cy="92" r="5" />
+                </g>
+              </g>
+              <g class="work-decor work-decor--a"><path class="career-art__spark" d="M94 96v14m-7-7h14" /></g>
+              <g class="work-decor work-decor--b"><path class="career-art__spark career-art__spark--small" d="M318 118v12m-6-6h12" /></g>
+              <g id="work-sheet" class="work-sheet">
+                <rect class="career-art__sheet" x="112" y="46" width="196" height="245" rx="17" />
+                <g class="work-sheet__top">
+                  <circle class="career-art__badge" cx="145" cy="79" r="10" />
+                  <path class="career-art__rule" d="M166 79h84" />
+                </g>
+                <g class="work-lines work-lines--top">
+                  <path class="career-art__rule career-art__rule--short" d="M136 116h143M136 137h117M136 158h133" />
+                </g>
+                <g id="work-signature" class="work-signature">
+                  <path class="career-art__draw" d="M137 197c25-25 43 23 67-1s42-20 66-4" />
+                </g>
+                <g class="work-lines work-lines--bottom">
+                  <path class="career-art__rule career-art__rule--short" d="M137 231h92M137 252h124" />
+                </g>
+              </g>
+              <g id="work-pen" class="work-pen">
+                <g class="work-pen__float">
+                  <path class="career-art__pen" d="m268 219 27-44 12 8-27 44-15 8z" />
+                  <path class="career-art__pen-tip" d="m265 235 15-8-12-8z" />
+                </g>
+              </g>
+              <g id="work-cursor" class="work-cursor">
+                <circle class="career-art__cursor" cx="279" cy="116" r="4" />
+              </g>
+              <g id="work-props" class="work-props">
+                <g class="work-prop work-prop--tab">
+                  <rect class="work-tab__body" x="85" y="86" width="46" height="30" rx="7" />
+                  <path class="work-tab__line" d="M95 97h26m-26 8h16" />
+                </g>
+                <g class="work-prop work-prop--clock">
+                  <circle class="work-clock__face" cx="333" cy="248" r="16" />
+                  <path class="work-clock__hand" d="M333 248v-9m0 9 7 4" />
+                </g>
+                <g class="work-prop work-prop--mail">
+                  <rect class="work-mail__body" x="83" y="244" width="40" height="27" rx="4" />
+                  <path class="work-mail__fold" d="m83 247 20 15 20-15" />
+                </g>
+              </g>
+              <g class="work-focus-icons">
+                <path d="M96 176v12m-6-6h12" />
+                <circle cx="324" cy="96" r="3" />
+                <path d="M324 204v8m-4-4h8" />
+              </g>
             </svg>
           </figure>
         </div>
@@ -385,55 +426,88 @@
         <div class="career-layout career-layout--study">
           <figure class="career-art career-art--study" data-reveal aria-hidden="true">
             <svg viewBox="0 0 420 340" focusable="false">
-              <circle class="career-art__halo study-circle" cx="210" cy="166" r="126" />
-              <path class="career-art__orbit" d="M68 174c18-93 111-143 210-116 43 12 73 37 88 71" />
-              <circle class="career-art__orbit-dot" cx="366" cy="129" r="5" />
-              <path class="career-art__spark" d="M94 111v16m-8-8h16" />
-              <path class="career-art__spark career-art__spark--small" d="M319 207v12m-6-6h12" />
+              <g id="study-circle" class="study-circle-layer">
+                <circle class="career-art__halo study-circle" cx="210" cy="166" r="126" />
+                <circle class="career-art__halo study-circle study-circle--inner" cx="210" cy="166" r="103" />
+                <g class="study-orbit">
+                  <path class="career-art__orbit" d="M68 174c18-93 111-143 210-116 43 12 73 37 88 71" />
+                  <circle class="career-art__orbit-dot" cx="366" cy="129" r="5" />
+                </g>
+              </g>
+              <g class="study-decor study-decor--a"><path class="career-art__spark" d="M94 111v16m-8-8h16" /></g>
+              <g class="study-decor study-decor--b"><path class="career-art__spark career-art__spark--small" d="M319 207v12m-6-6h12" /></g>
+              <g class="study-decor study-decor--c"><circle class="career-art__spark career-art__spark--dot" cx="117" cy="162" r="3" /></g>
+              <g class="study-decor study-decor--d"><circle class="career-art__spark career-art__spark--dot" cx="302" cy="111" r="3" /></g>
               <path class="career-art__desk" d="M77 259h266" />
               <g class="study-person">
                 <g class="study-person__float">
-                  <g class="study-head">
-                    <path class="study-person__hair" d="M184 96c-8-28 8-47 29-47 24 0 38 20 30 48-5-10-11-17-20-21-10 11-23 17-39 20z" />
+                  <g id="study-head" class="study-head">
+                    <path class="study-person__hair" d="M183 97c-9-29 8-49 30-49 25 0 39 21 31 50-5-11-12-18-21-22-11 12-24 18-40 21z" />
+                    <path class="study-person__hair-highlight" d="M192 73c7-13 22-18 35-9" />
                     <circle class="study-person__skin" cx="209" cy="91" r="23" />
-                    <path class="study-person__fringe" d="M186 83c4-20 17-30 31-28 12 2 20 10 24 23-12-2-22-9-28-16-7 9-16 16-27 21z" />
+                    <path class="study-person__fringe" d="M185 83c4-21 18-31 32-29 12 2 20 10 24 23-12-2-22-9-28-16-7 9-16 16-28 22z" />
+                    <path class="study-person__chin-shadow" d="M197 112c7 6 17 6 24 0" />
                     <circle class="study-person__glasses" cx="200" cy="94" r="6" />
                     <circle class="study-person__glasses" cx="217" cy="94" r="6" />
                     <path class="study-person__glasses-bridge" d="M206 94h5" />
-                    <g class="study-eyes">
+                    <g id="study-eyes" class="study-eyes">
                       <circle class="study-person__eye" cx="200" cy="94" r="1.5" />
                       <circle class="study-person__eye" cx="217" cy="94" r="1.5" />
                     </g>
                     <path class="study-person__feature" d="m209 97-2 7 3 1m-5 4c3 2 6 2 9 0" />
+                    <path class="study-glint" d="m193 87 7-7" />
                   </g>
-                  <path class="study-person__neck" d="M199 111h21v20h-21z" />
-                  <path class="study-person__shirt" d="M179 137c8-10 18-15 30-15 13 0 24 5 32 15l13 64h-101z" />
-                  <path class="study-person__collar" d="m197 127 12 12 12-12" />
-                  <path class="study-person__pocket" d="M229 155v16h13v-16" />
-                  <path class="study-person__arm" d="M179 145c-16 11-19 28-8 43l14 19" />
-                  <path class="study-person__arm" d="M241 145c16 11 19 28 8 43l-14 19" />
+                  <path class="study-person__neck" d="M199 111h21v21h-21z" />
+                  <path class="study-person__shirt" d="M176 140c10-12 21-18 34-18s25 6 34 18l14 61h-96z" />
+                  <path class="study-person__shirt-shade" d="M210 122c12 0 22 6 30 18l14 61h-44z" />
+                  <path class="study-person__collar" d="m197 127 12 13 12-13" />
+                  <path class="study-person__pocket" d="M229 156v16h13v-16" />
+                  <g id="study-arms" class="study-arms">
+                    <path class="study-person__arm" d="M178 145c-17 11-20 29-9 44l15 20" />
+                    <path class="study-person__arm" d="M242 145c17 11 20 29 9 44l-15 20" />
+                  </g>
                 </g>
               </g>
               <path class="study-book__glow" d="M108 204c36-14 71-10 102 8 31-18 66-22 102-8v62c-36-14-71-10-102 8-31-18-66-22-102-8z" />
-              <g class="study-book">
+              <g id="study-book" class="study-book">
                 <path class="study-book__page" d="M113 206c36-12 68-9 97 9v49c-31-18-64-21-97-9z" />
-                <path class="study-book__page study-book__page--right" d="M307 206c-36-12-68-9-97 9v49c31-18 64-21 97-9z" />
+                <g class="study-page-right-fan">
+                  <path id="study-page-right" class="study-book__page study-book__page--right" d="M307 206c-36-12-68-9-97 9v49c31-18 64-21 97-9z" />
+                </g>
                 <path class="study-book__line study-book__line--left" d="M130 221c23-6 44-4 63 5m-61 8c21-5 41-3 59 6" />
                 <path class="study-book__line study-book__line--right" d="M288 221c-22-6-43-4-62 5m60 8c-21-5-41-3-59 6" />
                 <path class="study-book__spine" d="M210 215v49" />
               </g>
               <g class="study-hands">
-                <path class="study-person__hand" d="M185 205c-6-2-12 0-13 5-1 4 4 7 11 9l9 2c4 1 7-1 6-5-1-4-6-8-13-11z" />
-                <path class="study-person__hand" d="M235 205c6-2 12 0 13 5 1 4-4 7-11 9l-9 2c-4 1-7-1-6-5 1-4 6-8 13-11z" />
-                <path class="study-person__hand-detail" d="m176 211 9 4m-7 1 8 4m58-9-9 4m7 1-8 4" />
+                <path class="study-person__hand" d="M184 204c-7-2-13 0-14 5-1 5 4 8 12 10l10 2c4 1 8-1 7-5-1-4-7-9-15-12z" />
+                <path class="study-person__hand" d="M236 204c7-2 13 0 14 5 1 5-4 8-12 10l-10 2c-4 1-8-1-7-5 1-4 7-9 15-12z" />
+                <path class="study-person__hand-detail" d="m174 211 9 4m-7 2 8 4m62-10-9 4m7 2-8 4" />
+              </g>
+              <g id="study-props" class="study-props">
+                <g class="study-prop study-prop--cup">
+                  <path class="study-cup__steam" d="M83 221c-4-5 3-8 0-14" />
+                  <path class="study-cup__steam study-cup__steam--2" d="M92 219c-4-5 3-8 0-14" />
+                  <path class="study-cup__body" d="M71 230h29v18c0 7-5 12-12 12H83c-7 0-12-5-12-12z" />
+                  <path class="study-cup__handle" d="M100 235c8 0 10 10 2 13" />
+                  <path class="study-cup__rim" d="M71 230h29" />
+                </g>
+                <g class="study-prop study-prop--code">
+                  <g class="study-code-float">
+                    <circle class="study-code-badge" cx="335" cy="164" r="19" />
+                    <text class="study-code-icon" x="335" y="168" text-anchor="middle">&lt;/&gt;</text>
+                  </g>
+                </g>
+                <g class="study-prop study-prop--laptop">
+                  <path class="study-laptop__screen" d="M326 190h36v23h-36z" />
+                  <path class="study-laptop__mark" d="M337 201h14" />
+                  <path class="study-laptop__base" d="M321 213h46l4 6h-54z" />
+                </g>
               </g>
               <g class="study-focus-icons">
                 <path d="M98 190v12m-6-6h12" />
                 <circle cx="318" cy="187" r="3" />
                 <path d="M309 199v8m-4-4h8" />
               </g>
-              <circle class="career-art__spark career-art__spark--dot" cx="117" cy="162" r="3" />
-              <circle class="career-art__spark career-art__spark--dot" cx="302" cy="111" r="3" />
             </svg>
           </figure>
           <div class="career-list" data-reveal aria-label="Education">
@@ -623,7 +697,7 @@
 
     <button id="back-to-top" class="back-top" aria-label="Back to top">↑</button>
 
-    <script src="js/main.js?v=22" defer></script>
+    <script src="js/main.js?v=24" defer></script>
     <script src="js/analytics.js" defer></script>
     <script data-goatcounter="https://sanskar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
