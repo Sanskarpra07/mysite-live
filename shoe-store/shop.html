@@ -42,7 +42,7 @@
                 <img src="assets/img/megafoot.jpg" alt="MegaFoot" class="navbar-logo" width="118" height="44"></a>
 
             <!-- Mobile toggler -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -76,21 +76,21 @@
     
 <!-- ======== Page Header & Filters ======== -->
 <div class="container py-5">
-    <h2 class="section-title">Shop Our Collection</h2>
+    <h1 class="section-title">Shop Our Collection</h1>
 
     <!-- Search & Filters -->
     <div class="row g-3 mb-4">
         <div class="col-md-4">
-            <form method="GET" action="shop.html">
+            <form id="catalog-search" data-catalog-filter>
                 <div class="input-group">
-                    <input type="text" name="search" class="form-control" placeholder="Search shoes..."
-                           value="">
-                    <button class="btn btn-dark" type="submit"><i class="bi bi-search"></i></button>
+                    <input id="catalog-query" type="search" class="form-control" placeholder="Search shoes..."
+                           aria-label="Search shoes">
+                    <button class="btn btn-dark" type="submit" aria-label="Search catalogue"><i class="bi bi-search" aria-hidden="true"></i></button>
                 </div>
             </form>
         </div>
         <div class="col-md-3">
-            <select class="form-select" onchange="window.location='shop.html'+this.value">
+            <select id="category-filter" class="form-select" aria-label="Filter by category">
                 <option value="">All Categories</option>
                                     <option value="Boots" >
                         Boots                    </option>
@@ -105,7 +105,7 @@
                             </select>
         </div>
         <div class="col-md-3">
-            <select class="form-select" onchange="window.location='shop.html'+this.value">
+            <select id="brand-filter" class="form-select" aria-label="Filter by brand">
                 <option value="">All Brands</option>
                                     <option value="Adidas" >
                         Adidas                    </option>
@@ -120,49 +120,26 @@
                             </select>
         </div>
         <div class="col-md-2">
-            <a href="shop.html" class="btn btn-outline-secondary w-100">Clear Filters</a>
+            <a id="clear-filters" href="shop.html" class="btn btn-outline-secondary w-100">Clear Filters</a>
         </div>
     </div>
 
+    <p id="filter-results" class="small text-muted mb-3" role="status" aria-live="polite"></p>
     
     <!-- ======== Products Grid ======== -->
-    <div class="row g-4">
+    <div id="product-grid" class="row g-4">
                 <div class="col-md-6 col-lg-3">
             <div class="card product-card shadow-sm">
-                                    <div class="card-img-top img-placeholder"><i class="bi bi-basket text-muted" style="font-size:4rem;"></i></div>
-                                <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <span class="badge badge-brand align-self-start">Puma</span>
-                                                                                <span class="badge bg-danger">-99%</span>
-                                            </div>
-                    <h6 class="card-title fw-bold mb-1">test</h6>
-                    <small class="text-muted">Boots</small>
-                                            <small class="text-muted mt-1"><i class="bi bi-palette me-1"></i>Black</small>
-                                        <div class="mt-2">
-                                                    <span class="price">NPR 55.00</span>
-                            <span class="old-price ms-2">NPR 4,514.00</span>
-                                            </div>
-                    <div class="mt-2 mb-3">
-                                                    <span class="badge bg-success stock-badge">In Stock (74)</span>
-                                            </div>
-                    <a href="product-13.html" class="btn btn-accent btn-sm w-100 mt-auto add-to-cart">View Details</a>
-                </div>
-            </div>
-        </div>
-                <div class="col-md-6 col-lg-3">
-            <div class="card product-card shadow-sm">
-                                    <div class="card-img-top img-placeholder"><i class="bi bi-basket text-muted" style="font-size:4rem;"></i></div>
+                                    <img src="assets/img/nike_air_max_270.jpg" class="card-img-top" alt="Nike Air Max 270 running shoes" loading="lazy">
                                 <div class="card-body d-flex flex-column">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <span class="badge badge-brand align-self-start">Nike</span>
-                                                                                <span class="badge bg-danger">-0%</span>
                                             </div>
                     <h6 class="card-title fw-bold mb-1">Nike Air Max 270</h6>
                     <small class="text-muted">Running</small>
                                             <small class="text-muted mt-1"><i class="bi bi-palette me-1"></i>Black</small>
                                         <div class="mt-2">
                                                     <span class="price">NPR 1.00</span>
-                            <span class="old-price ms-2">NPR 1.00</span>
                                             </div>
                     <div class="mt-2 mb-3">
                                                     <span class="badge bg-success stock-badge">In Stock (41)</span>
@@ -474,7 +451,47 @@
     var h=a.getAttribute('href')||'';
     if(/\.php([?#]|$)/.test(h)){e.preventDefault();toast(MSG);}
   },true);
-  document.addEventListener('submit',function(e){e.preventDefault();toast(MSG);},true);
+  var searchForm=document.getElementById('catalog-search');
+  var query=document.getElementById('catalog-query');
+  var category=document.getElementById('category-filter');
+  var brand=document.getElementById('brand-filter');
+  var results=document.getElementById('filter-results');
+  var cards=Array.from(document.querySelectorAll('#product-grid > .col-md-6'));
+  function applyFilters(){
+    var term=query.value.trim().toLocaleLowerCase();
+    var selectedCategory=category.value.toLocaleLowerCase();
+    var selectedBrand=brand.value.toLocaleLowerCase();
+    var visible=0;
+    cards.forEach(function(column){
+      var card=column.querySelector('.card');
+      var cardBrand=card.querySelector('.badge-brand');
+      var cardCategory=card.querySelector('.card-title + small');
+      var matches=(!term||card.textContent.toLocaleLowerCase().includes(term))
+        &&(!selectedCategory||cardCategory.textContent.trim().toLocaleLowerCase()===selectedCategory)
+        &&(!selectedBrand||cardBrand.textContent.trim().toLocaleLowerCase()===selectedBrand);
+      column.hidden=!matches;
+      if(matches)visible++;
+    });
+    results.textContent=visible
+      ?'Showing '+visible+' of '+cards.length+' shoes.'
+      :'No shoes match those filters.';
+  }
+  searchForm.addEventListener('submit',function(e){e.preventDefault();applyFilters();});
+  query.addEventListener('input',applyFilters);
+  category.addEventListener('change',applyFilters);
+  brand.addEventListener('change',applyFilters);
+  document.getElementById('clear-filters').addEventListener('click',function(e){
+    e.preventDefault();
+    searchForm.reset();
+    category.value='';
+    brand.value='';
+    applyFilters();
+  });
+  applyFilters();
+  document.addEventListener('submit',function(e){
+    if(e.target.matches('[data-catalog-filter]'))return;
+    e.preventDefault();toast(MSG);
+  },true);
 })();
 </script>
 <style>

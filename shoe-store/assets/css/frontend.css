@@ -507,6 +507,23 @@ section.py-5.bg-light {
     }
 }
 
+@media (max-width: 575.98px) {
+    .row.g-5 {
+        --bs-gutter-x: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
 /* Icon SVGs (replacing Font Awesome) */
 .icon{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;display:inline-block;flex-shrink:0;overflow:visible}
 .icon-spin{animation:icon-spin 1s linear infinite}

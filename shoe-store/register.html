@@ -36,7 +36,7 @@
                 <img src="assets/img/megafoot.jpg" alt="MegaFoot" class="navbar-logo" width="118" height="44"></a>
 
             <!-- Mobile toggler -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -70,6 +70,7 @@
     
 <!-- ======== PAGE CONTENT ======== -->
 <div class="container py-5">
+    <h1 class="visually-hidden">Create Account</h1>
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
             <div class="card shadow-sm border-0 rounded-3">
@@ -81,27 +82,27 @@
                     <!-- ======== REGISTER FORM ======== -->
                     <form method="POST" action="register.html">
                         <div class="mb-3">
-                            <label class="form-label fw-semibold small">Full Name <span class="text-danger">*</span></label>
-                            <input type="text" name="full_name" class="form-control" required
+                            <label for="register-name" class="form-label fw-semibold small">Full Name <span class="text-danger">*</span></label>
+                            <input id="register-name" type="text" name="full_name" class="form-control" required
                                    value="">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold small">Email <span class="text-danger">*</span></label>
-                            <input type="email" name="email" class="form-control" required
+                            <label for="register-email" class="form-label fw-semibold small">Email <span class="text-danger">*</span></label>
+                            <input id="register-email" type="email" name="email" class="form-control" required
                                    value="">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold small">Phone</label>
-                            <input type="text" name="phone" class="form-control"
+                            <label for="register-phone" class="form-label fw-semibold small">Phone</label>
+                            <input id="register-phone" type="text" name="phone" class="form-control"
                                    value="">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold small">Password <span class="text-danger">*</span></label>
-                            <input type="password" name="password" class="form-control" required minlength="6">
+                            <label for="register-password" class="form-label fw-semibold small">Password <span class="text-danger">*</span></label>
+                            <input id="register-password" type="password" name="password" class="form-control" required minlength="6">
                         </div>
                         <div class="mb-4">
-                            <label class="form-label fw-semibold small">Confirm Password <span class="text-danger">*</span></label>
-                            <input type="password" name="confirm_password" class="form-control" required minlength="6">
+                            <label for="register-confirm-password" class="form-label fw-semibold small">Confirm Password <span class="text-danger">*</span></label>
+                            <input id="register-confirm-password" type="password" name="confirm_password" class="form-control" required minlength="6">
                         </div>
                         <button type="submit" class="btn btn-accent w-100">
                             <i class="bi bi-envelope-check me-1"></i>Register & Get OTP
