@@ -1,7 +1,7 @@
 // =====================================================
-//  CAREER MOTION — TUNABLE CONSTANTS
+//  EDITORIAL MOTION — TUNABLE CONSTANTS
 // =====================================================
-const CAREER_MOTION = {
+const EDITORIAL_MOTION = {
   FOCUS_BAND_RATIO: 0.42,
   FOCUS_RECALC_DELAY: 120,
   TIMELINE_CLASS: 'has-career-timeline',
@@ -43,6 +43,44 @@ const CAREER_MOTION = {
       depth: { sheet: 0.2, pen: 0.5, cursor: -0.5, tab: 0.6, clock: -0.4, mail: 0.35 },
     },
   },
+  HERO: {
+    lineDurationVar: '--hero-line-duration',
+    lineStaggerVar: '--hero-line-stagger',
+    lineDistanceVar: '--hero-line-distance',
+    portraitDurationVar: '--hero-portrait-duration',
+    portraitDelayVar: '--hero-portrait-delay',
+    fallbackLineDuration: 900,
+    fallbackLineStagger: 110,
+    fallbackLineDistance: 36,
+    fallbackPortraitDuration: 1050,
+    fallbackPortraitDelay: 260,
+  },
+  ON_DESK: {
+    enterDurationVar: '--desk-note-enter-duration',
+    exitDurationVar: '--desk-note-exit-duration',
+    intervalVar: '--desk-note-interval',
+    fallbackEnterDuration: 380,
+    fallbackExitDuration: 240,
+    fallbackInterval: 5200,
+  },
+  ABOUT: {
+    countDurationVar: '--about-count-duration',
+    fallbackCountDuration: 1400,
+  },
+  SKILLS: {
+    fillDurationVar: '--skill-fill-duration',
+    fillStaggerVar: '--skill-fill-stagger',
+    fallbackFillDuration: 1100,
+    fallbackFillStagger: 90,
+  },
+  CAROUSEL: {
+    autoplayVar: '--carousel-autoplay',
+    fallbackAutoplay: 4000,
+  },
+  LOCAL_TIME: {
+    intervalVar: '--local-time-interval',
+    fallbackInterval: 30000,
+  },
 };
 
 // =====================================================
@@ -54,6 +92,10 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 const root = document.documentElement;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const scrollBehavior = () => (prefersReducedMotion.matches ? 'auto' : 'smooth');
+const motionValue = (name, fallback) => {
+  const value = parseFloat(getComputedStyle(root).getPropertyValue(name));
+  return Number.isFinite(value) ? value : fallback;
+};
 
 const applyTheme = (theme) => {
   root.setAttribute('data-theme', theme);
@@ -232,18 +274,36 @@ sections.forEach(s => navObserver.observe(s));
   );
 
   // If the load intro is running, let it hand off to the hero reveal.
+  const hero = EDITORIAL_MOTION.HERO;
+  const lineDuration = motionValue(hero.lineDurationVar, hero.fallbackLineDuration);
+  const lineStagger = motionValue(hero.lineStaggerVar, hero.fallbackLineStagger);
+  const lineDistance = motionValue(hero.lineDistanceVar, hero.fallbackLineDistance);
+  const portraitDuration = motionValue(hero.portraitDurationVar, hero.fallbackPortraitDuration);
+  const portraitDelay = motionValue(hero.portraitDelayVar, hero.fallbackPortraitDelay);
   const introActive = document.documentElement.classList.contains('intro-pending');
   let heroPlayed = false;
   const playHero = () => {
     if (heroPlayed) return;
     heroPlayed = true;
-    document.querySelectorAll('[data-hero-anim]').forEach((el, i) => rise(el, i * 110, 36));
+    document.querySelectorAll('[data-hero-anim]').forEach((el, i) => {
+      if (el.classList.contains('hero-title__line')) {
+        el.animate(
+          [
+            { opacity: 0, clipPath: 'inset(0 0 100% 0)', transform: `translateY(${lineDistance}px)` },
+            { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'translateY(0)' },
+          ],
+          { duration: lineDuration, delay: i * lineStagger, easing: ease, fill: 'backwards' }
+        );
+        return;
+      }
+      rise(el, i * lineStagger, lineDistance);
+    });
     document.querySelectorAll('#home [data-portrait]').forEach((el, i) => el.animate(
       [
         { opacity: 0, clipPath: 'inset(0 0 100% 0)' },
         { opacity: 1, clipPath: 'inset(0 0 0 0)' },
       ],
-      { duration: 1050, delay: 260 + i * 110, easing: ease, fill: 'backwards' }
+      { duration: portraitDuration, delay: portraitDelay + i * lineStagger, easing: ease, fill: 'backwards' }
     ));
   };
 
@@ -305,11 +365,46 @@ sections.forEach(s => navObserver.observe(s));
 })();
 
 // =====================================================
+//  AMBIENT LOOPS — PAUSE OFF-SCREEN OR WHEN THE TAB IS HIDDEN
+// =====================================================
+(() => {
+  const hero = document.getElementById('home');
+  const ticker = document.querySelector('.ticker');
+  const learning = document.querySelector('.learning');
+  const targets = [hero, ticker, learning].filter(Boolean);
+  if (!targets.length) return;
+
+  const state = new Map(targets.map(target => [target, { inView: true }]));
+  let pageHidden = Boolean(document.hidden);
+  const sync = () => targets.forEach(target => {
+    const item = state.get(target);
+    target.classList.toggle('is-paused', !item.inView || pageHidden);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const item = state.get(entry.target);
+        if (item) item.inView = entry.isIntersecting;
+      });
+      sync();
+    }, { threshold: 0 });
+    targets.forEach(target => observer.observe(target));
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    pageHidden = Boolean(document.hidden);
+    sync();
+  });
+  sync();
+})();
+
+// =====================================================
 //  CAREER TIMELINE FOCUS + ILLUSTRATION RESPONSE
 // =====================================================
 (() => {
   const setupSection = (sectionId) => {
-    const config = CAREER_MOTION.SECTIONS[sectionId];
+    const config = EDITORIAL_MOTION.SECTIONS[sectionId];
     const section = document.getElementById(sectionId);
     const art = section && section.querySelector(config.artSelector);
     const list = section && section.querySelector('.career-list');
@@ -322,7 +417,7 @@ sections.forEach(s => navObserver.observe(s));
       return match ? match.value : '';
     };
     const recognized = entries.some(entry => phaseOf(entry));
-    art.classList.toggle(CAREER_MOTION.TIMELINE_CLASS, recognized);
+    art.classList.toggle(EDITORIAL_MOTION.TIMELINE_CLASS, recognized);
     art.classList.toggle(config.timelineClass, recognized);
 
     let inView = true;
@@ -360,7 +455,7 @@ sections.forEach(s => navObserver.observe(s));
       focusedEntries.clear();
       updateFocus();
       if (!('IntersectionObserver' in window)) return;
-      const inset = Math.round(window.innerHeight * CAREER_MOTION.FOCUS_BAND_RATIO);
+      const inset = Math.round(window.innerHeight * EDITORIAL_MOTION.FOCUS_BAND_RATIO);
       observer = new IntersectionObserver((records) => {
         records.forEach(record => {
           if (record.isIntersecting) focusedEntries.add(record.target);
@@ -399,11 +494,11 @@ sections.forEach(s => navObserver.observe(s));
     syncPaused();
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(reobserve, CAREER_MOTION.FOCUS_RECALC_DELAY);
+      resizeTimer = setTimeout(reobserve, EDITORIAL_MOTION.FOCUS_RECALC_DELAY);
     });
   };
 
-  Object.keys(CAREER_MOTION.SECTIONS).forEach(setupSection);
+  Object.keys(EDITORIAL_MOTION.SECTIONS).forEach(setupSection);
 })();
 
 // =====================================================
@@ -413,8 +508,8 @@ sections.forEach(s => navObserver.observe(s));
   if (prefersReducedMotion.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   const setupArt = (sectionId) => {
-    const config = CAREER_MOTION.PARALLAX[sectionId];
-    const art = document.querySelector(`#${sectionId} ${CAREER_MOTION.SECTIONS[sectionId].artSelector}`);
+    const config = EDITORIAL_MOTION.PARALLAX[sectionId];
+    const art = document.querySelector(`#${sectionId} ${EDITORIAL_MOTION.SECTIONS[sectionId].artSelector}`);
     if (!art) return;
 
     const styles = getComputedStyle(root);
@@ -493,15 +588,21 @@ sections.forEach(s => navObserver.observe(s));
     });
   };
 
-  Object.keys(CAREER_MOTION.PARALLAX).forEach(setupArt);
+  Object.keys(EDITORIAL_MOTION.PARALLAX).forEach(setupArt);
 })();
 
 // =====================================================
 //  INTERSECTION OBSERVER — COUNTERS + SKILL BARS
 // =====================================================
-// The HTML already contains the final numbers and bar widths, so visitors
+// The HTML already contains the final numbers and bar scales, so visitors
 // without JS (or with reduced motion) see the right values immediately.
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const aboutConfig = EDITORIAL_MOTION.ABOUT;
+const skillsConfig = EDITORIAL_MOTION.SKILLS;
+const countDuration = motionValue(aboutConfig.countDurationVar, aboutConfig.fallbackCountDuration);
+const fillDuration = motionValue(skillsConfig.fillDurationVar, skillsConfig.fallbackFillDuration);
+const fillStagger = motionValue(skillsConfig.fillStaggerVar, skillsConfig.fallbackFillStagger);
+
 const animate = (target) => {
   if (!motionOK) return;
 
@@ -509,7 +610,7 @@ const animate = (target) => {
     if (el.dataset.started) return;
     el.dataset.started = '1';
     const goal = +el.dataset.target;
-    const duration = 1400;
+    const duration = countDuration;
     let start = null;
     const tick = (now) => {
       if (start === null) start = now;
@@ -522,23 +623,26 @@ const animate = (target) => {
     requestAnimationFrame(tick);
   });
 
-  // Drive the bar width and its number from the same value so they stay in
-  // sync. JS animates both; without JS the HTML's final values are shown.
+  // Drive the bar scale and its number from the same value so they stay in
+  // sync. JS adds the pre-animation state; without JS the HTML's final values show.
   target.querySelectorAll('.skill-bar').forEach((bar, i) => {
     const fill = bar.querySelector('.skill-fill');
     if (!fill || fill.dataset.started) return;
     fill.dataset.started = '1';
     const goal = +fill.dataset.percent;
     const pct = bar.closest('li')?.querySelector('.pct');
-    const delay = i * 90;
-    const duration = 1100;
-    let start = null;
+    const delay = i * fillStagger;
     fill.style.transition = 'none';
+    fill.style.transform = 'scaleX(0)';
+    requestAnimationFrame(() => {
+      fill.style.transition = `transform ${fillDuration}ms var(--ease-out) ${delay}ms`;
+      fill.style.transform = `scaleX(${goal / 100})`;
+    });
+    let start = null;
     const step = (now) => {
       if (start === null) start = now;
-      const progress = Math.min(Math.max(now - start - delay, 0) / duration, 1);
+      const progress = Math.min(Math.max(now - start - delay, 0) / fillDuration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      fill.style.width = goal * eased + '%';
       if (pct) pct.textContent = Math.round(goal * eased) + '%';
       if (progress < 1) requestAnimationFrame(step);
     };
@@ -595,7 +699,7 @@ if (projectsCarousel && projectsTrack && carouselPrev && carouselNext) {
 
     const mod = (n, m) => ((n % m) + m) % m;
     const reduceMotion = prefersReducedMotion;
-    const AUTOPLAY_MS = 4000;
+    const autoplayMs = motionValue(EDITORIAL_MOTION.CAROUSEL.autoplayVar, EDITORIAL_MOTION.CAROUSEL.fallbackAutoplay);
 
     let step = 0;
     let setWidth = 0;
@@ -666,7 +770,7 @@ if (projectsCarousel && projectsTrack && carouselPrev && carouselNext) {
 
     const startAutoplay = () => {
       stopAutoplay();
-      if (shouldAutoplay()) autoplayTimer = setInterval(() => goTo(1), AUTOPLAY_MS);
+      if (shouldAutoplay()) autoplayTimer = setInterval(() => goTo(1), autoplayMs);
     };
 
     const move = (direction) => {
@@ -925,8 +1029,23 @@ if (localTimeEl) {
     timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false
   });
   const tickLocalTime = () => { localTimeEl.textContent = timeFormatter.format(new Date()) + ' NPT'; };
+  const localTimeConfig = EDITORIAL_MOTION.LOCAL_TIME;
+  const localTimeInterval = motionValue(localTimeConfig.intervalVar, localTimeConfig.fallbackInterval);
+  let inView = true;
+  let timer;
+  const syncTimer = () => {
+    clearInterval(timer);
+    if (inView && !document.hidden) timer = window.setInterval(tickLocalTime, localTimeInterval);
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncTimer();
+    }, { threshold: 0 }).observe(localTimeEl);
+  }
+  document.addEventListener('visibilitychange', syncTimer);
   tickLocalTime();
-  window.setInterval(tickLocalTime, 30000);
+  syncTimer();
 }
 
 // =====================================================
@@ -938,11 +1057,19 @@ if (localTimeEl) {
   const dotsWrap = document.getElementById('note-dots');
   if (!card || notes.length < 2 || !dotsWrap) return;
 
+  const config = EDITORIAL_MOTION.ON_DESK;
+  const enterDuration = motionValue(config.enterDurationVar, config.fallbackEnterDuration);
+  const exitDuration = motionValue(config.exitDurationVar, config.fallbackExitDuration);
+  const interval = motionValue(config.intervalVar, config.fallbackInterval);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canAnimate = !reduced && typeof Element.prototype.animate === 'function';
   let current = Math.max(0, notes.findIndex(n => !n.hidden));
   let busy = false;
   let timer;
+  let inView = true;
+  let pageHidden = Boolean(document.hidden);
+  let hoverPaused = false;
+  let focusPaused = false;
 
   const show = (next) => {
     if (next === current || busy) return;
@@ -968,7 +1095,7 @@ if (localTimeEl) {
             { opacity: 0, transform: 'translateY(8px)' },
             { opacity: 1, transform: 'translateY(0)' },
           ],
-          { duration: 380, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'backwards' }
+          { duration: enterDuration, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'backwards' }
         );
       }
       busy = false;
@@ -980,9 +1107,9 @@ if (localTimeEl) {
           { opacity: 1, transform: 'translateY(0)' },
           { opacity: 0, transform: 'translateY(-8px)' },
         ],
-        { duration: 240, easing: 'ease-in', fill: 'forwards' }
+        { duration: exitDuration, easing: 'ease-in', fill: 'forwards' }
       );
-      setTimeout(swap, 240);
+      setTimeout(swap, exitDuration);
     } else {
       swap();
     }
@@ -994,24 +1121,35 @@ if (localTimeEl) {
     dot.className = 'note-dot' + (i === current ? ' is-active' : '');
     dot.setAttribute('aria-label', `Show note ${i + 1} of ${notes.length}`);
     dot.setAttribute('aria-pressed', String(i === current));
-    dot.addEventListener('click', () => { show(i); restart(); });
+    dot.addEventListener('click', () => { show(i); syncTimer(); });
     dotsWrap.appendChild(dot);
     return dot;
   });
 
-  const restart = () => {
+  const syncTimer = () => {
     clearInterval(timer);
-    if (!reduced) timer = setInterval(() => show((current + 1) % notes.length), 5200);
+    if (!reduced && inView && !pageHidden && !hoverPaused && !focusPaused) {
+      timer = setInterval(() => show((current + 1) % notes.length), interval);
+    }
   };
-  const pause = () => clearInterval(timer);
+  const setHoverPaused = (paused) => { hoverPaused = paused; syncTimer(); };
+  const setFocusPaused = (paused) => { focusPaused = paused; syncTimer(); };
 
-  if (!reduced) {
-    card.addEventListener('mouseenter', pause);
-    card.addEventListener('mouseleave', restart);
-    card.addEventListener('focusin', pause);
-    card.addEventListener('focusout', restart);
+  card.addEventListener('mouseenter', () => setHoverPaused(true));
+  card.addEventListener('mouseleave', () => setHoverPaused(false));
+  card.addEventListener('focusin', () => setFocusPaused(true));
+  card.addEventListener('focusout', () => setFocusPaused(false));
+  document.addEventListener('visibilitychange', () => {
+    pageHidden = Boolean(document.hidden);
+    syncTimer();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncTimer();
+    }, { threshold: 0.12 }).observe(card);
   }
-  restart();
+  syncTimer();
 })();
 
 // =====================================================

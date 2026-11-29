@@ -42,7 +42,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 720px) 280px, 320px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/home-editorial.css?v=27" />
+    <link rel="stylesheet" href="css/home-editorial.css?v=29" />
     <noscript>
       <style>
         @media (max-width: 980px) {
@@ -262,7 +262,7 @@
       <section id="home" class="hero-section container" aria-labelledby="hero-heading">
         <div class="hero-content">
           <div class="hero-eyebrow" data-hero-anim><span class="line" aria-hidden="true"></span><span class="eyebrow">Content &amp; design · Lalitpur, Nepal</span></div>
-          <h1 id="hero-heading" class="hero-title" data-hero-anim>Sanskar Man<br /><em>Pradhan</em></h1>
+          <h1 id="hero-heading" class="hero-title"><span class="hero-title__line" data-hero-anim>Sanskar Man</span><span class="hero-title__line" data-hero-anim><em>Pradhan</em></span></h1>
           <p class="hero-lede" data-hero-anim>I shape clear, useful words and the pages they live on. Content writing, content handling, and considered static web design for teams that publish with purpose.</p>
           <p class="hero-role" data-hero-anim>Content writing · Content handling · Static web design</p>
           <div class="hero-actions" data-hero-anim>
@@ -322,18 +322,18 @@
       <section id="about" class="section container" aria-labelledby="about-heading">
         <div class="section-head" data-reveal><span class="section-index">01</span><div><h2 id="about-heading" class="section-title">About</h2><p class="eyebrow section-kicker">The person behind the words</p></div></div>
         <div class="about-grid">
-          <figure class="about-photo" data-reveal>
+          <figure class="about-photo" data-reveal data-reveal-delay="0">
             <img data-portrait src="assets/sanskar-man-pradhan-portrait-260.webp" srcset="assets/sanskar-man-pradhan-portrait-260.webp 260w, assets/sanskar-man-pradhan-portrait-520.webp 520w" sizes="(max-width: 720px) 280px, 310px" alt="Sanskar Man Pradhan" loading="lazy" width="260" height="325" />
           </figure>
           <div class="about-body">
-            <p class="about-text" data-reveal>I'm a content writer and content handler based in Lalitpur, Nepal, currently completing a Bachelor in Computer Applications at Mega College. At Longtail E-Media I write and manage website content — much of it for hotel brands — and I support the publishing workflows that keep it live. Between writing and code, I build quiet, well-made static pages and help with layouts in Figma and Photoshop.</p>
-            <ul class="meta-list" data-reveal>
+            <p class="about-text" data-reveal data-reveal-delay="90">I'm a content writer and content handler based in Lalitpur, Nepal, currently completing a Bachelor in Computer Applications at Mega College. At Longtail E-Media I write and manage website content — much of it for hotel brands — and I support the publishing workflows that keep it live. Between writing and code, I build quiet, well-made static pages and help with layouts in Figma and Photoshop.</p>
+            <ul class="meta-list" data-reveal data-reveal-delay="140">
               <li><span class="k">Based in</span><span class="v">Lalitpur, Nepal · UTC+5:45</span></li>
               <li><span class="k">Studying</span><span class="v">BCA — Mega College</span></li>
               <li><span class="k">Working</span><span class="v">Content Writer / Handler — Longtail E-Media</span></li>
               <li><span class="k">Open to</span><span class="v">Freelance projects and new roles</span></li>
             </ul>
-            <div class="stats" data-reveal>
+            <div class="stats" data-reveal data-reveal-delay="190">
               <div class="stat"><div class="stat-num count" data-target="2">2</div><div class="stat-label">Years writing</div></div>
               <div class="stat"><div class="stat-num count" data-target="4">4</div><div class="stat-label">Projects shipped</div></div>
               <div class="stat"><div class="stat-num count" data-target="2">2</div><div class="stat-label">Years coding</div></div>
@@ -536,19 +536,19 @@
             <div class="skill-group-head"><span class="skill-group-index">01</span><h3>Languages</h3></div>
             <p class="skill-group-note">The building blocks when a page needs more than words.</p>
             <ul class="skill-list">
-              <li><div class="skill-name">HTML <span class="pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="70" style="width: 70%"></div></div></li>
-              <li><div class="skill-name">CSS <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="width: 50%"></div></div></li>
-              <li><div class="skill-name">JavaScript <span class="pct">40%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="40" style="width: 40%"></div></div></li>
-              <li><div class="skill-name">PHP <span class="pct">45%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="45" style="width: 45%"></div></div></li>
+              <li><div class="skill-name">HTML <span class="pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="70" style="--skill-scale: 0.7"></div></div></li>
+              <li><div class="skill-name">CSS <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="--skill-scale: 0.5"></div></div></li>
+              <li><div class="skill-name">JavaScript <span class="pct">40%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="40" style="--skill-scale: 0.4"></div></div></li>
+              <li><div class="skill-name">PHP <span class="pct">45%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="45" style="--skill-scale: 0.45"></div></div></li>
             </ul>
           </div>
           <div class="skills-group" data-reveal>
             <div class="skill-group-head"><span class="skill-group-index">02</span><h3>Platforms</h3></div>
             <p class="skill-group-note">Where content gets published, organised, and kept live.</p>
             <ul class="skill-list">
-              <li><div class="skill-name">WordPress / WooCommerce <span class="pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="65" style="width: 65%"></div></div></li>
-              <li><div class="skill-name">Responsive design <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="width: 50%"></div></div></li>
-              <li><div class="skill-name">SEO basics <span class="pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="55" style="width: 55%"></div></div></li>
+              <li><div class="skill-name">WordPress / WooCommerce <span class="pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="65" style="--skill-scale: 0.65"></div></div></li>
+              <li><div class="skill-name">Responsive design <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="--skill-scale: 0.5"></div></div></li>
+              <li><div class="skill-name">SEO basics <span class="pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="55" style="--skill-scale: 0.55"></div></div></li>
             </ul>
           </div>
           <div class="skills-group" data-reveal>
@@ -632,7 +632,7 @@
       <section id="contact" class="section container" aria-labelledby="contact-heading">
         <div class="section-head" data-reveal><span class="section-index">07</span><div><h2 id="contact-heading" class="section-title">Let's begin</h2><p class="eyebrow section-kicker">Tell me what you're working on</p></div></div>
         <div class="contact-grid">
-          <div class="contact-info" data-reveal>
+          <div class="contact-info" data-reveal data-reveal-delay="0">
             <p class="contact-intro">Have a project in mind? Tell me about it — I usually reply within a day.</p>
             <ul class="contact-list">
               <li><span class="contact-key">Email</span><a class="contact-val" href="mailto:pradhansanskar86&#64;gmail.com">pradhansanskar86@gmail.com</a></li>
@@ -643,7 +643,7 @@
               <li><span class="contact-key">LinkedIn</span><a class="contact-val" href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">Sanskar Pradhan</a></li>
             </ul>
           </div>
-          <form id="contact-form" class="contact-form" action="https://formspree.io/f/xvzedvlq" method="POST" novalidate data-reveal>
+          <form id="contact-form" class="contact-form" action="https://formspree.io/f/xvzedvlq" method="POST" novalidate data-reveal data-reveal-delay="120">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
             <label class="hp-field" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
             <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required /></div>
@@ -659,7 +659,7 @@
     <footer class="site-footer site-footer--feature">
       <span class="footer-watermark" aria-hidden="true">SMP</span>
       <div class="container footer-feature">
-        <div class="footer-feature-top">
+        <div class="footer-feature-top" data-reveal data-reveal-delay="0">
           <div>
             <p class="footer-kicker"><span class="line" aria-hidden="true"></span> Open for work</p>
             <h2>Have something<br /><em>worth saying?</em></h2>
@@ -667,7 +667,7 @@
           </div>
           <a class="footer-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="footer-feature-links">
+        <div class="footer-feature-links" data-reveal data-reveal-delay="120">
           <a href="mailto:pradhansanskar86&#64;gmail.com">
             <span class="footer-link-label">Email</span>
             <span class="footer-link-text">pradhansanskar86&#64;gmail.com <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
@@ -681,7 +681,7 @@
             <span class="footer-link-text">Sitemap <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
           </a>
         </div>
-        <div class="footer-feature-bottom">
+        <div class="footer-feature-bottom" data-reveal data-reveal-delay="200">
           <div class="footer-utility"><h3>Based in</h3><p>Lalitpur, Nepal</p></div>
           <div class="footer-utility"><h3>Local time</h3><p id="local-time">--:-- NPT</p></div>
           <nav class="footer-social" aria-label="Social media">
@@ -697,7 +697,7 @@
 
     <button id="back-to-top" class="back-top" aria-label="Back to top">↑</button>
 
-    <script src="js/main.js?v=24" defer></script>
+    <script src="js/main.js?v=26" defer></script>
     <script src="js/analytics.js" defer></script>
     <script data-goatcounter="https://sanskar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
