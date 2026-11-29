@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /mini-projects.html
 
 Sitemap: https://www.sanskarmanpradhan.com.np/sitemap.xml

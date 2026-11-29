@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,16 +15,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f7f4ed" />
     <script>
-      // Apply the saved theme before first paint so light-theme visitors
-      // never see a flash of the dark background.
       try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', '#fafaf7');
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
         }
       } catch (e) {}
     </script>
@@ -94,10 +90,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../css/style.css?v=7" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="../css/style.css?v=7" />
-    </noscript>
+    <link rel="stylesheet" href="../css/home-editorial.css?v=25" />
+    <link rel="stylesheet" href="../css/site-editorial.css?v=1" />
   </head>
   <body>
 <svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
@@ -172,15 +166,12 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
     <div class="bg-layer bg-dots-torch" aria-hidden="true"></div>
     <div class="bg-layer bg-vignette" aria-hidden="true"></div>
 
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header id="site-header" role="banner">
       <nav class="navbar container" aria-label="Primary navigation">
-        <a href="../index.html#home" class="brand" aria-label="Homepage">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
-          <span class="brand-name">sanskar</span>
-        </a>
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme">
+        <a href="../index.html#home" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
+        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
           <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
         </button>
         <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
@@ -190,15 +181,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <li><a href="../index.html#home">Home</a></li>
           <li><a href="../index.html#about">About</a></li>
           <li><a href="../index.html#experience">Experience</a></li>
-          <li class="nav-drop">
-            <a href="../index.html#projects" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">
-              Projects <svg class="icon nav-caret"  aria-hidden="true" focusable="false"><use href="#i-solid-chevron-down"></use></svg>
-            </a>
-            <ul class="nav-drop-menu" aria-label="Projects submenu">
-              <li><a href="../index.html#projects"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-layer-group"></use></svg><span>selected projects<small>featured work</small></span></a></li>
-              <li><a href="../mini-projects.html"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-flask"></use></svg><span>mini projects<small>small experiments</small></span></a></li>
-            </ul>
-          </li>
+          <li><a href="../index.html#study">Study</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
           <li><a href="index.html" class="active">Blog</a></li>
         </ul>
@@ -206,11 +190,11 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
     </header>
 
     <main id="main" class="section container">
-      <a class="btn ghost back-link" href="index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-left"></use></svg> back to blog</a>
+      <a class="btn ghost back-link" href="index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-left"></use></svg> All posts</a>
 
       <article class="post-article">
-        <header class="post-header">
-          <span class="section-id">/blog</span>
+        <header class="post-header" data-reveal>
+          <span class="section-id">Field notes</span>
           <h1>Static Web Design Basics: When Simple Beats Complex</h1>
           <p class="post-meta">Sanskar Man Pradhan · Jan 2026 · <span class="tag">Design</span></p>
         </header>
@@ -316,8 +300,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
           <h3>3. A restrained color palette</h3>
           <p>
-            A dark background, a bright accent color, and neutral text
-            colors — three or four colors total. That's usually enough. The
+            A paper background, dark ink text, and one accent color —
+            three or four colors total. That's usually enough. The
             temptation is to use every color in the palette, but restraint
             is what creates a cohesive look. The accent color should appear
             only where it needs to draw attention: links, buttons, key
@@ -327,12 +311,11 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <h3>4. Typography that reads well</h3>
           <p>
             Two typefaces maximum. One for headings, one for body text. On a
-            static site, you can load fonts directly from Google Fonts with
-            a single link tag — no performance compromise. The font choice
+            static site, you can self-host both font files and load them with
+            a single link tag — no third-party request needed. The font choice
             communicates personality; the consistency communicates
-            professionalism. I use a monospace font for UI elements and
-            labels (it fits the terminal aesthetic), and a clean sans-serif
-            for body copy.
+            professionalism. I use a serif for headings, a clean sans-serif
+            for body copy, and a small mono for labels.
           </p>
 
           <h3>5. Responsive layout from the start</h3>
@@ -412,7 +395,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           </a>
           <a class="post-nav-link next" href="index.html">
             <span class="post-nav-label">blog index <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-layer-group"></use></svg></span>
-            <span class="post-nav-title">~/blog</span>
+            <span class="post-nav-title">Journal index</span>
           </a>
         </nav>
       </article>
@@ -421,7 +404,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
+          <span class="brand-mark" aria-hidden="true">SMP</span>
           <span>Sanskar Man Pradhan</span>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -432,14 +415,14 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <a href="index.html">blog</a>
         </nav>
         <div class="footer-meta">
-          <span>© <span id="year"></span></span>
+          <span>© <span id="year">2026</span></span>
           <span class="separator">/</span>
           <span>content &amp; static web design · self-hosted</span>
         </div>
       </div>
     </footer>
 
-    <script src="../js/main.js?v=6" defer></script>
+    <script src="../js/main.js?v=19" defer></script>
     <script src="../js/analytics.js" defer></script>
 
     <script data-goatcounter="https://sanskar.goatcounter.com/count"

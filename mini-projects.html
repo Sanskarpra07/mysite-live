@@ -1,30 +1,26 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Mini Projects — Sanskar Man Pradhan</title>
     <meta
       name="description"
-      content="Small experiments by Sanskar Man Pradhan — pomodoro timer, to-do list, calculator, password generator, dice roller, and word counter."
+      content="Small experiments by Sanskar Man Pradhan — pomodoro timer, to-do list, calculator, password generator, MD5 cracker, dice roller, and word counter."
     />
-    <link rel="canonical" href="https://www.sanskarmanpradhan.com.np/mini-projects.html" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f7f4ed" />
     <script>
-      // Apply the saved theme before first paint so light-theme visitors
-      // never see a flash of the dark background.
       try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', '#fafaf7');
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
         }
       } catch (e) {}
     </script>
@@ -45,8 +41,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 @media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
 /* Reserve one em for icon glyphs so late Font Awesome font loads do not reflow the page. */
 .icon{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;display:inline-block;flex-shrink:0;overflow:visible}
-/* Reserve the mini-project card grid layout before the deferred CSS applies,
-   so the cards do not jump when css/mini-projects.css finishes loading. */
+/* Reserve the mini-project card grid layout before the editorial stylesheets
+   load, so the cards do not jump on first paint. */
 .mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px}.mp-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}.mp-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}.mp-dots{display:inline-flex;gap:5px}.mp-dots i{width:8px;height:8px;border-radius:50%;background:var(--border)}.mp-dots i:last-child{background:var(--accent)}.mp-file{font-weight:600;white-space:nowrap}.mp-body{display:flex;flex-direction:column;gap:14px;flex:1;padding:20px}.mp-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mp-title h3{font-size:1.05rem;font-weight:600;color:var(--text-bright)}.mp-lang{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:var(--text-faint);text-transform:uppercase;white-space:nowrap}.demo{border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);padding:16px}.demo button{font-family:var(--font-mono);font-size:.75rem;padding:8px 14px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);color:var(--text-dim)}.mp-desc{color:var(--text-dim);font-size:.85rem;line-height:1.7}.mp-tags{display:flex;flex-wrap:wrap;gap:6px}.mp-src{font-family:var(--font-mono);font-size:.78rem;color:var(--text-dim);display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
 @media(max-width:560px){.mp-body{padding:16px}.demo{padding:12px}}
 
@@ -492,12 +488,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/style.css?v=7" media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="css/mini-projects.css?v=5" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="css/style.css?v=7" />
-      <link rel="stylesheet" href="css/mini-projects.css?v=5" />
-    </noscript>
+    <link rel="stylesheet" href="css/home-editorial.css?v=25" />
+    <link rel="stylesheet" href="css/site-editorial.css?v=1" />
   </head>
   <body>
 <svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
@@ -572,16 +564,13 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
     <div class="bg-layer bg-dots-torch" aria-hidden="true"></div>
     <div class="bg-layer bg-vignette" aria-hidden="true"></div>
 
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header id="site-header" role="banner">
       <nav class="navbar container" aria-label="Primary navigation">
-        <a href="index.html#home" class="brand" aria-label="Homepage">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
-          <span class="brand-name">sanskar</span>
-        </a>
+        <a href="index.html#home" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
 
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme">
+        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
           <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
         </button>
         <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
@@ -592,15 +581,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <li><a href="index.html#home">Home</a></li>
           <li><a href="index.html#about">About</a></li>
           <li><a href="index.html#experience">Experience</a></li>
-          <li class="nav-drop">
-            <a href="index.html#projects" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">
-              Projects <svg class="icon nav-caret"  aria-hidden="true" focusable="false"><use href="#i-solid-chevron-down"></use></svg>
-            </a>
-            <ul class="nav-drop-menu" aria-label="Projects submenu">
-              <li><a href="index.html#projects"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-layer-group"></use></svg><span>selected projects<small>featured work</small></span></a></li>
-              <li><a href="mini-projects.html"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-flask"></use></svg><span>mini projects<small>small experiments</small></span></a></li>
-            </ul>
-          </li>
+          <li><a href="index.html#study">Study</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
           <li><a href="index.html#contact">Contact</a></li>
           <li><a href="blog/index.html">Blog</a></li>
         </ul>
@@ -608,15 +590,15 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
     </header>
 
     <main id="main" class="section container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-id">mp</span>
         <div>
           <h1 id="mini-heading">Mini Projects</h1>
-          <p class="section-path">~/mini-projects</p>
+          <p class="section-path">Experiments in vanilla JavaScript</p>
         </div>
       </div>
 
-      <p class="blog-intro">
+      <p class="blog-intro" data-reveal>
         Small, self-contained experiments I build to practise JavaScript and
         design — no frameworks, just vanilla code. Tinker with each one below.
       </p>
@@ -626,7 +608,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
       <div class="mp-grid">
 
         <!-- ============ POMODORO ============ -->
-        <article class="mp-card" id="pomodoro">
+        <article class="mp-card" id="pomodoro" data-reveal data-reveal-delay="0">
           <div class="mp-bar"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mp-file">pomodoro.js</span></div>
           <div class="mp-body">
             <div class="mp-title">
@@ -653,7 +635,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
         </article>
 
         <!-- ============ TO-DO ============ -->
-        <article class="mp-card" id="todo">
+        <article class="mp-card" id="todo" data-reveal data-reveal-delay="70">
           <div class="mp-bar"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mp-file">todo.js</span></div>
           <div class="mp-body">
             <div class="mp-title">
@@ -675,7 +657,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
         </article>
 
         <!-- ============ CALCULATOR ============ -->
-        <article class="mp-card" id="calculator">
+        <article class="mp-card" id="calculator" data-reveal data-reveal-delay="140">
           <div class="mp-bar"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mp-file">calc.js</span></div>
           <div class="mp-body">
             <div class="mp-title">
@@ -713,7 +695,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
         </article>
 
         <!-- ============ PASSWORD GENERATOR ============ -->
-        <article class="mp-card" id="password-gen">
+        <article class="mp-card" id="password-gen" data-reveal data-reveal-delay="210">
           <div class="mp-bar"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mp-file">passgen.js</span></div>
           <div class="mp-body">
             <div class="mp-title">
@@ -747,7 +729,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
         </article>
 
         <!-- ============ MD5 CRACKER ============ -->
-        <article class="mp-card" id="md5-cracker">
+        <article class="mp-card" id="md5-cracker" data-reveal data-reveal-delay="280">
           <div class="mp-bar"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mp-file">md5.js</span></div>
           <div class="mp-body">
             <div class="mp-title">
@@ -788,7 +770,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
         </article>
 
         <!-- ============ DICE ============ -->
-        <article class="mp-card" id="dice">
+        <article class="mp-card" id="dice" data-reveal data-reveal-delay="350">
           <div class="mp-bar"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mp-file">dice.js</span></div>
           <div class="mp-body">
             <div class="mp-title">
@@ -814,7 +796,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
         </article>
 
         <!-- ============ WORD COUNTER ============ -->
-        <article class="mp-card" id="word-counter">
+        <article class="mp-card" id="word-counter" data-reveal data-reveal-delay="420">
           <div class="mp-bar"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mp-file">counter.js</span></div>
           <div class="mp-body">
             <div class="mp-title">
@@ -838,15 +820,15 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
       </div>
 
-      <div class="back-home">
-        <a class="btn ghost" href="index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-terminal"></use></svg> back to home</a>
+      <div class="back-home" data-reveal>
+        <a class="btn ghost" href="index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-left"></use></svg> back to home</a>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
+          <span class="brand-mark" aria-hidden="true">SMP</span>
           <span>Sanskar Man Pradhan</span>
         </div>
         <nav class="footer-social" aria-label="Social media">
@@ -856,7 +838,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-linkedin-in"></use></svg></a>
         </nav>
         <div class="footer-meta">
-          <span>© <span id="year"></span></span>
+          <span>© <span id="year">2026</span></span>
           <span class="separator">/</span>
           <span>content &amp; static web design · self-hosted</span>
         </div>
@@ -865,7 +847,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
     <button id="back-to-top" class="back-top" aria-label="Back to top"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-up"></use></svg></button>
 
-    <script src="js/main.js?v=6" defer></script>
+    <script src="js/main.js?v=19" defer></script>
     <script src="js/mini-projects.js?v=5" defer></script>
     <script src="js/analytics.js" defer></script>
 

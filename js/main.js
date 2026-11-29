@@ -3,10 +3,14 @@
 // =====================================================
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = themeToggle ? themeToggle.querySelector('.icon, i') : null;
+const themeMeta = document.querySelector('meta[name="theme-color"]');
 const root = document.documentElement;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const scrollBehavior = () => (prefersReducedMotion.matches ? 'auto' : 'smooth');
 
 const applyTheme = (theme) => {
   root.setAttribute('data-theme', theme);
+  if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#171613' : '#f7f4ed');
   if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
   if (themeIcon) {
     const use = themeIcon.querySelector('use');
@@ -24,10 +28,7 @@ const writeStoredValue = (key, value) => {
 };
 
 const savedTheme = readStoredValue('theme');
-if (savedTheme === 'light') applyTheme('light');
-if (themeToggle) {
-  themeToggle.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'light'));
-}
+if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
 
 if (themeToggle) {
   themeToggle.addEventListener('click', () => {
@@ -79,7 +80,7 @@ if (hamburger && navLinks) {
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', (e) => {
       // Mobile dropdown toggles expand their submenu instead of closing the menu.
-      if (link.classList.contains('nav-drop-toggle') && window.innerWidth <= 900) return;
+      if (link.classList.contains('nav-drop-toggle') && window.innerWidth <= 980) return;
       closeMenu();
     });
   });
@@ -89,7 +90,7 @@ if (hamburger && navLinks) {
 }
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 900) closeMenu();
+  if (window.innerWidth > 980) closeMenu();
 });
 
 // =====================================================
@@ -105,7 +106,7 @@ document.querySelectorAll('.nav-drop').forEach((drop, i) => {
   }
   toggle.addEventListener('click', (e) => {
     // On mobile/tablet the submenu opens as an accordion instead of scrolling.
-    if (window.innerWidth <= 900) {
+    if (window.innerWidth <= 980) {
       e.preventDefault();
       const open = drop.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
@@ -136,7 +137,7 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', (e) => {
     const href = a.getAttribute('href');
-    if (a.classList.contains('nav-drop-toggle') && window.innerWidth <= 900) return;
+    if (a.classList.contains('nav-drop-toggle') && window.innerWidth <= 980) return;
     if (href && href.startsWith('#') && href.length > 1) {
       const target = document.querySelector(href);
       if (target) {
@@ -144,7 +145,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         closeMenu();
         const offset = 68;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
+        window.scrollTo({ top, behavior: scrollBehavior() });
       }
     }
   });
@@ -168,70 +169,233 @@ const navObserver = new IntersectionObserver((entries) => {
 sections.forEach(s => navObserver.observe(s));
 
 // =====================================================
-//  TYPEWRITER TAGLINE
-// =====================================================
-const typeEl = document.getElementById('typewriter-text');
-const taglines = [
-  'Content Writer',
-  'Content Handler',
-  'WordPress Specialist',
-  'Static Web Designer',
-  'BCA Student',
-];
-let ti = 0, ci = 0, isDeleting = false;
-
-function typeLoop() {
-  if (!typeEl) return;
-  const txt = taglines[ti];
-  if (!isDeleting) {
-    typeEl.textContent = 'I am a ' + txt.slice(0, ci++);
-    if (ci > txt.length) {
-      isDeleting = true;
-      setTimeout(typeLoop, 1600);
-      return;
-    }
-  } else {
-    typeEl.textContent = 'I am a ' + txt.slice(0, ci--);
-    if (ci < 0) {
-      isDeleting = false;
-      ti = (ti + 1) % taglines.length;
-      ci = 0;
-      setTimeout(typeLoop, 400);
-      return;
-    }
-  }
-  setTimeout(typeLoop, isDeleting ? 55 : 100);
-}
-if (typeEl) typeLoop();
-
-// =====================================================
-//  BACKGROUND TORCH SPOTLIGHT (fine pointer only)
+//  EDITORIAL MOTION (hero + scroll reveals)
 // =====================================================
 (() => {
-  if (!window.matchMedia('(pointer:fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (typeof Element.prototype.animate !== 'function') return;
 
-  let targetX = window.innerWidth / 2;
-  let targetY = window.innerHeight / 2;
-  let mx = targetX;
-  let my = targetY;
-  const lerp = 0.18;
+  const ease = 'cubic-bezier(.22,.7,.2,1)';
+  const rise = (el, delay, distance) => el.animate(
+    [
+      { opacity: 0, transform: `translateY(${distance}px)` },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+    { duration: 780, delay, easing: ease, fill: 'backwards' }
+  );
 
-  window.addEventListener('pointermove', e => { targetX = e.clientX; targetY = e.clientY; }, { passive: true });
-  window.addEventListener('pointerleave', () => { targetX = -9999; targetY = -9999; });
+  // If the load intro is running, let it hand off to the hero reveal.
+  const introActive = document.documentElement.classList.contains('intro-pending');
+  let heroPlayed = false;
+  const playHero = () => {
+    if (heroPlayed) return;
+    heroPlayed = true;
+    document.querySelectorAll('[data-hero-anim]').forEach((el, i) => rise(el, i * 110, 36));
+    document.querySelectorAll('#home [data-portrait]').forEach((el, i) => el.animate(
+      [
+        { opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+        { opacity: 1, clipPath: 'inset(0 0 0 0)' },
+      ],
+      { duration: 1050, delay: 260 + i * 110, easing: ease, fill: 'backwards' }
+    ));
+  };
 
-  (function loop() {
-    mx += (targetX - mx) * lerp;
-    my += (targetY - my) * lerp;
-    root.style.setProperty('--mx', `${mx}px`);
-    root.style.setProperty('--my', `${my}px`);
-    requestAnimationFrame(loop);
-  })();
+  if (introActive) {
+    document.addEventListener('smp:intro-done', playHero, { once: true });
+    window.setTimeout(playHero, 3500);
+  } else {
+    playHero();
+  }
+
+  const reveal = (el) => {
+    el.classList.add('in-view');
+    const delay = Number(el.dataset.revealDelay || 0);
+    if (el.dataset.revealDirection === 'horizontal') {
+      const styles = getComputedStyle(root);
+      const duration = parseFloat(styles.getPropertyValue('--study-entry-duration')) || 700;
+      const distance = parseFloat(styles.getPropertyValue('--study-entry-distance')) || 24;
+      const stagger = parseFloat(styles.getPropertyValue('--study-entry-stagger')) || 120;
+      const index = Array.from(el.parentElement.children).indexOf(el);
+      el.animate(
+        [
+          { opacity: 0, transform: `translateX(${distance}px)` },
+          { opacity: 1, transform: 'translateX(0)' },
+        ],
+        { duration, delay: delay + index * stagger, easing: ease, fill: 'backwards' }
+      );
+      return;
+    }
+    if (el.hasAttribute('data-portrait')) {
+      el.animate(
+        [
+          { opacity: 0, clipPath: 'inset(0 0 100% 0)' },
+          { opacity: 1, clipPath: 'inset(0 0 0 0)' },
+        ],
+        { duration: 1050, delay, easing: ease, fill: 'backwards' }
+      );
+    } else {
+      rise(el, delay, 22);
+    }
+  };
+
+  // Skip only elements already animated by the hero intro handoff. Everything
+  // else (including sections on the homepage) still reveals on scroll.
+  const items = Array.from(document.querySelectorAll('[data-reveal], [data-portrait]'))
+    .filter(el => !el.closest('[data-hero-anim]'));
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(reveal);
+    return;
+  }
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      reveal(entry.target);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  items.forEach(el => observer.observe(el));
+})();
+
+// =====================================================
+//  STUDY TIMELINE FOCUS + ILLUSTRATION RESPONSE
+// =====================================================
+(() => {
+  const section = document.querySelector('#study');
+  const art = section && section.querySelector('.career-art--study');
+  const entries = section ? Array.from(section.querySelectorAll('.career-entry')) : [];
+  if (!section || !art || !entries.length || !('IntersectionObserver' in window)) return;
+
+  let observer;
+  let resizeTimer;
+  const focusedEntries = new Set();
+  const updateFocus = () => {
+    const center = window.innerHeight / 2;
+    const active = Array.from(focusedEntries)
+      .sort((a, b) => {
+        const aRect = a.getBoundingClientRect();
+        const bRect = b.getBoundingClientRect();
+        return Math.abs((aRect.top + aRect.bottom) / 2 - center)
+          - Math.abs((bRect.top + bRect.bottom) / 2 - center);
+      })[0];
+    entries.forEach(entry => entry.classList.toggle('is-current', entry === active));
+    art.classList.toggle('is-reacting', Boolean(active));
+  };
+  const observeFocusBand = () => {
+    if (observer) observer.disconnect();
+    focusedEntries.clear();
+    updateFocus();
+    const inset = Math.round(window.innerHeight * 0.42);
+    observer = new IntersectionObserver((records) => {
+      records.forEach(record => {
+        if (record.isIntersecting) focusedEntries.add(record.target);
+        else focusedEntries.delete(record.target);
+      });
+      updateFocus();
+    }, { rootMargin: `-${inset}px 0px -${inset}px 0px`, threshold: 0 });
+    entries.forEach(entry => observer.observe(entry));
+  };
+
+  observeFocusBand();
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(observeFocusBand, 120);
+  });
+})();
+
+// =====================================================
+//  STUDY ARTWORK POINTER PARALLAX
+// =====================================================
+(() => {
+  const art = document.querySelector('#study .career-art--study');
+  if (!art || prefersReducedMotion.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const styles = getComputedStyle(root);
+  const maxTilt = parseFloat(styles.getPropertyValue('--study-hover-tilt')) || 6;
+  const maxParallax = parseFloat(styles.getPropertyValue('--study-parallax-distance')) || 8;
+  const properties = [
+    '--study-tilt-x', '--study-tilt-y',
+    '--study-person-x', '--study-person-y',
+    '--study-book-x', '--study-book-y',
+    '--study-icons-x', '--study-icons-y',
+  ];
+  let pointerBounds;
+  let latestPointer;
+  let frame = 0;
+
+  const reset = () => {
+    pointerBounds = null;
+    latestPointer = null;
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    art.classList.remove('is-tilting');
+    properties.forEach(property => art.style.removeProperty(property));
+  };
+  const capturePointerBounds = () => {
+    const bounds = art.getBoundingClientRect();
+    pointerBounds = {
+      left: bounds.left + window.scrollX,
+      top: bounds.top + window.scrollY,
+      right: bounds.right + window.scrollX,
+      bottom: bounds.bottom + window.scrollY,
+      width: bounds.width,
+      height: bounds.height,
+    };
+  };
+  const update = () => {
+    frame = 0;
+    if (!pointerBounds || !latestPointer || prefersReducedMotion.matches) return reset();
+
+    const x = Math.max(-1, Math.min(1, ((latestPointer.x - pointerBounds.left) / pointerBounds.width - 0.5) * 2));
+    const y = Math.max(-1, Math.min(1, ((latestPointer.y - pointerBounds.top) / pointerBounds.height - 0.5) * 2));
+    const magnitude = Math.hypot(x, y) || 1;
+    const scale = Math.min(1, 1 / magnitude);
+    const parallaxX = x * maxParallax;
+    const parallaxY = y * maxParallax;
+
+    art.style.setProperty('--study-tilt-x', `${(-y * maxTilt * scale).toFixed(2)}deg`);
+    art.style.setProperty('--study-tilt-y', `${(x * maxTilt * scale).toFixed(2)}deg`);
+    art.style.setProperty('--study-person-x', `${(parallaxX * 0.45).toFixed(2)}px`);
+    art.style.setProperty('--study-person-y', `${(parallaxY * 0.45).toFixed(2)}px`);
+    art.style.setProperty('--study-book-x', `${(parallaxX * 0.25).toFixed(2)}px`);
+    art.style.setProperty('--study-book-y', `${(parallaxY * 0.25).toFixed(2)}px`);
+    art.style.setProperty('--study-icons-x', `${(-parallaxX * 0.55).toFixed(2)}px`);
+    art.style.setProperty('--study-icons-y', `${(-parallaxY * 0.55).toFixed(2)}px`);
+    art.classList.add('is-tilting');
+  };
+  const onPointerMove = (event) => {
+    if (!pointerBounds) {
+      if (!art.contains(event.target)) return;
+      capturePointerBounds();
+    }
+    const x = event.clientX + window.scrollX;
+    const y = event.clientY + window.scrollY;
+    if (x < pointerBounds.left || x > pointerBounds.right || y < pointerBounds.top || y > pointerBounds.bottom) {
+      reset();
+      return;
+    }
+    latestPointer = { x, y };
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  art.addEventListener('pointerenter', capturePointerBounds);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('resize', reset);
+  window.addEventListener('blur', reset);
+  prefersReducedMotion.addEventListener?.('change', () => {
+    if (prefersReducedMotion.matches) reset();
+  });
 })();
 
 // =====================================================
 //  INTERSECTION OBSERVER — COUNTERS + SKILL BARS
 // =====================================================
+// The HTML already contains the final numbers and bar widths, so visitors
+// without JS (or with reduced motion) see the right values immediately.
+const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const animate = (target) => {
+  if (!motionOK) return;
+
   target.querySelectorAll('.count').forEach(el => {
     if (el.dataset.started) return;
     el.dataset.started = '1';
@@ -249,24 +413,44 @@ const animate = (target) => {
     requestAnimationFrame(tick);
   });
 
+  // Drive the bar width and its number from the same value so they stay in
+  // sync. JS animates both; without JS the HTML's final values are shown.
   target.querySelectorAll('.skill-bar').forEach((bar, i) => {
     const fill = bar.querySelector('.skill-fill');
-    if (!fill) return;
-    fill.style.transitionDelay = `${i * 90}ms`;
-    fill.style.width = fill.dataset.percent + '%';
+    if (!fill || fill.dataset.started) return;
+    fill.dataset.started = '1';
+    const goal = +fill.dataset.percent;
+    const pct = bar.closest('li')?.querySelector('.pct');
+    const delay = i * 90;
+    const duration = 1100;
+    let start = null;
+    fill.style.transition = 'none';
+    const step = (now) => {
+      if (start === null) start = now;
+      const progress = Math.min(Math.max(now - start - delay, 0) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      fill.style.width = goal * eased + '%';
+      if (pct) pct.textContent = Math.round(goal * eased) + '%';
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   });
 };
 
-const skillObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      animate(entry.target);
-      skillObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.2 });
+if ('IntersectionObserver' in window) {
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animate(entry.target);
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
 
-document.querySelectorAll('#about, #skills').forEach(el => skillObserver.observe(el));
+  document.querySelectorAll('#about, #skills').forEach(el => skillObserver.observe(el));
+} else {
+  document.querySelectorAll('#about, #skills').forEach(animate);
+}
 
 // =====================================================
 //  PROJECTS CAROUSEL (infinite loop + autoplay)
@@ -301,7 +485,7 @@ if (projectsCarousel && projectsTrack && carouselPrev && carouselNext) {
     projectsTrack.append(cloneSet());
 
     const mod = (n, m) => ((n % m) + m) % m;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduceMotion = prefersReducedMotion;
     const AUTOPLAY_MS = 4000;
 
     let step = 0;
@@ -361,7 +545,7 @@ if (projectsCarousel && projectsTrack && carouselPrev && carouselNext) {
 
     const goTo = (direction) => {
       targetLeft += direction * step;
-      projectsCarousel.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      projectsCarousel.scrollTo({ left: targetLeft, behavior: scrollBehavior() });
     };
 
     const shouldAutoplay = () => !reduceMotion.matches && !hoverPaused && !focusPaused && inView && !document.hidden;
@@ -420,13 +604,13 @@ if (projectsCarousel && projectsTrack && carouselPrev && carouselNext) {
     const endPointer = () => {
       if (!isPointerDown) return;
       isPointerDown = false;
-      projectsCarousel.style.scrollBehavior = 'smooth';
+      projectsCarousel.style.scrollBehavior = scrollBehavior();
       projectsCarousel.classList.remove('dragging');
       if (!isSwiping) return;
       isSwiping = false;
       suppressClick = true;
       targetLeft = Math.round(projectsCarousel.scrollLeft / step) * step;
-      projectsCarousel.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      projectsCarousel.scrollTo({ left: targetLeft, behavior: scrollBehavior() });
       startAutoplay();
     };
 
@@ -569,6 +753,17 @@ if (form) {
 }
 
 // =====================================================
+//  HEADER SETTLE ON SCROLL
+// =====================================================
+(() => {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 60);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+})();
+
+// =====================================================
 //  BACK TO TOP + SCROLL PROGRESS
 // =====================================================
 const backBtn = document.getElementById('back-to-top');
@@ -615,140 +810,99 @@ window.addEventListener('scroll', () => {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+const localTimeEl = document.getElementById('local-time');
+if (localTimeEl) {
+  const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false
+  });
+  const tickLocalTime = () => { localTimeEl.textContent = timeFormatter.format(new Date()) + ' NPT'; };
+  tickLocalTime();
+  window.setInterval(tickLocalTime, 30000);
+}
+
 // =====================================================
-//  ~/ask-me.sh CHAT WIDGET
+//  ON THE DESK — small rotating note
 // =====================================================
 (() => {
-  const log = document.getElementById('chat-log');
-  const cform = document.getElementById('chat-form');
-  const input = document.getElementById('chat-input');
-  const chipsWrap = document.getElementById('chat-chips');
-  if (!log || !cform || !input || !chipsWrap) return;
+  const card = document.getElementById('now-card');
+  const notes = card ? Array.from(card.querySelectorAll('[data-note]')) : [];
+  const dotsWrap = document.getElementById('note-dots');
+  if (!card || notes.length < 2 || !dotsWrap) return;
 
-  const LIMIT = 30;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canAnimate = !reduced && typeof Element.prototype.animate === 'function';
+  let current = Math.max(0, notes.findIndex(n => !n.hidden));
   let busy = false;
-  let count = 0;
+  let timer;
 
-  const chips = [
-    'what is your stack?',
-    'what services do you offer?',
-    'are you available for hire?',
-    'tell me about MegaFoot',
-    'what is your work experience?',
-    'what is your education?',
-    'where are you based?',
-  ];
+  const show = (next) => {
+    if (next === current || busy) return;
+    busy = true;
+    const outgoing = notes[current];
+    const incoming = notes[next];
+    current = next;
 
-  chipsWrap.textContent = '';
-  chips.forEach(label => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.textContent = label;
-    b.addEventListener('click', () => send(label));
-    chipsWrap.appendChild(b);
-  });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === next);
+      dot.setAttribute('aria-pressed', String(i === next));
+    });
 
-  const answers = {
-    intro: 'I\'m Sanskar Man Pradhan, a content writer and content handler based in Lalitpur, Nepal. I also build static web pages and am studying for a Bachelor in Computer Applications (BCA) at Mega College.',
-    stack: 'My tools and skills include content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive web design, and SEO basics. I use Figma and Photoshop for design work, and I\'m currently learning React.',
-    services: 'I can help with writing and managing website content, content delivery workflows, WordPress/WooCommerce content sites, and clean static web pages. I can also help with page layouts using Figma or Photoshop and basic SEO.',
-    hire: 'Yes, I\'m accepting work. I\'m open to freelance projects and new opportunities in content writing/handling and static web design. You can reach me through the contact form or email me at pradhanskar86\u0040gmail.com.',
-    experience: 'I\'ve worked as a Content Writer at Longtail E-Media since August 2024, writing and managing website content, including hotel-related content, and supporting CMS/content workflows and basic technical tasks. I also worked as a Receptionist at Swornim Multipurpose Co-operative from August to November 2023.',
-    education: 'I\'m studying for a Bachelor in Computer Applications (BCA) at Mega College, where I started in 2023. I completed higher secondary (+2) there from 2021 to 2023.',
-    location: 'I\'m based in Lalitpur, Nepal (Nepal Time, UTC+5:45).',
-    projects: 'My featured projects include this responsive portfolio built with HTML, CSS, and JavaScript; Medical-IMS, a PHP/MySQL inventory system; MegaFoot, a PHP/MySQL shoe store; and Daura & Co., a responsive static clothing storefront built with HTML, CSS, JavaScript, and Bootstrap 5. You can find links and details in the Projects section.',
-    megafoot: 'MegaFoot is a PHP and MySQL shoe store project. It includes product/category/brand filters, a cart, wishlist, order tracking, customer accounts with OTP login, an admin panel, and eSewa/Khalti sandbox checkout. The Projects section links to a browsable storefront demo and the source on GitHub.',
-    medical: 'Medical-IMS is a PHP and MySQL medical inventory management system with a stock dashboard, product and category management, stock logs, and authenticated user accounts. The Projects section links to its GitHub repository; it does not have a live demo.',
-    daura: 'Daura & Co. is a responsive static clothing storefront built with HTML, CSS, JavaScript, and Bootstrap 5. It has product grids, category sections, cart interactions, and a mobile-first layout. See the Projects section for its live site and GitHub links.',
-    portfolio: 'This portfolio is a responsive static site built with HTML, CSS, and JavaScript. It includes light/dark themes, interactive page effects, a contact form, and this scripted FAQ chat widget.',
-    contact: 'Email me at pradhanskar86\u0040gmail.com, use the contact form, or find me on GitHub as @Sanskarpra07 and on LinkedIn as Sanskar Pradhan. My social links are also listed in the Contact section.',
-    default: 'I can answer questions about Sanskar\'s background, skills, services, work experience, education, projects, availability, location, and contact details. Try asking about one of those topics.',
-  };
+    const swap = () => {
+      if (typeof outgoing.getAnimations === 'function') {
+        outgoing.getAnimations().forEach(a => a.cancel());
+      }
+      outgoing.hidden = true;
+      incoming.hidden = false;
+      if (canAnimate) {
+        incoming.animate(
+          [
+            { opacity: 0, transform: 'translateY(8px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { duration: 380, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'backwards' }
+        );
+      }
+      busy = false;
+    };
 
-  const getAnswer = (text) => {
-    const t = text.toLowerCase().replace(/[^\w\s&.-]/g, ' ');
-    if (/(mega\s*foot|shoe store|shoe shop)/.test(t)) return answers.megafoot;
-    if (/(medical[\s-]*ims|inventory system|medical inventory)/.test(t)) return answers.medical;
-    if (/(daura|clothing store|clothes store|fashion store)/.test(t)) return answers.daura;
-    if (/(portfolio|this website|this site|your website)/.test(t)) return answers.portfolio;
-    if (/(contact|email|message|reach|linkedin|github|social|instagram|facebook)/.test(t)) return answers.contact;
-    if (/(education|study|degree|college|bca|school|student|qualifications)/.test(t)) return answers.education;
-    if (/(experience|career|previous job|work history|where.*work|work.*experience|worked|employment|longtail|receptionist)/.test(t)) return answers.experience;
-    if (/(where|location|located|based|live|from)/.test(t)) return answers.location;
-    if (/(service|offer|help with|do for me|what do you do|speciali[sz]|hire for)/.test(t)) return answers.services;
-    if (/(hire|available|freelance|opportunit|job|role|accepting work|open to work)/.test(t)) return answers.hire;
-    if (/(stack|tech|technolog|language|skill|good at|strength|tool|wordpress|woocommerce|html|css|javascript|\bjs\b|\bphp\b|mysql|react|figma|photoshop|seo|what.*use|build.*with)/.test(t)) return answers.stack;
-    if (/(project|built|work you|what have you made|what have you worked on)/.test(t)) return answers.projects;
-    if (/(who are you|who.*sanskar|about you|tell me about yourself|introduce yourself|your background)/.test(t)) return answers.intro;
-    return answers.default;
-  };
-  const addMessage = (who, body, animate) => {
-    const row = document.createElement('div');
-    row.className = `msg ${who}`;
-    const labels = { system: '// system', bot: '› sanskar-bot', user: '› you' };
-    const label = document.createElement('div');
-    label.className = 'msg-label';
-    label.textContent = labels[who];
-    row.appendChild(label);
-    const bodyEl = document.createElement('div');
-    bodyEl.className = 'msg-body';
-    bodyEl.textContent = body;
-    row.appendChild(bodyEl);
-    log.appendChild(row);
-    log.scrollTop = log.scrollHeight;
-
-    if (animate) {
-      bodyEl.textContent = '';
-      const dots = document.createElement('span');
-      dots.className = 'typing-dots';
-      dots.innerHTML = '<span></span><span></span><span></span>';
-      bodyEl.appendChild(dots);
-      log.scrollTop = log.scrollHeight;
-      setTimeout(() => {
-        bodyEl.textContent = body;
-        log.scrollTop = log.scrollHeight;
-      }, 900);
+    if (canAnimate) {
+      outgoing.animate(
+        [
+          { opacity: 1, transform: 'translateY(0)' },
+          { opacity: 0, transform: 'translateY(-8px)' },
+        ],
+        { duration: 240, easing: 'ease-in', fill: 'forwards' }
+      );
+      setTimeout(swap, 240);
+    } else {
+      swap();
     }
   };
 
-  const setDisabled = (disabled) => {
-    input.disabled = disabled;
-    const sendBtn = cform.querySelector('.chat-send');
-    if (sendBtn) sendBtn.disabled = disabled;
-    document.querySelectorAll('.chip').forEach(c => (c.disabled = disabled));
-  };
-
-  const setPlaceholder = () => {
-    input.placeholder = count >= LIMIT ? 'conversation limit reached' : 'ask anything about sanskar…';
-  };
-
-  const send = (text) => {
-    text = (text || '').trim();
-    if (!text || busy) return;
-    if (count >= LIMIT) { addMessage('system', '// conversation limit reached — refresh to start over.'); return; }
-
-    busy = true;
-    setDisabled(true);
-    count += 1;
-    input.value = '';
-    addMessage('user', text);
-
-    const reply = getAnswer(text);
-    setTimeout(() => {
-      addMessage('bot', reply, true);
-      busy = false;
-      setDisabled(false);
-      setPlaceholder();
-    }, 400);
-  };
-
-  cform.addEventListener('submit', e => {
-    e.preventDefault();
-    send(input.value);
+  const dots = notes.map((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'note-dot' + (i === current ? ' is-active' : '');
+    dot.setAttribute('aria-label', `Show note ${i + 1} of ${notes.length}`);
+    dot.setAttribute('aria-pressed', String(i === current));
+    dot.addEventListener('click', () => { show(i); restart(); });
+    dotsWrap.appendChild(dot);
+    return dot;
   });
 
-  setDisabled(false);
+  const restart = () => {
+    clearInterval(timer);
+    if (!reduced) timer = setInterval(() => show((current + 1) % notes.length), 5200);
+  };
+  const pause = () => clearInterval(timer);
+
+  if (!reduced) {
+    card.addEventListener('mouseenter', pause);
+    card.addEventListener('mouseleave', restart);
+    card.addEventListener('focusin', pause);
+    card.addEventListener('focusout', restart);
+  }
+  restart();
 })();
 
 // =====================================================

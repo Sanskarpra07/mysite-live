@@ -1,13 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Sanskar Man Pradhan — Content Writer &amp; Content Handler</title>
-    <meta
-      name="description"
-      content="Sanskar Man Pradhan — content writer and content handler based in Lalitpur, Nepal, who also designs static web pages."
-    />
+    <meta name="description" content="Sanskar Man Pradhan is a content writer and content handler based in Lalitpur, Nepal. He shapes clear website copy and content workflows, builds considered static web pages, and supports teams that publish at scale." />
     <link rel="canonical" href="https://www.sanskarmanpradhan.com.np/" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -15,89 +12,65 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f7f4ed" />
+
     <script>
-      // Apply the saved theme before first paint so light-theme visitors
-      // never see a flash of the dark background.
+      // Honour a saved dark theme before first paint.
       try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', '#fafaf7');
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
         }
       } catch (e) {}
     </script>
-    <style>
-@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:optional;src:url('assets/fonts/inter-latin.woff2') format('woff2')}
-@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.40%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 900;font-display:optional;src:url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New');size-adjust:100%;ascent-override:98%;descent-override:25%;line-gap-override:0%}
-:root{--bg:#0a0a0a;--surface:#111111;--surface-2:#161616;--border:#2e2e2e;--text:#e5e5e5;--text-bright:#ffffff;--text-dim:#9a9a9a;--text-faint:#7a7a7a;--accent:#00ff88;--accent-ink:#001a0e;--accent-dim:rgba(0,255,136,.12);--accent-glow:rgba(0,255,136,.35);--font-mono:'JetBrains Mono','JetBrains Mono Fallback',ui-monospace,Menlo,Consolas,monospace;--font-sans:Inter,'Inter Fallback',system-ui,-apple-system,sans-serif;--container:1100px;--radius:12px;--radius-sm:8px}
-[data-theme=light]{--bg:#fafaf7;--surface:#ffffff;--surface-2:#f4f4f0;--border:#e5e3dd;--text:#1a1a1a;--text-bright:#000000;--text-dim:#6b6b6b;--text-faint:#6f6f6f;--accent:#007f40;--accent-ink:#ffffff;--accent-dim:rgba(0,127,64,.12);--accent-glow:rgba(0,127,64,.3)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}ul{list-style:none}button{font-family:inherit;cursor:pointer}
-.container{max-width:var(--container);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
-.bg-layer{position:fixed;inset:0;pointer-events:none;z-index:0}.bg-grid{background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);background-size:96px 96px}.bg-dots-base{background-image:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:24px 24px}.bg-vignette{background:radial-gradient(ellipse at top,transparent 0%,var(--bg) 78%);opacity:.8}
-#site-header{position:sticky;top:0;z-index:500;background:var(--bg);border-bottom:1px solid var(--border)}.navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;min-height:57px}.brand{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-weight:600}.brand-glyph,.accent{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;list-style:none}
-.nav-links a{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:.82rem;font-weight:500;color:var(--text-dim);min-height:44px;padding:7px 12px;border-radius:var(--radius-sm)}
-.nav-drop{position:relative}.nav-drop-toggle{display:inline-flex;align-items:center;gap:6px}.nav-caret{font-size:.62rem;color:var(--text-faint)}
-.nav-drop-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:210px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);z-index:600}
-.nav-drop-menu li{flex:none}.nav-drop-menu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);font-size:.78rem}
-.nav-drop-menu .drop-ico{width:16px;text-align:center;color:var(--accent);font-size:.85rem;flex-shrink:0}
-.nav-drop-menu span{display:flex;flex-direction:column;line-height:1.35}.nav-drop-menu small{font-size:.68rem;color:var(--text-faint)}
-.nav-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-dim);font-size:.95rem}
-.hamburger{display:none;flex-direction:column;gap:5px;background:transparent;border:1px solid var(--border);padding:10px;border-radius:var(--radius-sm);width:44px;height:44px;align-items:center;justify-content:center}
-.hamburger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px}
-@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
-main{position:relative;z-index:1}.hero-section{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1fr auto;gap:clamp(32px,5vw,64px);align-items:center;padding:clamp(80px,12vh,120px) 0 60px}.hero-content{max-width:620px;min-width:0}.hero-title{font-size:clamp(2.2rem,5.5vw,3.4rem);font-weight:700;line-height:1.15;letter-spacing:-.03em;color:var(--text-bright);margin-bottom:14px}.hero-title-role{display:block;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:600;color:var(--text);letter-spacing:0;margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:.82rem;font-weight:600;border:1px solid transparent}.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.hero-aside{display:flex;flex-direction:column;align-items:stretch;gap:28px;max-width:360px;min-width:0}.profile-frame{text-align:center}.profile-frame img{width:180px;height:180px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid var(--border);margin:0 auto}.profile-caption{font-family:var(--font-mono);font-size:.75rem;color:var(--text-faint);margin-top:10px}
-.availability{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.72rem;color:var(--text-dim);margin-bottom:16px;padding:6px 12px;border:1px solid var(--border);border-radius:999px}.availability .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
-.hero-prefix{font-family:var(--font-mono);font-size:.85rem;color:var(--text-faint);margin-bottom:8px}
-.hero-role{font-size:clamp(1rem,2vw,1.15rem);font-weight:600;color:var(--text);margin-bottom:4px}.hero-loc{font-family:var(--font-mono);font-size:.85rem;color:var(--text-faint);margin-bottom:20px}.hero-summary{color:var(--text-dim);font-size:.95rem;line-height:1.7;max-width:560px;margin-bottom:24px}
-.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}.btn.ghost{background:transparent;border-color:var(--border);color:var(--text-dim)}
-.hero-social{display:flex;gap:6px;flex-wrap:wrap}.social-link{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.78rem;color:var(--text-dim);border:1px solid var(--border);min-height:44px;padding:10px 12px;border-radius:var(--radius-sm)}
-.chat-widget{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;min-width:0;overflow:hidden}.chat-corner{position:absolute;width:10px;height:10px;border:1px solid var(--accent);opacity:.5;z-index:1}.chat-corner.tl{top:-1px;left:-1px;border-right:0;border-bottom:0}.chat-corner.tr{top:-1px;right:-1px;border-left:0;border-bottom:0}.chat-corner.bl{bottom:-1px;left:-1px;border-right:0;border-top:0}.chat-corner.br{bottom:-1px;right:-1px;border-left:0;border-top:0}
-.chat-titlebar{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);padding-bottom:10px;margin-bottom:12px;border-bottom:1px dashed var(--border)}.chat-dots{display:inline-flex;gap:5px}.chat-dots i{width:8px;height:8px;border-radius:50%;background:#3a3a3a}.chat-dots i:last-child{background:var(--accent)}.chat-file{font-weight:600;white-space:nowrap}.chat-ready{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--accent)}.blip{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
-.chat-log{height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:4px 2px 10px;margin-bottom:12px}.msg{max-width:94%;font-size:13.5px;line-height:1.55;font-family:var(--font-mono)}.msg-label{font-size:11px;letter-spacing:.04em;margin-bottom:4px}.msg.system .msg-label{color:var(--text-faint)}.msg-body{color:var(--text-dim);white-space:pre-wrap;word-wrap:break-word}
-.chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-top:1px dashed var(--border);margin-bottom:10px;min-height:108px;align-content:flex-start}.chip{font-family:var(--font-mono);font-size:.75rem;padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-dim)}
-.chat-form{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px}.chat-prompt{color:var(--accent);font-family:var(--font-mono)}.chat-form input{flex:1;min-width:0;font-family:var(--font-mono);font-size:13px;color:var(--text-bright);background:transparent;border:none;outline:none}.chat-send{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.04em;padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text-dim);white-space:nowrap}
-.section{position:relative;z-index:1;padding:clamp(64px,10vw,110px) 0;border-top:1px solid var(--border)}.section-head{display:flex;gap:18px;margin-bottom:clamp(36px,6vw,56px);min-height:72px}.section-head h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700;color:var(--text-bright)}
-.about-grid{display:grid;grid-template-columns:260px 1fr;gap:clamp(28px,4vw,56px);align-items:start}.about-photo{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius)}.about-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top}
-.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:10px;top:10px;padding:10px 16px;background:var(--accent);color:var(--accent-ink);z-index:10000}
-@media(max-width:960px){.hero-section{grid-template-columns:1fr;align-items:start}.hero-aside{max-width:380px;margin:0 auto;width:100%}.about-grid{grid-template-columns:200px 1fr}}
-@media(max-width:680px){.profile-frame img{width:150px;height:150px}.about-grid{grid-template-columns:1fr}.about-photo{max-width:220px}}
-.icon{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;display:inline-block;flex-shrink:0;overflow:visible}
-.typewriter{font-family:var(--font-mono);font-size:.9rem;color:var(--text-dim);margin-bottom:28px;min-height:1.6em}.typewriter .prompt,.typewriter .accent{color:var(--accent)}.cursor-blink{display:inline-block;width:.6em;text-align:left;color:var(--accent);animation:blink 1s steps(2,start) infinite}@keyframes blink{50%{opacity:0}}
-    </style>
+    <script>
+      // Editorial intro: JS only, replayed on every page load, skipped for reduced motion.
+      (function () {
+        var root = document.documentElement;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (new URLSearchParams(window.location.search).get('intro') === '0') return;
+        root.classList.add('intro-pending');
+        // Last-resort unlock if a later script fails to parse.
+        window.setTimeout(function () {
+          root.classList.remove('intro-pending', 'intro-exiting');
+          root.classList.add('intro-complete');
+        }, 5000);
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
+
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 720px) 280px, 320px" fetchpriority="high" />
+    <link rel="stylesheet" href="css/home-editorial.css?v=25" />
+    <noscript>
+      <style>
+        @media (max-width: 980px) {
+          .navbar { flex-wrap: wrap; }
+          .nav-links { display: flex !important; flex-wrap: wrap; gap: 0 4px; padding: 8px 0 12px; border-top: 1px solid var(--rule); }
+          .hamburger { display: none !important; }
+          .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu { display: block; }
+        }
+      </style>
+    </noscript>
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sanskar Man Pradhan — Portfolio" />
+    <meta property="og:site_name" content="Sanskar Man Pradhan" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Sanskar Man Pradhan — Portfolio" />
-    <meta
-      property="og:description"
-      content="Content writer and content handler based in Lalitpur, Nepal, who also designs static web pages."
-    />
+    <meta property="og:title" content="Sanskar Man Pradhan — Content Writer &amp; Content Handler" />
+    <meta property="og:description" content="Clear words, considered pages. Content writing, content handling and static web design from Lalitpur, Nepal." />
     <meta property="og:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.png" />
-    <meta property="og:image:alt" content="Sanskar Man Pradhan — Content Writer &amp; Content Handler" />
+    <meta property="og:image:alt" content="Sanskar Man Pradhan — content writer and content handler" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content="https://www.sanskarmanpradhan.com.np/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sanskar Man Pradhan — Portfolio" />
-    <meta
-      name="twitter:description"
-      content="Content writer and content handler based in Lalitpur, Nepal, who also designs static web pages."
-    />
+    <meta name="twitter:title" content="Sanskar Man Pradhan — Content Writer &amp; Content Handler" />
+    <meta name="twitter:description" content="Clear words, considered pages. Content writing, content handling and static web design from Lalitpur, Nepal." />
     <meta name="twitter:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.png" />
-    <meta name="twitter:image:alt" content="Sanskar Man Pradhan — content writer and content handler" />
+    <meta name="twitter:image:alt" content="Sanskar Man Pradhan" />
 
-    <!-- Structured data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -105,12 +78,9 @@ main{position:relative;z-index:1}.hero-section{position:relative;z-index:1;min-h
       "@id": "https://www.sanskarmanpradhan.com.np/#website",
       "url": "https://www.sanskarmanpradhan.com.np/",
       "name": "Sanskar Man Pradhan",
-      "alternateName": "Sanskar Man Pradhan — Portfolio",
-      "description": "Content writer and content handler based in Lalitpur, Nepal, who also designs static web pages.",
+      "description": "Content writing, content handling and static web design from Lalitpur, Nepal.",
       "inLanguage": "en",
-      "publisher": {
-        "@id": "https://www.sanskarmanpradhan.com.np/#person"
-      }
+      "publisher": { "@id": "https://www.sanskarmanpradhan.com.np/#person" }
     }
     </script>
     <script type="application/ld+json">
@@ -119,128 +89,73 @@ main{position:relative;z-index:1}.hero-section{position:relative;z-index:1;min-h
       "@type": "Person",
       "@id": "https://www.sanskarmanpradhan.com.np/#person",
       "name": "Sanskar Man Pradhan",
-      "alternateName": ["Sanskar Pradhan", "Sanskar Man pradhan", "Sanskarpra07"],
       "url": "https://www.sanskarmanpradhan.com.np/",
-      "email": "pradhanskar86\u0040gmail.com",
-      "jobTitle": "Content Writer / Content Handler",
+      "jobTitle": "Content Writer & Content Handler",
       "description": "Content writer and content handler based in Lalitpur, Nepal, who also designs static web pages.",
-      "image": "https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan.jpg",
-      "knowsAbout": ["Content Writing", "Content Management", "WordPress", "WooCommerce", "Static Web Design", "HTML", "CSS", "JavaScript", "PHP", "SEO"],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Longtail E-Media"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Mega College"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Lalitpur",
-        "addressCountry": "NP"
-      },
+      "address": { "@type": "PostalAddress", "addressLocality": "Lalitpur", "addressCountry": "NP" },
       "sameAs": [
         "https://github.com/Sanskarpra07",
         "https://www.linkedin.com/in/sanskar-pradhan-246622282/",
         "https://www.facebook.com/sanskar.pradhan.5/",
         "https://www.instagram.com/theofficial_sanskar/"
-      ],
-      "mainEntityOfPage": {
-        "@type": "WebSite",
-        "@id": "https://www.sanskarmanpradhan.com.np/#website"
-      }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "@id": "https://www.sanskarmanpradhan.com.np/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What services do you offer?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "I can help with writing and managing website content, content delivery workflows, WordPress/WooCommerce content sites, and clean static web pages. I also support page layouts with Figma or Photoshop and basic SEO."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are you available for hire?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. I'm open to freelance projects and new opportunities in content writing/content handling and static web design. Reach me through the contact form or at pradhanskar86\u0040gmail.com."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where are you based?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "I'm based in Lalitpur, Nepal (Nepal Time, UTC+5:45), and I work with clients remotely."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What tools and technologies do you use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "My toolkit includes content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive web design, and SEO basics. I use Figma and Photoshop for design work, and I'm currently learning React."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you build a website for my business?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, especially if you need a clean static website, a content-focused WordPress site, or a well-structured landing page. For complex web apps that need a custom backend, I can discuss the scope and the right approach."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What kind of projects have you worked on?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "My projects include this responsive portfolio, Medical-IMS (a PHP/MySQL inventory system), MegaFoot (a PHP/MySQL shoe store demo), and Daura & Co. (a static clothing storefront). See the Projects section for details."
-          }
-        }
       ]
     }
     </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "@id": "https://www.sanskarmanpradhan.com.np/#profilepage",
-      "url": "https://www.sanskarmanpradhan.com.np/",
-      "name": "Sanskar Man Pradhan — Portfolio",
-      "mainEntity": {
-        "@id": "https://www.sanskarmanpradhan.com.np/#person"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "@id": "https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan.jpg",
-        "contentUrl": "https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan.jpg",
-        "url": "https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan.jpg",
-        "name": "Sanskar Man Pradhan portrait",
-        "caption": "Sanskar Man Pradhan — content writer and content handler in Lalitpur, Nepal",
-        "width": 640,
-        "height": 640,
-        "representativeOfPage": true
-      }
-    }
-    </script>
-
-    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 680px) 150px, 180px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/style.css?v=7" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="css/style.css?v=7" />
-    </noscript>
   </head>
   <body>
+<div id="intro" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Introduction">
+  <div class="intro-inner">
+    <div class="intro-mark" aria-hidden="true">SMP</div>
+    <div class="intro-rule" aria-hidden="true"></div>
+    <p class="intro-name">Sanskar Man Pradhan</p>
+    <p class="intro-role">Content &amp; design · Lalitpur, Nepal</p>
+    <button class="intro-skip" type="button" data-intro-skip>Skip intro</button>
+  </div>
+</div>
+<script>
+  // Drives the intro independently of main.js so a script error cannot trap the page.
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('intro-pending')) return;
+    var finished = false;
+    var pageRegions = [];
+    var previousFocus = null;
+
+    function setPageInert(on) {
+      pageRegions.forEach(function (el) {
+        if (on) el.setAttribute('inert', '');
+        else el.removeAttribute('inert');
+      });
+    }
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      setPageInert(false);
+      root.classList.remove('intro-pending');
+      root.classList.add('intro-exiting');
+      document.dispatchEvent(new CustomEvent('smp:intro-done'));
+      if (previousFocus && previousFocus.focus) previousFocus.focus();
+      window.setTimeout(function () {
+        root.classList.remove('intro-exiting');
+        root.classList.add('intro-complete');
+      }, 420);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      pageRegions = Array.prototype.slice.call(document.querySelectorAll('#site-header, #main, .site-footer, .skip-link, #hire-me'));
+      previousFocus = document.activeElement;
+      setPageInert(true);
+      var skip = document.querySelector('[data-intro-skip]');
+      if (skip) {
+        skip.addEventListener('click', finish);
+        skip.focus();
+      }
+    });
+
+    window.setTimeout(finish, 1900);
+  })();
+</script>
 <svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
   <symbol id="i-brands-bootstrap" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M333.5,201.4c0-22.1-15.6-34.3-43-34.3h-50.4v71.2h42.5C315.4,238.2,333.5,225,333.5,201.4z M517,188.6 c-9.5-30.9-10.9-68.8-9.8-98.1c1.1-30.5-22.7-58.5-54.7-58.5H123.7c-32.1,0-55.8,28.1-54.7,58.5c1,29.3-0.3,67.2-9.8,98.1 c-9.6,31-25.7,50.6-52.2,53.1v28.5c26.4,2.5,42.6,22.1,52.2,53.1c9.5,30.9,10.9,68.8,9.8,98.1c-1.1,30.5,22.7,58.5,54.7,58.5h328.7 c32.1,0,55.8-28.1,54.7-58.5c-1-29.3,0.3-67.2,9.8-98.1c9.6-31,25.7-50.6,52.1-53.1v-28.5C542.7,239.2,526.5,219.6,517,188.6z M300.2,375.1h-97.9V136.8h97.4c43.3,0,71.7,23.4,71.7,59.4c0,25.3-19.1,47.9-43.5,51.8v1.3c33.2,3.6,55.5,26.6,55.5,58.3 C383.4,349.7,352.1,375.1,300.2,375.1z M290.2,266.4h-50.1v78.4h52.3c34.2,0,52.3-13.7,52.3-39.5 C344.7,279.6,326.1,266.4,290.2,266.4z"/></symbol>
   <symbol id="i-brands-css3-alt" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 32l34.9 395.8L192 480l157.1-52.2L384 32H0zm313.1 80l-4.8 47.3L193 208.6l-.3.1h111.5l-12.8 146.6-98.2 28.7-98.8-29.2-6.4-73.9h48.9l3.2 38.3 52.6 13.3 54.7-15.4 3.7-61.6-166.3-.5v-.1l-.2.1-3.6-46.3L193.1 162l6.5-2.7H76.7L70.9 112h242.2z"/></symbol>
@@ -308,34 +223,21 @@ main{position:relative;z-index:1}.hero-section{position:relative;z-index:1;min-h
   <symbol id="i-solid-shoe-prints" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 0C352.3 0 256 32 256 32l0 128c48 0 76 16 104 32s56 32 104 32c56.4 0 176-16 176-96S512 0 416 0zM128 96c0 35.3 28.7 64 64 64l32 0 0-128-32 0c-35.3 0-64 28.7-64 64zM288 512c96 0 224-48 224-128s-119.6-96-176-96c-48 0-76 16-104 32s-56 32-104 32l0 128s96.3 32 160 32zM0 416c0 35.3 28.7 64 64 64l32 0 0-128-32 0c-35.3 0-64 28.7-64 64z"/></symbol>
   <symbol id="i-solid-shapes" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M315.4 15.5C309.7 5.9 299.2 0 288 0s-21.7 5.9-27.4 15.5l-96 160c-5.9 9.9-6.1 22.2-.4 32.2s16.3 16.2 27.8 16.2l192 0c11.5 0 22.2-6.2 27.8-16.2s5.5-22.3-.4-32.2l-96-160zM288 312l0 144c0 22.1 17.9 40 40 40l144 0c22.1 0 40-17.9 40-40l0-144c0-22.1-17.9-40-40-40l-144 0c-22.1 0-40 17.9-40 40zM128 512a128 128 0 1 0 0-256 128 128 0 1 0 0 256z"/></symbol>
 </svg>
-    <!-- Layered background -->
-    <div class="bg-layer bg-grid" aria-hidden="true"></div>
-    <div class="bg-layer bg-dots-base" aria-hidden="true"></div>
-    <div class="bg-layer bg-dots-torch" aria-hidden="true"></div>
-    <div class="bg-layer bg-vignette" aria-hidden="true"></div>
 
-    <a class="skip-link" href="#main">Skip to main content</a>
-
-    <!-- Top scroll progress bar -->
     <div id="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Navbar -->
-    <header id="site-header" role="banner">
+    <header id="site-header">
       <nav class="navbar container" aria-label="Primary navigation">
         <a href="#home" class="brand" aria-label="Homepage">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
-          <span class="brand-name">sanskar</span>
+          <span class="brand-mark">SMP</span>
+          <span class="brand-name">Sanskar Man Pradhan</span>
         </a>
 
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme">
-          <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
+        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
         </button>
-        <button
-          id="hamburger"
-          class="hamburger"
-          aria-label="Open menu"
-          aria-expanded="false"
-        >
+        <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
 
@@ -343,586 +245,386 @@ main{position:relative;z-index:1}.hero-section{position:relative;z-index:1;min-h
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#study">Study</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li class="nav-drop">
-            <a href="#projects" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">
-              Projects <svg class="icon nav-caret"  aria-hidden="true" focusable="false"><use href="#i-solid-chevron-down"></use></svg>
-            </a>
-            <ul class="nav-drop-menu" aria-label="Projects submenu">
-              <li><a href="#projects"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-layer-group"></use></svg><span>selected projects<small>featured work</small></span></a></li>
-              <li><a href="mini-projects.html"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-flask"></use></svg><span>mini projects<small>small experiments</small></span></a></li>
-            </ul>
-          </li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="blog/index.html">Blog</a></li>
+          <li><a href="blog/index.html">Journal</a></li>
         </ul>
       </nav>
     </header>
 
-    <!-- Floating hire-me button -->
-    <a id="hire-me" class="hire-me" href="#contact" aria-label="Hire me">
-      <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-paper-plane"></use></svg>
-      <span>hire me</span>
-    </a>
+    <a id="hire-me" class="hire-me" href="#contact">Let's talk</a>
 
     <main id="main">
-      <!-- ============ HERO ============ -->
+      <!-- HERO -->
       <section id="home" class="hero-section container" aria-labelledby="hero-heading">
         <div class="hero-content">
-          <div class="availability">
-            <span class="dot" aria-hidden="true"></span>
-            <span>AVAILABLE · open to roles &amp; freelance</span>
+          <div class="hero-eyebrow" data-hero-anim><span class="line" aria-hidden="true"></span><span class="eyebrow">Content &amp; design · Lalitpur, Nepal</span></div>
+          <h1 id="hero-heading" class="hero-title" data-hero-anim>Sanskar Man<br /><em>Pradhan</em></h1>
+          <p class="hero-lede" data-hero-anim>I shape clear, useful words and the pages they live on. Content writing, content handling, and considered static web design for teams that publish with purpose.</p>
+          <p class="hero-role" data-hero-anim>Content writing · Content handling · Static web design</p>
+          <div class="hero-actions" data-hero-anim>
+            <a class="btn primary" href="#projects">Selected work <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#contact">Start a conversation</a>
+            <a class="btn ghost" href="assets/Sanskar-Man-Pradhan-CV.pdf" download>View CV</a>
           </div>
-
-          <p class="hero-prefix">$ whoami</p>
-          <h1 id="hero-heading" class="hero-title">
-            <span class="accent">Hi, I'm</span> Sanskar Man Pradhan
-            <span class="hero-title-role">Content Writer &amp; Content Handler</span>
-          </h1>
-          <p class="hero-role">Static Web Design · Lalitpur, Nepal</p>
-          <p class="hero-loc">Lalitpur, Nepal</p>
-
-          <p class="hero-summary">
-            I create and manage content — from articles and website copy to
-            full content workflows — and design clean, static web pages when
-            they're needed. Clear, useful content that connects.
-          </p>
-
-          <div class="typewriter" aria-hidden="false">
-            <span class="prompt">$</span>
-            <span id="typewriter-text"></span><span class="cursor-blink">▍</span>
-          </div>
-
-          <div class="hero-ctas">
-            <a class="btn primary" href="#projects">
-              <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-terminal"></use></svg> ls projects/
-            </a>
-            <a class="btn ghost" href="#contact">
-              <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-paper-plane"></use></svg> get in touch
-            </a>
-            <a class="btn ghost" href="assets/Sanskar-Man-Pradhan-CV.pdf" download>
-              <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-download"></use></svg> cv.pdf
-            </a>
-          </div>
-
-          <div class="hero-social">
-            <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer" aria-label="GitHub profile" class="social-link"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> github</a>
-            <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn profile" class="social-link"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-linkedin-in"></use></svg> linkedin</a>
-            <a href="mailto:pradhansanskar86&#64;gmail.com" rel="me" aria-label="Email" class="social-link"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-envelope"></use></svg> email</a>
+          <div class="hero-social" data-hero-anim>
+            <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+            <a href="mailto:pradhansanskar86&#64;gmail.com" rel="me">Email</a>
           </div>
         </div>
 
         <aside class="hero-aside">
-          <figure class="profile-frame">
-            <img
-              src="assets/sanskar-man-pradhan-180.webp"
-              srcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w"
-              sizes="(max-width: 680px) 150px, 180px"
-              alt="Sanskar Man Pradhan — content writer and content handler"
-              loading="eager"
-              fetchpriority="high"
-              width="180"
-              height="180"
-            />
-            <figcaption class="profile-caption">~/profile.png</figcaption>
-          </figure>
+          <div data-hero-anim>
+            <div class="availability"><span class="dot" aria-hidden="true"></span><span>Open for select projects</span></div>
+            <figure class="portrait">
+              <img data-portrait src="assets/sanskar-man-pradhan-180.webp" srcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" sizes="(max-width: 720px) 100vw, 420px" alt="Sanskar Man Pradhan" loading="eager" fetchpriority="high" width="360" height="450" />
+              <figcaption><span>Portrait · Lalitpur</span><span>BCA · Content</span></figcaption>
+            </figure>
+          </div>
 
-          <!-- ~/ask-me.sh chat widget -->
-          <div id="chat" class="chat-widget" aria-label="Ask Sanskar anything">
-            <span class="chat-corner tl" aria-hidden="true"></span>
-            <span class="chat-corner tr" aria-hidden="true"></span>
-            <span class="chat-corner bl" aria-hidden="true"></span>
-            <span class="chat-corner br" aria-hidden="true"></span>
-
-            <div class="chat-titlebar">
-              <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="chat-file">~/ask-me.sh</span>
-              <span class="chat-ready"><span class="blip" aria-hidden="true"></span> ready</span>
+          <div id="now-card" class="now-card" aria-label="What Sanskar is working on" data-hero-anim>
+            <div class="now-head">
+              <h2>On the desk</h2>
+              <span class="eyebrow">Now · Lalitpur</span>
             </div>
-
-            <div class="chat-log" id="chat-log" aria-live="polite" aria-label="Chat messages">
-              <div class="msg system">
-                <div class="msg-label">// system</div>
-                <div class="msg-body">connected to sanskarmanpradhan.com.np — ask anything.</div>
+            <ul class="now-list">
+              <li><span class="now-key">Writing</span><span class="now-val">Website content at Longtail E-Media</span></li>
+              <li><span class="now-key">Building</span><span class="now-val">Static pages and small tools</span></li>
+              <li><span class="now-key">Learning</span><span class="now-val">React and design systems</span></li>
+            </ul>
+            <div class="now-note">
+              <div class="now-note-body" aria-live="polite">
+                <p class="now-note-text" data-note>Most days I'm shaping copy for hotel websites.</p>
+                <p class="now-note-text" data-note hidden>I like pages that load fast and say less.</p>
+                <p class="now-note-text" data-note hidden>After hours: React, design systems, better SEO writing.</p>
+              </div>
+              <div class="now-note-foot">
+                <div class="note-dots" id="note-dots" aria-label="Choose a note"></div>
+                <a class="text-link" href="blog/index.html">Journal <span aria-hidden="true">→</span></a>
               </div>
             </div>
-
-            <div class="chat-chips" id="chat-chips">
-              <button type="button" class="chip">what is your stack?</button>
-              <button type="button" class="chip">what services do you offer?</button>
-              <button type="button" class="chip">are you available for hire?</button>
-              <button type="button" class="chip">tell me about MegaFoot</button>
-              <button type="button" class="chip">what is your work experience?</button>
-              <button type="button" class="chip">what is your education?</button>
-              <button type="button" class="chip">where are you based?</button>
-            </div>
-
-            <form id="chat-form" class="chat-form" novalidate>
-              <span class="chat-prompt" aria-hidden="true">›</span>
-              <input
-                id="chat-input"
-                type="text"
-                autocomplete="off"
-                placeholder="ask anything about sanskar…"
-                aria-label="Ask a question"
-              />
-              <button type="submit" class="chat-send">send ↵</button>
-            </form>
           </div>
         </aside>
       </section>
 
-      <!-- ============ ABOUT ============ -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Content writing</span><span>Content handling</span><span>Static web design</span><span>WordPress</span><span>Lalitpur, Nepal</span>
+          <span>Content writing</span><span>Content handling</span><span>Static web design</span><span>WordPress</span><span>Lalitpur, Nepal</span>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
       <section id="about" class="section container" aria-labelledby="about-heading">
-        <div class="section-head">
-          <span class="section-id">01</span>
-          <div>
-            <h2 id="about-heading">About</h2>
-            <p class="section-path">~/about</p>
-          </div>
-        </div>
-
+        <div class="section-head" data-reveal><span class="section-index">01</span><div><h2 id="about-heading" class="section-title">About</h2><p class="eyebrow section-kicker">The person behind the words</p></div></div>
         <div class="about-grid">
-          <figure class="about-photo">
-            <img src="assets/sanskar-man-pradhan-portrait-260.webp" srcset="assets/sanskar-man-pradhan-portrait-260.webp 260w, assets/sanskar-man-pradhan-portrait-520.webp 520w" sizes="(max-width: 680px) 220px, (max-width: 960px) 200px, 260px" alt="Sanskar Man Pradhan portrait, content writer and content handler" loading="lazy" width="260" height="347" />
+          <figure class="about-photo" data-reveal>
+            <img data-portrait src="assets/sanskar-man-pradhan-portrait-260.webp" srcset="assets/sanskar-man-pradhan-portrait-260.webp 260w, assets/sanskar-man-pradhan-portrait-520.webp 520w" sizes="(max-width: 720px) 280px, 310px" alt="Sanskar Man Pradhan" loading="lazy" width="260" height="325" />
           </figure>
-
           <div class="about-body">
-            <ul class="meta-list">
-              <li><span class="k">location</span><span class="v">Lalitpur, Nepal · GMT+5:45</span></li>
-              <li><span class="k">study</span><span class="v">BCA — Mega College</span></li>
-              <li><span class="k">role</span><span class="v">Content Writer / Handler — Longtail E-Media</span></li>
-              <li><span class="k">status</span><span class="v"><span class="dot" aria-hidden="true"></span> open to work</span></li>
+            <p class="about-text" data-reveal>I'm a content writer and content handler based in Lalitpur, Nepal, currently completing a Bachelor in Computer Applications at Mega College. At Longtail E-Media I write and manage website content — much of it for hotel brands — and I support the publishing workflows that keep it live. Between writing and code, I build quiet, well-made static pages and help with layouts in Figma and Photoshop.</p>
+            <ul class="meta-list" data-reveal>
+              <li><span class="k">Based in</span><span class="v">Lalitpur, Nepal · UTC+5:45</span></li>
+              <li><span class="k">Studying</span><span class="v">BCA — Mega College</span></li>
+              <li><span class="k">Working</span><span class="v">Content Writer / Handler — Longtail E-Media</span></li>
+              <li><span class="k">Open to</span><span class="v">Freelance projects and new roles</span></li>
             </ul>
-
-            <p class="about-text">
-              I'm a BCA student and content writer/content handler who creates
-              and manages website content — including hotel-related content
-              writing — and handles CMS and content delivery workflows. When
-              needed, I also design clean static web pages and support visual
-              layout with tools like Photoshop. Alongside content work, I'm
-              currently learning React and deepening my web skills.
-            </p>
-
-            <div class="stats">
-              <div class="stat">
-                <div class="stat-num count" data-target="2">0</div>
-                <div class="stat-label">year coding</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num count" data-target="4">0</div>
-                <div class="stat-label">projects shipped</div>
-              </div>
-              <div class="stat">
-                <div class="stat-num count" data-target="2">0</div>
-                <div class="stat-label">years writing</div>
-              </div>
+            <div class="stats" data-reveal>
+              <div class="stat"><div class="stat-num count" data-target="2">2</div><div class="stat-label">Years writing</div></div>
+              <div class="stat"><div class="stat-num count" data-target="4">4</div><div class="stat-label">Projects shipped</div></div>
+              <div class="stat"><div class="stat-num count" data-target="2">2</div><div class="stat-label">Years coding</div></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ============ EXPERIENCE ============ -->
+      <!-- EXPERIENCE -->
       <section id="experience" class="section container" aria-labelledby="experience-heading">
-        <div class="section-head">
-          <span class="section-id">02</span>
-          <div>
-            <h2 id="experience-heading">Experience &amp; Education</h2>
-            <p class="section-path">~/experience</p>
+        <div class="section-head" data-reveal><span class="section-index">02</span><div><h2 id="experience-heading" class="section-title">Experience</h2><p class="eyebrow section-kicker">Where I’ve contributed</p></div></div>
+        <div class="career-layout career-layout--work">
+          <div class="career-list" data-reveal aria-label="Work experience">
+            <article class="career-entry" data-reveal>
+              <div class="career-entry-meta"><span class="career-entry-no">01</span><span class="career-entry-kind">Work</span><span class="career-entry-date">Aug — Nov 2023</span></div>
+              <h3>Receptionist</h3>
+              <p class="career-entry-place">Swornim Multipurpose Co-operative</p>
+              <ul><li>Managed front-desk service and daily visitor communication.</li><li>Kept office operations running smoothly behind the scenes.</li></ul>
+            </article>
+            <article class="career-entry" data-reveal>
+              <div class="career-entry-meta"><span class="career-entry-no">02</span><span class="career-entry-kind">Work</span><span class="career-entry-date">Aug 2024 — Present</span></div>
+              <h3>Content Writer</h3>
+              <p class="career-entry-place">Longtail E-Media</p>
+              <ul><li>Write and manage website content, including copy for hotel brands.</li><li>Support CMS workflows and content delivery.</li><li>Assist with server-side and technical publishing tasks.</li></ul>
+            </article>
           </div>
+          <figure class="career-art career-art--work" data-reveal aria-hidden="true">
+            <svg viewBox="0 0 420 340" focusable="false">
+              <circle class="career-art__halo" cx="210" cy="170" r="127" />
+              <ellipse class="career-art__orbit" cx="210" cy="170" rx="157" ry="78" transform="rotate(-27 210 170)" />
+              <circle class="career-art__orbit-dot" cx="210" cy="92" r="5" />
+              <rect class="career-art__sheet" x="112" y="46" width="196" height="245" rx="17" />
+              <circle class="career-art__badge" cx="145" cy="79" r="10" />
+              <path class="career-art__rule" d="M166 79h84" />
+              <path class="career-art__rule career-art__rule--short" d="M136 116h143M136 137h117M136 158h133" />
+              <path class="career-art__draw" d="M137 197c25-25 43 23 67-1s42-20 66-4" />
+              <path class="career-art__rule career-art__rule--short" d="M137 231h92M137 252h124" />
+              <path class="career-art__pen" d="m268 219 27-44 12 8-27 44-15 8z" />
+              <path class="career-art__pen-tip" d="m265 235 15-8-12-8z" />
+              <circle class="career-art__cursor" cx="279" cy="116" r="4" />
+            </svg>
+          </figure>
         </div>
+      </section>
 
-        <div class="exp-grid">
-          <div class="exp-col">
-            <h3 class="exp-col-title"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-briefcase"></use></svg> work</h3>
-
-            <article class="exp-card">
-              <div class="exp-card-head">
-                <div>
-                  <h4>Content Writer</h4>
-                  <p class="exp-company">Longtail E-Media</p>
-                </div>
-                <span class="exp-date">Aug 2024 – Present</span>
-              </div>
-              <span class="exp-tag">office</span>
-              <ul>
-                <li>Write and manage website content, including hotel-related content.</li>
-                <li>Support basic server management and technical tasks.</li>
-                <li>Collaborate on CMS and content delivery workflows.</li>
-              </ul>
+      <!-- STUDY -->
+      <section id="study" class="section container" aria-labelledby="study-heading">
+        <div class="section-head" data-reveal><span class="section-index">03</span><div><h2 id="study-heading" class="section-title">Study</h2><p class="eyebrow section-kicker">The foundations and what’s next</p></div></div>
+        <div class="career-layout career-layout--study">
+          <figure class="career-art career-art--study" data-reveal aria-hidden="true">
+            <svg viewBox="0 0 420 340" focusable="false">
+              <circle class="career-art__halo study-circle" cx="210" cy="166" r="126" />
+              <path class="career-art__orbit" d="M68 174c18-93 111-143 210-116 43 12 73 37 88 71" />
+              <circle class="career-art__orbit-dot" cx="366" cy="129" r="5" />
+              <path class="career-art__spark" d="M94 111v16m-8-8h16" />
+              <path class="career-art__spark career-art__spark--small" d="M319 207v12m-6-6h12" />
+              <path class="career-art__desk" d="M77 259h266" />
+              <g class="study-person">
+                <g class="study-person__float">
+                  <g class="study-head">
+                    <path class="study-person__hair" d="M184 96c-8-28 8-47 29-47 24 0 38 20 30 48-5-10-11-17-20-21-10 11-23 17-39 20z" />
+                    <circle class="study-person__skin" cx="209" cy="91" r="23" />
+                    <path class="study-person__fringe" d="M186 83c4-20 17-30 31-28 12 2 20 10 24 23-12-2-22-9-28-16-7 9-16 16-27 21z" />
+                    <circle class="study-person__glasses" cx="200" cy="94" r="6" />
+                    <circle class="study-person__glasses" cx="217" cy="94" r="6" />
+                    <path class="study-person__glasses-bridge" d="M206 94h5" />
+                    <g class="study-eyes">
+                      <circle class="study-person__eye" cx="200" cy="94" r="1.5" />
+                      <circle class="study-person__eye" cx="217" cy="94" r="1.5" />
+                    </g>
+                    <path class="study-person__feature" d="m209 97-2 7 3 1m-5 4c3 2 6 2 9 0" />
+                  </g>
+                  <path class="study-person__neck" d="M199 111h21v20h-21z" />
+                  <path class="study-person__shirt" d="M179 137c8-10 18-15 30-15 13 0 24 5 32 15l13 64h-101z" />
+                  <path class="study-person__collar" d="m197 127 12 12 12-12" />
+                  <path class="study-person__pocket" d="M229 155v16h13v-16" />
+                  <path class="study-person__arm" d="M179 145c-16 11-19 28-8 43l14 19" />
+                  <path class="study-person__arm" d="M241 145c16 11 19 28 8 43l-14 19" />
+                </g>
+              </g>
+              <path class="study-book__glow" d="M108 204c36-14 71-10 102 8 31-18 66-22 102-8v62c-36-14-71-10-102 8-31-18-66-22-102-8z" />
+              <g class="study-book">
+                <path class="study-book__page" d="M113 206c36-12 68-9 97 9v49c-31-18-64-21-97-9z" />
+                <path class="study-book__page study-book__page--right" d="M307 206c-36-12-68-9-97 9v49c31-18 64-21 97-9z" />
+                <path class="study-book__line study-book__line--left" d="M130 221c23-6 44-4 63 5m-61 8c21-5 41-3 59 6" />
+                <path class="study-book__line study-book__line--right" d="M288 221c-22-6-43-4-62 5m60 8c-21-5-41-3-59 6" />
+                <path class="study-book__spine" d="M210 215v49" />
+              </g>
+              <g class="study-hands">
+                <path class="study-person__hand" d="M185 205c-6-2-12 0-13 5-1 4 4 7 11 9l9 2c4 1 7-1 6-5-1-4-6-8-13-11z" />
+                <path class="study-person__hand" d="M235 205c6-2 12 0 13 5 1 4-4 7-11 9l-9 2c-4 1-7-1-6-5 1-4 6-8 13-11z" />
+                <path class="study-person__hand-detail" d="m176 211 9 4m-7 1 8 4m58-9-9 4m7 1-8 4" />
+              </g>
+              <g class="study-focus-icons">
+                <path d="M98 190v12m-6-6h12" />
+                <circle cx="318" cy="187" r="3" />
+                <path d="M309 199v8m-4-4h8" />
+              </g>
+              <circle class="career-art__spark career-art__spark--dot" cx="117" cy="162" r="3" />
+              <circle class="career-art__spark career-art__spark--dot" cx="302" cy="111" r="3" />
+            </svg>
+          </figure>
+          <div class="career-list" data-reveal aria-label="Education">
+            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
+              <div class="career-entry-meta"><span class="career-entry-no">01</span><span class="career-entry-kind">Study</span><span class="career-entry-date">2021 — 2023</span></div>
+              <h3>Higher Secondary (+2)</h3>
+              <p class="career-entry-place">Mega College</p>
+              <ul><li>Completed higher secondary education.</li><li>Built a foundation in academics and essential computer skills.</li></ul>
             </article>
-
-            <article class="exp-card">
-              <div class="exp-card-head">
-                <div>
-                  <h4>Receptionist</h4>
-                  <p class="exp-company">Swornim Multipurpose Co-operative</p>
-                </div>
-                <span class="exp-date">Aug 2023 – Nov 2023</span>
-              </div>
-              <span class="exp-tag">office</span>
-              <ul>
-                <li>Handled customer service and communication.</li>
-                <li>Managed day-to-day office operations.</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="exp-col">
-            <h3 class="exp-col-title"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-graduation-cap"></use></svg> education</h3>
-
-            <article class="exp-card">
-              <div class="exp-card-head">
-                <div>
-                  <h4>Bachelor in Computer Applications (BCA)</h4>
-                  <p class="exp-company">Mega College</p>
-                </div>
-                <span class="exp-date">2023 – Present</span>
-              </div>
-              <span class="exp-tag">ongoing</span>
-              <ul>
-                <li>Studying computer applications, programming, and web development.</li>
-                <li>Focusing on frontend technologies and building real projects.</li>
-              </ul>
-            </article>
-
-            <article class="exp-card">
-              <div class="exp-card-head">
-                <div>
-                  <h4>Higher Secondary (+2)</h4>
-                  <p class="exp-company">Mega College</p>
-                </div>
-                <span class="exp-date">2021 – 2023</span>
-              </div>
-              <span class="exp-tag">completed</span>
-              <ul>
-                <li>Completed higher secondary education.</li>
-                <li>Built a foundation in academics and basic computer skills.</li>
-              </ul>
+            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
+              <div class="career-entry-meta"><span class="career-entry-no">02</span><span class="career-entry-kind">Study</span><span class="career-entry-date">2023 — Present</span></div>
+              <h3>Bachelor in Computer Applications</h3>
+              <p class="career-entry-place">Mega College</p>
+              <ul><li>Studying computer applications, programming, and web development.</li><li>Building real projects with frontend technologies.</li></ul>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ SKILLS ============ -->
+      <!-- SKILLS -->
       <section id="skills" class="section container" aria-labelledby="skills-heading">
-        <div class="section-head">
-          <span class="section-id">03</span>
-          <div>
-            <h2 id="skills-heading">Skills &amp; Tools</h2>
-            <p class="section-path">~/skills</p>
-          </div>
-        </div>
-
+        <div class="section-head" data-reveal><span class="section-index">04</span><div><h2 id="skills-heading" class="section-title">Skills &amp; tools</h2><p class="eyebrow section-kicker">The tools behind the work</p></div></div>
+        <p class="skills-intro" data-reveal>A small, practical toolkit — writing first, with code and design close behind.</p>
         <div class="skills-grid">
-          <div class="skills-group">
-            <h3>languages</h3>
+          <div class="skills-group" data-reveal>
+            <div class="skill-group-head"><span class="skill-group-index">01</span><h3>Languages</h3></div>
+            <p class="skill-group-note">The building blocks when a page needs more than words.</p>
             <ul class="skill-list">
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-brands-html5"></use></svg> HTML <span class="pct">70%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="70"></div></div>
-              </li>
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-brands-css3-alt"></use></svg> CSS <span class="pct">50%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="50"></div></div>
-              </li>
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-brands-js"></use></svg> JavaScript <span class="pct">40%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="40"></div></div>
-              </li>
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-brands-php"></use></svg> PHP <span class="pct">45%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="45"></div></div>
-              </li>
+              <li><div class="skill-name">HTML <span class="pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="70" style="width: 70%"></div></div></li>
+              <li><div class="skill-name">CSS <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="width: 50%"></div></div></li>
+              <li><div class="skill-name">JavaScript <span class="pct">40%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="40" style="width: 40%"></div></div></li>
+              <li><div class="skill-name">PHP <span class="pct">45%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="45" style="width: 45%"></div></div></li>
             </ul>
           </div>
-
-          <div class="skills-group">
-            <h3>technologies</h3>
+          <div class="skills-group" data-reveal>
+            <div class="skill-group-head"><span class="skill-group-index">02</span><h3>Platforms</h3></div>
+            <p class="skill-group-note">Where content gets published, organised, and kept live.</p>
             <ul class="skill-list">
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-brands-wordpress"></use></svg> WordPress / WooCommerce <span class="pct">65%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="65"></div></div>
-              </li>
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-solid-mobile-screen-button"></use></svg> Responsive Design <span class="pct">50%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="50"></div></div>
-              </li>
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-solid-magnifying-glass"></use></svg> SEO Basics <span class="pct">55%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="55"></div></div>
-              </li>
-              <li>
-                <div class="skill-name"><svg class="icon skill-ico" aria-hidden="true" focusable="false"><use href="#i-solid-server"></use></svg> PHP Scripting <span class="pct">50%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-percent="50"></div></div>
-              </li>
+              <li><div class="skill-name">WordPress / WooCommerce <span class="pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="65" style="width: 65%"></div></div></li>
+              <li><div class="skill-name">Responsive design <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="width: 50%"></div></div></li>
+              <li><div class="skill-name">SEO basics <span class="pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="55" style="width: 55%"></div></div></li>
             </ul>
           </div>
-
-          <div class="skills-group">
-            <h3>tools</h3>
-            <div class="tool-chips">
-              <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</span>
-              <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-figma"></use></svg> Figma</span>
-              <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-paintbrush"></use></svg> Photoshop</span>
-              <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-terminal"></use></svg> Terminal</span>
-              <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-wordpress"></use></svg> WordPress</span>
-            </div>
+          <div class="skills-group" data-reveal>
+            <div class="skill-group-head"><span class="skill-group-index">03</span><h3>Studio</h3></div>
+            <p class="skill-group-note">The everyday workspace for layout and the small details.</p>
+            <div class="tool-chips"><span class="tool-chip">GitHub</span><span class="tool-chip">Figma</span><span class="tool-chip">Photoshop</span><span class="tool-chip">WordPress</span></div>
           </div>
         </div>
-
-        <div class="learning">
-          <span class="learning-label">currently learning →</span>
-          <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-react"></use></svg> React</span>
-          <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-fill-drip"></use></svg> Design Tools</span>
-          <span class="tool-chip"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-file-pen"></use></svg> SEO Writing</span>
+        <div class="learning" data-reveal>
+          <span class="learning-label"><span class="learning-dot" aria-hidden="true"></span>Currently learning</span>
+          <span class="tool-chip chip-learning">React</span>
+          <span class="tool-chip chip-learning">Design systems</span>
+          <span class="tool-chip chip-learning">SEO writing</span>
         </div>
       </section>
 
-      <!-- ============ PROJECTS ============ -->
+      <!-- PROJECTS -->
       <section id="projects" class="section container" aria-labelledby="projects-heading">
-        <div class="section-head">
-          <span class="section-id">04</span>
-          <div>
-            <h2 id="projects-heading">Selected Projects</h2>
-            <p class="section-path">~/projects</p>
-          </div>
-        </div>
-
-        <div class="projects-toolbar">
-          <span class="carousel-status" data-carousel-status aria-hidden="true">01 / 04</span>
-          <div class="carousel-nav">
-            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous project"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-chevron-left"></use></svg></button>
-            <button class="carousel-btn" type="button" data-carousel-next aria-label="Next project"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-chevron-right"></use></svg></button>
-          </div>
-        </div>
-
-        <div class="projects-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected projects carousel">
+        <div class="section-head" data-reveal><span class="section-index">05</span><div><h2 id="projects-heading" class="section-title">Some things I’ve built</h2><p class="eyebrow section-kicker">Featured work</p></div></div>
+        <div class="projects-toolbar"><span class="carousel-status" data-carousel-status aria-live="polite" aria-atomic="true" aria-label="Project position">01 / 04</span><div class="carousel-nav"><button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous project">←</button><button class="carousel-btn" type="button" data-carousel-next aria-label="Next project">→</button></div></div>
+        <div class="projects-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
           <div class="projects-grid" data-projects-track>
-          <article class="project-card" data-category="web">
-            <div class="project-num">01</div>
-            <div class="project-title">
-              <h3>Portfolio Static Site</h3>
-              <span class="project-lang">HTML · CSS · static design</span>
-            </div>
-            <p>
-              This very portfolio — a responsive static site designed and
-              hand-built with HTML, CSS, and JavaScript, including theme
-              switching, background effects, and a contact form. Designed and
-              maintained as a static web page.
-            </p>
-            <div class="project-tags">
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-html5"></use></svg> HTML</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-css3-alt"></use></svg> CSS</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-palette"></use></svg> Design</span>
-            </div>
-            <div class="project-ctas">
-              <a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-up-right-from-square"></use></svg> live</a>
-              <a class="btn small ghost" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> github</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web">
-            <div class="project-num">02</div>
-            <div class="project-title">
-              <h3>Medical-IMS Inventory System</h3>
-              <span class="project-lang">PHP · MySQL · backend</span>
-            </div>
-            <p>
-              A medical inventory management system I built myself — dashboard
-              with stock overview, product and category management, stock
-              logging, and user accounts with authentication, backed by a
-              PHP + MySQL backend (server-side app, no live demo).
-            </p>
-            <div class="project-tags">
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-php"></use></svg> PHP</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-database"></use></svg> MySQL</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-boxes-stacked"></use></svg> Inventory</span>
-            </div>
-            <div class="project-ctas">
-              <a class="btn small primary" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> github</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web">
-            <div class="project-num">03</div>
-            <div class="project-title">
-              <h3>MegaFoot Shoe Store</h3>
-              <span class="project-lang">PHP · MySQL · full stack</span>
-            </div>
-            <p>
-              A dynamic e-commerce site for shoes — product catalogue with
-              category and brand filters, cart and wishlist, order tracking,
-              customer accounts with OTP login, and an admin panel for stock,
-              orders and reports, with eSewa &amp; Khalti sandbox checkout.
-              This link opens a browsable static demo of the storefront.
-            </p>
-            <div class="project-tags">
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-php"></use></svg> PHP</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-database"></use></svg> MySQL</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-cart-shopping"></use></svg> E-commerce</span>
-            </div>
-            <div class="project-ctas">
-              <a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-up-right-from-square"></use></svg> live</a>
-              <a class="btn small ghost" href="https://github.com/Sanskarpra07/shoe_store" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> github</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web">
-            <div class="project-num">04</div>
-            <div class="project-title">
-              <h3>Daura &amp; Co. Clothing Store</h3>
-              <span class="project-lang">HTML · CSS · JS · Bootstrap 5</span>
-            </div>
-            <p>
-              A responsive static clothing storefront for Daura &amp; Co. —
-              modern apparel catalogue with product grids, category sections,
-              cart interactions and a clean mobile-first layout, built with
-              HTML, CSS, JavaScript and Bootstrap 5.
-            </p>
-            <div class="project-tags">
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-html5"></use></svg> HTML</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-css3-alt"></use></svg> CSS</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-bootstrap"></use></svg> Bootstrap</span>
-              <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-shirt"></use></svg> E-commerce</span>
-            </div>
-            <div class="project-ctas">
-              <a class="btn small primary" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-up-right-from-square"></use></svg> live</a>
-              <a class="btn small ghost" href="https://github.com/Sanskarpra07/clothes-store" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> github</a>
-            </div>
-          </article>
+            <article class="project-card" data-reveal data-reveal-delay="0" data-category="web">
+              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">SMP</span><span class="project-visual-caption">Portfolio · editorial</span></div>
+              <div class="project-content">
+                <div class="project-head"><span class="project-num">01</span><span class="project-featured">Featured project</span></div>
+                <div class="project-title"><h3><a href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">This portfolio</a></h3><span class="project-lang">HTML · CSS · JavaScript</span></div>
+                <p>A calm, editorial home for my content work — hand-built with light and dark themes, considered typography, and a working contact form.</p>
+                <ul class="project-tech-list"><li>HTML</li><li>CSS</li><li>Design</li></ul>
+                <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+              </div>
+            </article>
+            <article class="project-card project-card--reverse" data-reveal data-reveal-delay="90" data-category="web">
+              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">IMS</span><span class="project-visual-caption">Inventory · PHP/MySQL</span></div>
+              <div class="project-content">
+                <div class="project-head"><span class="project-num">02</span><span class="project-featured">Featured project</span></div>
+                <div class="project-title"><h3><a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a></h3><span class="project-lang">PHP · MySQL</span></div>
+                <p>A medical inventory system with a stock dashboard, product and category management, stock logs, and authenticated user accounts.</p>
+                <ul class="project-tech-list"><li>PHP</li><li>MySQL</li><li>Inventory</li></ul>
+                <div class="project-links"><a class="btn small primary" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+              </div>
+            </article>
+            <article class="project-card" data-reveal data-reveal-delay="180" data-category="web">
+              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">MF</span><span class="project-visual-caption">Storefront · commerce</span></div>
+              <div class="project-content">
+                <div class="project-head"><span class="project-num">03</span><span class="project-featured">Featured project</span></div>
+                <div class="project-title"><h3><a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a></h3><span class="project-lang">PHP · MySQL · E-commerce</span></div>
+                <p>A browsable shoe-store demo with filters, cart and wishlist, order tracking, OTP accounts, an admin panel, and sandbox eSewa/Khalti checkout.</p>
+                <ul class="project-tech-list"><li>PHP</li><li>MySQL</li><li>Commerce</li></ul>
+                <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">Demo</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/shoe_store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+              </div>
+            </article>
+            <article class="project-card project-card--reverse" data-reveal data-reveal-delay="270" data-category="web">
+              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">D&amp;C</span><span class="project-visual-caption">Clothing · mobile-first</span></div>
+              <div class="project-content">
+                <div class="project-head"><span class="project-num">04</span><span class="project-featured">Featured project</span></div>
+                <div class="project-title"><h3><a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a></h3><span class="project-lang">HTML · CSS · JS · Bootstrap 5</span></div>
+                <p>A mobile-first clothing storefront with product grids, category sections, and cart interactions, built with a clean, flexible layout.</p>
+                <ul class="project-tech-list"><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul>
+                <div class="project-links"><a class="btn small primary" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/clothes-store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ FAQ ============ -->
-    <section id="faq" class="section container" aria-labelledby="faq-heading">
-      <div class="section-head">
-        <span class="section-id">05</span>
-        <div>
-          <h2 id="faq-heading">Frequently Asked Questions</h2>
-          <p class="section-path">~/faq</p>
+      <!-- FAQ -->
+      <section id="faq" class="section container" aria-labelledby="faq-heading">
+        <div class="section-head" data-reveal><span class="section-index">06</span><div><h2 id="faq-heading" class="section-title">Good questions</h2><p class="eyebrow section-kicker">A few quick answers</p></div></div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item"><summary class="faq-q">What can you help with?</summary><div class="faq-a"><p>Writing and managing website content, content delivery workflows, WordPress and WooCommerce sites, and clean static pages. I can also help with layouts in Figma or Photoshop and the basics of SEO.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">Are you taking on new work?</summary><div class="faq-a"><p>Yes. I'm open to freelance projects and full-time roles in content writing, content handling, and static web design. The <a href="#contact">contact form</a> is the easiest way to start.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">Where are you based?</summary><div class="faq-a"><p>Lalitpur, Nepal (UTC+5:45). I work with clients remotely.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">What's in your toolkit?</summary><div class="faq-a"><p>Content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive design, and SEO basics. Figma and Photoshop for design; React is currently in progress.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">Can you build a site for my business?</summary><div class="faq-a"><p>Yes — especially if you need a clear static site, a content-focused WordPress site, or a well-structured landing page. For larger applications we can talk through the scope together.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">What have you worked on?</summary><div class="faq-a"><p>This portfolio, <a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a>, <a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a>, and <a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a> The <a href="#projects">work section</a> has the details.</p></div></details>
         </div>
-      </div>
+      </section>
 
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary class="faq-q">What services do you offer?</summary>
-          <div class="faq-a"><p>I can help with writing and managing website content, content delivery workflows, WordPress/WooCommerce content sites, and clean static web pages. I also support page layouts with Figma or Photoshop and basic SEO.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-q">Are you available for hire?</summary>
-          <div class="faq-a"><p>Yes. I'm open to freelance projects and new opportunities in content writing/content handling and static web design. Reach me through the <a href="#contact">contact form</a> or at <a href="mailto:pradhansanskar86&#64;gmail.com">email me</a>.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-q">Where are you based?</summary>
-          <div class="faq-a"><p>I'm based in Lalitpur, Nepal (Nepal Time, UTC+5:45), and I work with clients remotely.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-q">What tools and technologies do you use?</summary>
-          <div class="faq-a"><p>My toolkit includes content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive web design, and SEO basics. I use Figma and Photoshop for design work, and I'm currently learning React.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-q">Can you build a website for my business?</summary>
-          <div class="faq-a"><p>Yes, especially if you need a clean static website, a content-focused WordPress site, or a well-structured landing page. For complex web apps that need a custom backend, I can discuss the scope and the right approach.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary class="faq-q">What kind of projects have you worked on?</summary>
-          <div class="faq-a"><p>My projects include this responsive portfolio, <a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a> (a PHP/MySQL inventory system), <a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a> (a PHP/MySQL shoe store demo), and <a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a> (a static clothing storefront). See the <a href="#projects">Projects section</a> for details.</p></div>
-        </details>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
+      <!-- CONTACT -->
       <section id="contact" class="section container" aria-labelledby="contact-heading">
-        <div class="section-head">
-          <span class="section-id">06</span>
-          <div>
-            <h2 id="contact-heading">Get In Touch</h2>
-            <p class="section-path">~/contact</p>
-          </div>
-        </div>
-
+        <div class="section-head" data-reveal><span class="section-index">07</span><div><h2 id="contact-heading" class="section-title">Let's begin</h2><p class="eyebrow section-kicker">Tell me what you're working on</p></div></div>
         <div class="contact-grid">
-          <div class="contact-info">
-            <p class="contact-intro">
-              Have a project in mind or want to collaborate? I'd love to hear
-              from you. <span class="accent">● replies in &lt; 24h</span>
-            </p>
+          <div class="contact-info" data-reveal>
+            <p class="contact-intro">Have a project in mind? Tell me about it — I usually reply within a day.</p>
             <ul class="contact-list">
-              <li><span class="contact-key">email</span><a class="contact-val" href="mailto:pradhansanskar86&#64;gmail.com">email me</a></li>
-              <li><span class="contact-key">location</span><span class="contact-val">Lalitpur, Nepal · GMT+5:45</span></li>
-              <li><span class="contact-key">status</span><span class="contact-val">accepting work</span></li>
-              <li><span class="contact-key">stack</span><span class="contact-val">Content Writing / Handling · Static Web Design · WordPress</span></li>
-              <li><span class="contact-key">github</span><a class="contact-val" href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">@Sanskarpra07</a></li>
-              <li><span class="contact-key">linkedin</span><a class="contact-val" href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">Sanskar Pradhan</a></li>
-              <li><span class="contact-key">facebook</span><a class="contact-val" href="https://www.facebook.com/sanskar.pradhan.5/" target="_blank" rel="me noopener noreferrer">Sanskar Pradhan</a></li>
-              <li><span class="contact-key">instagram</span><a class="contact-val" href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="me noopener noreferrer">@theofficial_sanskar</a></li>
+              <li><span class="contact-key">Email</span><a class="contact-val" href="mailto:pradhansanskar86&#64;gmail.com">pradhansanskar86@gmail.com</a></li>
+              <li><span class="contact-key">Location</span><span class="contact-val">Lalitpur, Nepal · UTC+5:45</span></li>
+              <li><span class="contact-key">Status</span><span class="contact-val">Open for select projects</span></li>
+              <li><span class="contact-key">Focus</span><span class="contact-val">Content · Static web design · WordPress</span></li>
+              <li><span class="contact-key">GitHub</span><a class="contact-val" href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">@Sanskarpra07</a></li>
+              <li><span class="contact-key">LinkedIn</span><a class="contact-val" href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">Sanskar Pradhan</a></li>
             </ul>
           </div>
-
-          <form id="contact-form" class="contact-form" action="https://formspree.io/f/xvzedvlq" method="POST" novalidate>
-            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
-            <label class="hp-field" aria-hidden="true">website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-            <div class="field">
-              <label for="name">name</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
-            </div>
-            <div class="field">
-              <label for="email">email</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="your@email.com" required />
-            </div>
-            <div class="field">
-              <label for="subject">subject</label>
-              <input id="subject" name="subject" type="text" autocomplete="off" placeholder="What's this about?" />
-            </div>
-            <div class="field">
-              <label for="message">message</label>
-              <textarea id="message" name="message" rows="5" autocomplete="off" placeholder="Tell me about your project..." required></textarea>
-            </div>
-            <div class="field-actions">
-              <button type="submit" class="btn primary btn-full"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-paper-plane"></use></svg> send message</button>
-              <div id="form-status" role="status" aria-live="polite"></div>
-            </div>
+          <form id="contact-form" class="contact-form" action="https://formspree.io/f/xvzedvlq" method="POST" novalidate data-reveal>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+            <label class="hp-field" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required /></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></div>
+            <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" autocomplete="off" placeholder="What's this about?" /></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Tell me a little about it…" required></textarea></div>
+            <div class="field-actions"><button type="submit" class="btn primary btn-full">Send message</button><div id="form-status" role="status" aria-live="polite"></div></div>
           </form>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
-          <span>Sanskar Man Pradhan</span>
+    <footer class="site-footer site-footer--feature">
+      <span class="footer-watermark" aria-hidden="true">SMP</span>
+      <div class="container footer-feature">
+        <div class="footer-feature-top">
+          <div>
+            <p class="footer-kicker"><span class="line" aria-hidden="true"></span> Open for work</p>
+            <h2>Have something<br /><em>worth saying?</em></h2>
+            <p class="footer-lede">Freelance projects, full-time roles, or a quick question — I'm open to all three.</p>
+          </div>
+          <a class="footer-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
         </div>
-
-        <nav class="footer-social" aria-label="Social media">
-          <a href="https://www.facebook.com/sanskar.pradhan.5/" target="_blank" rel="me noopener noreferrer" aria-label="Facebook profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-facebook-f"></use></svg></a>
-          <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer" aria-label="GitHub profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg></a>
-          <a href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="me noopener noreferrer" aria-label="Instagram profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-instagram"></use></svg></a>
-          <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-linkedin-in"></use></svg></a>
-        </nav>
-
-        <div class="footer-meta">
-          <span>© <span id="year"></span></span>
-          <span class="separator">/</span>
-          <span>content &amp; static web design · self-hosted</span>
+        <div class="footer-feature-links">
+          <a href="mailto:pradhansanskar86&#64;gmail.com">
+            <span class="footer-link-label">Email</span>
+            <span class="footer-link-text">pradhansanskar86&#64;gmail.com <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <a href="blog/index.html">
+            <span class="footer-link-label">Writing</span>
+            <span class="footer-link-text">Journal <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <a href="sitemap.xml">
+            <span class="footer-link-label">Index</span>
+            <span class="footer-link-text">Sitemap <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <div class="footer-feature-bottom">
+          <div class="footer-utility"><h3>Based in</h3><p>Lalitpur, Nepal</p></div>
+          <div class="footer-utility"><h3>Local time</h3><p id="local-time">--:-- NPT</p></div>
+          <nav class="footer-social" aria-label="Social media">
+            <a href="https://www.facebook.com/sanskar.pradhan.5/" target="_blank" rel="me noopener noreferrer">Facebook</a>
+            <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="me noopener noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+          </nav>
+          <div class="footer-meta">© <span id="year">2026</span> Sanskar Man Pradhan</div>
         </div>
       </div>
     </footer>
 
-    <button id="back-to-top" class="back-top" aria-label="Back to top"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-up"></use></svg></button>
+    <button id="back-to-top" class="back-top" aria-label="Back to top">↑</button>
 
-    <!-- Scripts -->
-    <script src="js/main.js?v=6" defer></script>
+    <script src="js/main.js?v=22" defer></script>
     <script src="js/analytics.js" defer></script>
-
-    <!-- Visitor analytics (GoatCounter — privacy-friendly, cookie-free)
-         Replace YOUR-CODE with your GoatCounter site code, then remove this comment.
-         Get a free code at https://www.goatcounter.com/ -->
-    <script data-goatcounter="https://sanskar.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://sanskar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>

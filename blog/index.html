@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,16 +15,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f7f4ed" />
     <script>
-      // Apply the saved theme before first paint so light-theme visitors
-      // never see a flash of the dark background.
       try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', '#fafaf7');
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
         }
       } catch (e) {}
     </script>
@@ -110,10 +106,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../css/style.css?v=7" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="../css/style.css?v=7" />
-    </noscript>
+    <link rel="stylesheet" href="../css/home-editorial.css?v=25" />
+    <link rel="stylesheet" href="../css/site-editorial.css?v=1" />
   </head>
   <body>
 <svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
@@ -188,16 +182,13 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
     <div class="bg-layer bg-dots-torch" aria-hidden="true"></div>
     <div class="bg-layer bg-vignette" aria-hidden="true"></div>
 
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header id="site-header" role="banner">
       <nav class="navbar container" aria-label="Primary navigation">
-        <a href="../index.html#home" class="brand" aria-label="Homepage">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
-          <span class="brand-name">sanskar</span>
-        </a>
+        <a href="../index.html#home" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
 
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme">
+        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
           <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
         </button>
         <button
@@ -213,15 +204,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <li><a href="../index.html#home">Home</a></li>
           <li><a href="../index.html#about">About</a></li>
           <li><a href="../index.html#experience">Experience</a></li>
-          <li class="nav-drop">
-            <a href="../index.html#projects" class="nav-drop-toggle" aria-expanded="false" aria-haspopup="true">
-              Projects <svg class="icon nav-caret"  aria-hidden="true" focusable="false"><use href="#i-solid-chevron-down"></use></svg>
-            </a>
-            <ul class="nav-drop-menu" aria-label="Projects submenu">
-              <li><a href="../index.html#projects"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-layer-group"></use></svg><span>selected projects<small>featured work</small></span></a></li>
-              <li><a href="../mini-projects.html"><svg class="icon drop-ico"  aria-hidden="true" focusable="false"><use href="#i-solid-flask"></use></svg><span>mini projects<small>small experiments</small></span></a></li>
-            </ul>
-          </li>
+          <li><a href="../index.html#study">Study</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
           <li><a href="index.html" class="active">Blog</a></li>
         </ul>
@@ -229,23 +213,24 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
     </header>
 
     <main id="main" class="section container">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <span class="section-id">blog</span>
         <div>
           <h1 id="blog-heading">Blog</h1>
-          <p class="section-path">~/blog</p>
+          <p class="section-path">Field notes on content & design</p>
         </div>
       </div>
 
-      <p class="blog-intro">
+      <p class="blog-intro" data-reveal>
         Original writing on content handling, website content strategy, and
-        static web design. New posts regularly.
+        static web design. Written from real work, shared when there's
+        something useful to say.
       </p>
 
       <h2 class="sr-only">All posts</h2>
 
       <div class="blog-grid">
-        <article class="post-card">
+        <article class="post-card" data-reveal data-reveal-delay="0">
           <div class="post-date">Feb 2026</div>
           <h3 class="post-title"><a href="why-content-handling-matters.html">Why Content Handling Matters for Your Website</a></h3>
           <p class="post-excerpt">
@@ -256,7 +241,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <span class="tag"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-pen"></use></svg> Content</span>
         </article>
 
-        <article class="post-card">
+        <article class="post-card" data-reveal data-reveal-delay="90">
           <div class="post-date">Jan 2026</div>
           <h3 class="post-title"><a href="static-web-design-basics.html">Static Web Design Basics: When Simple Beats Complex</a></h3>
           <p class="post-excerpt">
@@ -268,15 +253,15 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
         </article>
       </div>
 
-      <div class="back-home">
-        <a class="btn ghost" href="../index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-terminal"></use></svg> back to home</a>
+      <div class="back-home" data-reveal>
+        <a class="btn ghost" href="../index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-left"></use></svg> back to home</a>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
+          <span class="brand-mark" aria-hidden="true">SMP</span>
           <span>Sanskar Man Pradhan</span>
         </div>
         <nav class="footer-social" aria-label="Social media">
@@ -286,14 +271,14 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-linkedin-in"></use></svg></a>
         </nav>
         <div class="footer-meta">
-          <span>© <span id="year"></span></span>
+          <span>© <span id="year">2026</span></span>
           <span class="separator">/</span>
           <span>content &amp; static web design · self-hosted</span>
         </div>
       </div>
     </footer>
 
-    <script src="../js/main.js?v=6" defer></script>
+    <script src="../js/main.js?v=19" defer></script>
     <script src="../js/analytics.js" defer></script>
 
     <script data-goatcounter="https://sanskar.goatcounter.com/count"

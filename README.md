@@ -13,15 +13,18 @@ Live at [www.sanskarmanpradhan.com.np](https://www.sanskarmanpradhan.com.np/).
 
 | Page | What it does |
 | --- | --- |
-| `index.html` | The main portfolio. Hero, About, Experience, Skills, Projects, and Contact all live on this one page. |
-| `mini-projects.html` | Six small interactive tools I built to practise JavaScript. |
+| `index.html` | The main portfolio. Hero, About, Experience, Skills, Projects, FAQ, and Contact on one page. |
+| `mini-projects.html` | Seven small interactive tools I built to practise JavaScript. Kept in the repo for local access only — not linked from any page and excluded from the sitemap and search engines. |
+| `music.html` | A small player for my recorded songs. |
 | `blog/index.html` | The blog, listing every post. |
 | `blog/why-content-handling-matters.html` | Why content structure and upkeep matter more than design. |
 | `blog/static-web-design-basics.html` | Why a plain static page is the right call for most small projects. |
 | `shoe-store/` | Static demo of MegaFoot, my PHP + MySQL shoe store (linked from the projects section). |
-| `404.html` | A custom "page not found" page, styled like a terminal error. |
+| `404.html` | A custom editorial "page not found" page. |
 
-### The mini projects
+### The mini projects (local only, unlinked)
+
+These are kept in the repo for local access only. No page links to `mini-projects.html`, it is not in `sitemap.xml`, and `robots.txt` plus a `noindex` meta tag keep it out of search results.
 
 Each one is a single self-contained demo on `mini-projects.html`:
 
@@ -29,83 +32,123 @@ Each one is a single self-contained demo on `mini-projects.html`:
 - **To-do list** — add, complete, and delete tasks. Saved in the browser, so it survives a refresh.
 - **Calculator** — four functions, with a hand-written expression parser instead of `eval`.
 - **Password generator** — random passwords with a live strength meter.
+- **MD5 cracker** — recover weak hashes from a dictionary, a wordlist, or numeric PINs, entirely in the browser.
 - **Dice roller** — roll two dice, with a history of recent rolls.
 - **Word counter** — live word, character, sentence, and reading-time counts. Useful for writing.
 
 ---
 
-## Features
+## Design and features
 
-- **Dark and light themes** — toggled from the nav bar. Your choice is remembered
-  in the browser between visits, and the correct theme is applied before the page
-  paints, so there's no flash of the wrong colours.
-- **Terminal-inspired design** — a layered grid-and-dot background, a green accent
-  colour, and a spotlight that follows your cursor on the hero.
-- **Chat assistant** — a small terminal-style widget in the Contact section that
-  answers questions about me. It's plain JavaScript running in the page; nothing
-  is sent to a third-party service.
+- **Editorial minimal identity** — a warm paper canvas, ink text, burnt-sienna
+  accent, large serif headings, hairline rules, and generous whitespace. The
+  former terminal theme (grid background, green accent, cursor spotlight, `~/`
+  prompts) has been removed across the whole site.
+- **Dark and light themes** — light is the default; dark is applied from a saved
+  choice before first paint, so there is no flash of the wrong colours. The
+  toggle lives in the nav bar on every page.
+- **Intro on every load** — the homepage opens with a short paper-coloured card
+  (initials, hairline rule, name, role) that fades into the hero. It replays on
+  every page load and refresh, has a Skip control, and is controlled by a small
+  inline script so a later script error cannot trap the page. Add `?intro=0` to
+  the homepage URL to skip it for testing.
+- **Motion, where it helps** — staggered hero entrances, scroll-triggered
+  reveals, drawn section rules, portrait wipes, a slow homepage ticker,
+  availability pulse, button sweeps, card lifts, an animated FAQ open, a
+  header that settles on scroll, a rotating note card, and a scroll-driven
+  experience/study path with milestone jump links and active states. The music
+  player's equaliser animates only while playing.
+- **Reduced-motion and no-JS friendly** — all motion is skipped when
+  `prefers-reduced-motion: reduce` is set, and nothing is hidden by CSS before
+  JavaScript runs, so the pages stay readable without scripts. The intro is
+  added only by JavaScript and has a five-second safety unlock.
+- **"On the desk" card** — the old scripted chat widget was removed. In the
+  homepage hero it now shows a short Writing / Building / Learning snapshot,
+  a rotating set of notes with dot controls, and a direct Journal link.
+- **Footer** — the homepage closes with an oversized editorial invitation,
+  direct contact links, live Nepal local time, and a compact utility row. The
+  structure takes cues from Dennis Snellenberg's footer, but the words, layout
+  and styling are written for this site.
 - **FAQ section** — visible question-and-answer section on the homepage, with
   matching `FAQPage` JSON-LD for search engines.
-- **Fully responsive** — a hamburger menu on mobile, fluid layout throughout.
+- **Fully responsive** — hamburger menu on mobile, fluid type and grids, and
+  breakpoints at 980px, 720px, and 420px.
 - **Search engine basics** — structured data (JSON-LD), social preview tags,
   canonical URLs, `robots.txt`, `ads.txt`, and an XML sitemap.
 - **Readable sitemap** — open `sitemap.xml` in a browser and it renders as a
   styled table instead of raw XML.
-- **Accessible markup** — a skip-to-content link on the main pages, `aria-label`s
-  on interactive elements, labelled form fields, and `autocomplete` hints so
-  browsers can fill the contact form.
+- **Accessible markup** — skip-to-content link, `aria-label`s on interactive
+  elements, labelled form fields, `aria-live` where content updates, and
+  `autocomplete` hints so browsers can fill the contact form.
 - **Downloadable CV** and real photographs rather than stock images.
 
 ---
 
 ## How it's put together
 
-Fonts are self-hosted: JetBrains Mono (terminal-flavoured text) and Inter (body
-copy) live in `assets/fonts/`. Icons are inline SVGs from `assets/icons.svg`
-(injected per page as a hidden symbol sprite), so there are no icon font files.
-Everything else is hand-written.
+There is no build step. Each interior page keeps a small inline critical-CSS
+block for layout stability; the editorial stylesheets load after it and remap
+its CSS variables to the new palette. `css/style.css` and
+`css/mini-projects.css` are retained for reference but are **no longer loaded**
+by the main site.
 
-The contact form posts to [Formspree](https://formspree.io/), a hosted form
-service. Hidden decoy fields catch automated spam submissions. Visits are counted
-with Google Analytics and GoatCounter; the shoe-store demo also loads Bootstrap
-and SweetAlert2 from a CDN.
+- `css/home-editorial.css` is the design system: tokens, typography, header,
+  buttons, homepage sections, motion, and responsive rules.
+- `css/site-editorial.css` extends it to the interior pages. It remaps the
+  older inline variables (`--bg`, `--surface`, `--accent`, and so on) to the
+  editorial palette and styles the mini-project cards, blog cards, article
+  typography, music player, and 404 page.
+
+Fonts are self-hosted: Inter (body copy) and JetBrains Mono (small labels and
+code-like text) live in `assets/fonts/`. Headlines use a system serif stack, so
+no extra font file is needed. Icons are inline SVGs injected per page as a
+hidden symbol sprite, so there are no icon font files.
 
 `js/main.js` is loaded with `defer`, which means the browser downloads it while
 still reading the page and runs it once the HTML is parsed. Every page repeats
 one short inline script in its `<head>` to apply the saved theme before first
 paint — that inline copy is deliberate, and it is what prevents the theme flash.
 
+The contact form posts to [Formspree](https://formspree.io/), a hosted form
+service. Hidden decoy fields catch automated spam submissions. Visits are counted
+with Google Analytics and GoatCounter; the shoe-store demo also loads Bootstrap
+and SweetAlert2 from a CDN.
+
 ---
 
 ## Files
 
 ```
-index.html              Main portfolio page (includes FAQ)
-mini-projects.html      The six demos
+index.html              Main portfolio page (hero, sections, FAQ, contact)
+mini-projects.html      The seven demos
+music.html              Recorded songs + audio player
 404.html                Custom not-found page
 blog/                   Blog index and posts
 
-css/style.css           All styling for every page
-css/mini-projects.css   Styling specific to the mini projects
+css/home-editorial.css  Editorial design system + homepage styling
+css/site-editorial.css  Editorial styling for interior pages
+css/style.css           Legacy stylesheet (kept, not loaded by main pages)
+css/mini-projects.css   Legacy mini-project stylesheet (kept, not loaded)
 
-js/main.js              Theme toggle, menu, scroll effects, music player, chat
-js/mini-projects.js     Logic for the six demos
+js/main.js              Theme, menu, scroll motion, reveals, note rotator, player
+js/mini-projects.js     Logic for the seven demos
 js/analytics.js         Analytics configuration
 
 assets/icons.svg        SVG icon sprite (symbols injected into pages)
-assets/                 Photos, fonts, CV (PDF), and audio tracks
+assets/                 Photos, fonts, CV (PDF), audio tracks, OG image
 sitemap.xml             Every page listed for search engines
 sitemap.xsl             Makes that sitemap render as a styled table
 robots.txt              Points crawlers to the sitemap
 ads.txt                 Declares that no ad sellers are authorized
 favicon.png / .svg      Site icons
 CNAME                   Custom domain setting for GitHub Pages
+deploy-handoff.md       Shoe-store deployment notes (separate project)
 ```
 
-Colours and fonts are defined once as CSS variables at the top of
-`css/style.css`. The light theme is a single block of overrides just below them,
-so changing the palette means editing one place rather than hunting through the
-stylesheet.
+Colours and fonts are defined once as CSS variables in the `:root` block at
+the top of `css/home-editorial.css`, with dark overrides in `[data-theme='dark']`.
+`css/site-editorial.css` contains a small matching token map for the older
+inline CSS variables used by the interior pages.
 
 ---
 
@@ -115,11 +158,14 @@ There's no build step, so any static file server works. From the project folder:
 
 ```bash
 npx serve .
+# or
+python3 -m http.server 5500
 ```
 
 Then open the address it prints. Opening `index.html` directly from the file
-system mostly works, but a real server is closer to how the site is actually
-hosted.
+system mostly works, but a real server is closer to how the site is hosted.
+Because stylesheets and scripts carry version query strings for cache busting,
+do a hard refresh (Cmd/Ctrl + Shift + R) after editing them.
 
 ---
 
@@ -128,12 +174,68 @@ hosted.
 **Update the copy or sections** — edit `index.html`. Each section has an HTML
 comment marking where it starts and ends.
 
-**Change the colours** — edit the variables in the `:root` block at the top of
-`css/style.css`, and the `[data-theme="light"]` block below it for light mode.
+**Change the first impression** — the hero `h1` in `#home` is your name; the
+paragraph below it says what you do. Keep both visible without scrolling. The
+numbers and skill-bar widths in `#about` and `#skills` are written as final
+values in the HTML, so they stay correct without JavaScript; `js/main.js` only
+animates them when motion is allowed.
+
+**Change the experience path** — edit the four `.journey-card` articles in
+`#experience`, and keep the matching `.journey-dot` links and their
+`data-journey-jump` values in the same order. On wide screens with motion
+allowed, `js/main.js` turns the section into a sticky, scroll-driven path with
+a progress rail and clickable milestones. With reduced motion, no JavaScript,
+or a narrow screen, the same cards stay in a readable vertical stack.
+
+**Change the intro card** — edit `#intro` at the top of `index.html` and the
+`.intro-*` rules in `css/home-editorial.css`. Its timing lives in the inline
+script beside the markup; `1900` is how long the card stays before fading.
+It replays on every load; add `?intro=0` to the homepage URL to skip it for
+testing.
+
+**Change the featured projects** — edit the four `.project-card` articles in
+`#projects` of `index.html`. Each card is an alternating featured row: a large
+typographic visual panel beside a copy column with a number, a “Featured
+project” label, a linked title, description, stack list and links. Add
+`project-card--reverse` to flip the visual to the right. `js/main.js` clones
+those cards to make the carousel loop, so keep the same `.project-visual` and
+`.project-content` structure when adding or removing one.
+
+**Change the colours** — edit `:root` and `[data-theme='dark']` in
+`css/home-editorial.css`, then keep the token values at the top of
+`css/site-editorial.css` in sync so the interior pages match.
+
+**Change the homepage side card** — edit `#now-card` in `index.html`. The three
+note lines are the `[data-note]` paragraphs; the first one is what appears
+without JavaScript.
 
 **Write a blog post** — copy an existing file in `blog/`, rename it, and update
 the `<title>`, meta description, canonical URL, and Open Graph tags. Then add a
 card to the grid in `blog/index.html` and a new entry in `sitemap.xml`.
+
+**Add a reveal animation** — put `data-reveal` on an element (and optionally
+`data-reveal-delay="90"` for a stagger). `js/main.js` observes it automatically.
+
+---
+
+## Last self-audit (2026-11-28)
+
+Checked locally before handoff:
+
+- All 4 JavaScript files pass `node --check`; HTML parses; all 7 CSS files have
+  balanced braces and resolvable `url()` references.
+- All local links, stylesheets, scripts, images, fonts, audio, and the CV resolve.
+  The only unresolved references are `add_to_cart.php` and
+  `process_customer_login.php` inside the static `shoe-store/` demo — those are
+  intentional pointers to the separate PHP backend.
+- `sitemap.xml` lists every public page, including `music.html`; JSON-LD blocks
+  parse as valid JSON; no duplicate element IDs.
+- Reduced-motion rules exist in both editorial stylesheets, and no reveal rule
+  hides content before JavaScript runs. The intro is JavaScript-gated, replays
+  on every load, is skippable, and has a five-second safety unlock.
+
+The live site had not been updated at the time of this audit — changes were
+uncommitted locally.
 
 ---
 
@@ -143,7 +245,8 @@ Latest review 2026-11-21 (previous review 2026-10-26). The site is static GitHub
 Pages content, with no site-side login or database. Fixed in the earlier review:
 the shoe-store notification helper now displays message content as text instead
 of injecting it as HTML, preventing markup-based script injection through
-notification messages.
+notification messages. The 2026-11 design work added no new third-party scripts
+or services.
 
 - [ ] **Add a privacy notice.** Explain that contact form submissions (name,
   email, subject, and message) are sent to Formspree, and that visits are counted

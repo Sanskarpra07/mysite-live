@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,16 +15,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f7f4ed" />
     <script>
-      // Apply the saved theme before first paint so light-theme visitors
-      // never see a flash of the dark background.
       try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', '#fafaf7');
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
         }
       } catch (e) {}
     </script>
@@ -40,6 +36,8 @@
 
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/home-editorial.css?v=25" />
+    <link rel="stylesheet" href="css/site-editorial.css?v=1" />
         <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:optional;src:url('assets/fonts/inter-latin.woff2') format('woff2')}
 @font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.40%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
@@ -271,61 +269,29 @@
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header id="site-header" role="banner">
-      <nav class="navbar" aria-label="Primary navigation">
-        <a href="/" class="brand" aria-label="Homepage">
-          <span class="brand-glyph" aria-hidden="true">~/</span>
-          <span class="brand-name">sanskar</span>
-        </a>
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a href="/" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
+        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
           <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
         </button>
       </nav>
     </header>
 
-    <main>
-      <div class="terminal">
-        <div class="term-window" role="alert">
-          <div class="term-bar">
-            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="term-file">~/404.sh</span>
-          </div>
-          <div class="term-body">
-            <div class="line"><span class="prompt">$</span> ls ./requested/page</div>
-            <div class="line" style="color:var(--text-faint)">ls: cannot access 'page': No such file or directory</div>
-            <h1 class="code-404" aria-label="404, page not found">404</h1>
-            <div class="msg">nothing found here.</div>
-            <p class="hint">
-              the page you're looking for doesn't exist — it may have moved,
-              been renamed, or never existed. the files you're probably after are below.
-            </p>
-            <div class="actions">
-              <a class="btn primary" href="/"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-terminal"></use></svg> cd ~/</a>
-              <a class="btn ghost" href="/blog/index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-pen"></use></svg> blog</a>
-              <a class="btn ghost" href="/sitemap.xml"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-list"></use></svg> sitemap</a>
-            </div>
-          </div>
+    <main id="main" class="container page-404">
+      <div class="not-found" data-hero-anim>
+        <p class="eyebrow">Lost page · 404</p>
+        <h1>404</h1>
+        <p class="not-found-lede">Nothing lives at this address.</p>
+        <p class="not-found-hint">The page may have moved, been renamed, or never existed. These are good places to start instead.</p>
+        <div class="not-found-actions">
+          <a class="btn primary" href="/">Home <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="/blog/index.html">Journal</a>
+          <a class="btn ghost" href="/sitemap.xml">Sitemap</a>
         </div>
       </div>
     </main>
   </body>
-  <script>
-    const t = document.getElementById('theme-toggle');
-    const icon = t ? t.querySelector('.icon, svg, i') : null;
-    const root = document.documentElement;
-    const apply = (theme) => {
-      root.setAttribute('data-theme', theme);
-      if (icon) { var use = icon.querySelector('use'); if (use) use.setAttribute('href', '#i-solid-' + (theme === 'light' ? 'sun' : 'moon')); }
-    };
-    const readTheme = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
-    const writeTheme = (v) => { try { localStorage.setItem('theme', v); } catch (e) {} };
-    const saved = readTheme();
-    if (saved === 'light') apply('light');
-    if (t) t.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      apply(next);
-      writeTheme(next);
-    });
-  </script>
+  <script src="js/main.js?v=19" defer></script>
   <script src="js/analytics.js" defer></script>
   <script data-goatcounter="https://sanskar.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
