@@ -55,9 +55,9 @@ Each one is a single self-contained demo on `mini-projects.html`:
 - **Motion, where it helps** — staggered hero entrances, scroll-triggered
   reveals, drawn section rules, portrait wipes, a slow homepage ticker,
   availability pulse, button sweeps, card lifts, an animated FAQ open, a
-  header that settles on scroll, a rotating note card, and a scroll-driven
-  experience/study path with milestone jump links and active states. The music
-  player's equaliser animates only while playing.
+  header that settles on scroll, a rotating note card, a scroll-built experience
+  tower with floor jump tabs and drag rotation, and a study illustration with
+  active milestones. The music player's equaliser animates only while playing.
 - **Reduced-motion and no-JS friendly** — all motion is skipped when
   `prefers-reduced-motion: reduce` is set, and nothing is hidden by CSS before
   JavaScript runs, so the pages stay readable without scripts. The intro is
@@ -102,7 +102,9 @@ by the main site.
 Fonts are self-hosted: Inter (body copy) and JetBrains Mono (small labels and
 code-like text) live in `assets/fonts/`. Headlines use a system serif stack, so
 no extra font file is needed. Icons are inline SVGs injected per page as a
-hidden symbol sprite, so there are no icon font files.
+hidden symbol sprite, so there are no icon font files. Three.js r128 is
+vendored in `assets/vendor/` for the homepage tower and projects deck, with its
+MIT licence alongside it; no CDN is required at runtime.
 
 `js/main.js` is loaded with `defer`, which means the browser downloads it while
 still reading the page and runs it once the HTML is parsed. Every page repeats
@@ -131,6 +133,8 @@ css/style.css           Legacy stylesheet (kept, not loaded by main pages)
 css/mini-projects.css   Legacy mini-project stylesheet (kept, not loaded)
 
 js/main.js              Theme, menu, scroll motion, reveals, note rotator, player
+js/experience-tower.js  Three.js experience tower on the homepage
+js/projects-deck.js     Three.js projects deck on the homepage
 js/mini-projects.js     Logic for the seven demos
 js/analytics.js         Analytics configuration
 
@@ -180,12 +184,11 @@ numbers and skill-bar widths in `#about` and `#skills` are written as final
 values in the HTML, so they stay correct without JavaScript; `js/main.js` only
 animates them when motion is allowed.
 
-**Change the experience path** — edit the four `.journey-card` articles in
-`#experience`, and keep the matching `.journey-dot` links and their
-`data-journey-jump` values in the same order. On wide screens with motion
-allowed, `js/main.js` turns the section into a sticky, scroll-driven path with
-a progress rail and clickable milestones. With reduced motion, no JavaScript,
-or a narrow screen, the same cards stay in a readable vertical stack.
+**Change the experience tower** — edit the `floors` array in
+`js/experience-tower.js` and keep the matching `.tower-fallback-entry` articles
+in `#experience` in the same order. The four tabs, sign text, and floor order
+all come from that array. With WebGL unavailable, reduced motion, or no
+JavaScript, the fallback list stays readable as a simple vertical stack.
 
 **Change the intro card** — edit `#intro` at the top of `index.html` and the
 `.intro-*` rules in `css/home-editorial.css`. Its timing lives in the inline
@@ -193,13 +196,13 @@ script beside the markup; `1900` is how long the card stays before fading.
 It replays on every load; add `?intro=0` to the homepage URL to skip it for
 testing.
 
-**Change the featured projects** — edit the four `.project-card` articles in
-`#projects` of `index.html`. Each card is an alternating featured row: a large
-typographic visual panel beside a copy column with a number, a “Featured
-project” label, a linked title, description, stack list and links. Add
-`project-card--reverse` to flip the visual to the right. `js/main.js` clones
-those cards to make the carousel loop, so keep the same `.project-visual` and
-`.project-content` structure when adding or removing one.
+**Change the featured projects** — edit the `projects` array in
+`js/projects-deck.js` and keep the matching `.projects-fallback-entry` articles
+in `#projects` in the same order. Each entry supplies the panel title, meta line,
+details, links, and a `paint` function that draws the placeholder screen on a
+1024×640 canvas. The tab labels live in `.projects-tabs` in `index.html`. With
+WebGL unavailable or no JavaScript, the fallback list stays readable as a
+simple two-column grid.
 
 **Change the colours** — edit `:root` and `[data-theme='dark']` in
 `css/home-editorial.css`, then keep the token values at the top of

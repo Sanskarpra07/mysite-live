@@ -15,15 +15,6 @@ const EDITORIAL_MOTION = {
         { test: /bachelor in computer applications/i, value: 'bachelor' },
       ],
     },
-    work: {
-      phaseAttr: 'data-work-phase',
-      timelineClass: 'has-work-timeline',
-      artSelector: '.career-art--work',
-      phases: [
-        { test: /receptionist/i, value: 'reception' },
-        { test: /content writer/i, value: 'writer' },
-      ],
-    },
   },
   PARALLAX: {
     study: {
@@ -33,14 +24,6 @@ const EDITORIAL_MOTION = {
       fallbackDistance: 8,
       properties: ['person', 'book', 'icons', 'cup', 'code', 'laptop'],
       depth: { person: 0.45, book: 0.25, icons: -0.55, cup: 0.6, code: -0.7, laptop: 0.35 },
-    },
-    work: {
-      tiltVar: '--work-hover-tilt',
-      distanceVar: '--work-parallax-distance',
-      fallbackTilt: 4,
-      fallbackDistance: 6,
-      properties: ['sheet', 'pen', 'cursor', 'tab', 'clock', 'mail'],
-      depth: { sheet: 0.2, pen: 0.5, cursor: -0.5, tab: 0.6, clock: -0.4, mail: 0.35 },
     },
   },
   HERO: {
@@ -73,10 +56,6 @@ const EDITORIAL_MOTION = {
     fallbackFillDuration: 1100,
     fallbackFillStagger: 90,
   },
-  CAROUSEL: {
-    autoplayVar: '--carousel-autoplay',
-    fallbackAutoplay: 4000,
-  },
   LOCAL_TIME: {
     intervalVar: '--local-time-interval',
     fallbackInterval: 30000,
@@ -107,6 +86,7 @@ const applyTheme = (theme) => {
       use.setAttribute('href', '#i-solid-' + (theme === 'light' ? 'sun' : 'moon'));
     }
   }
+  document.dispatchEvent(new CustomEvent('smp:theme-change', { detail: { theme } }));
 };
 
 const readStoredValue = (key) => {
@@ -133,6 +113,7 @@ if (themeToggle) {
 // =====================================================
 //  HAMBURGER MOBILE MENU
 // =====================================================
+const MOBILE_NAV_MAX_WIDTH = 1100;
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('nav-links');
 let mobileMenuOpen = false;
@@ -169,7 +150,7 @@ if (hamburger && navLinks) {
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', (e) => {
       // Mobile dropdown toggles expand their submenu instead of closing the menu.
-      if (link.classList.contains('nav-drop-toggle') && window.innerWidth <= 980) return;
+      if (link.classList.contains('nav-drop-toggle') && window.innerWidth <= MOBILE_NAV_MAX_WIDTH) return;
       closeMenu();
     });
   });
@@ -179,7 +160,7 @@ if (hamburger && navLinks) {
 }
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 980) closeMenu();
+  if (window.innerWidth > MOBILE_NAV_MAX_WIDTH) closeMenu();
 });
 
 // =====================================================
@@ -195,7 +176,7 @@ document.querySelectorAll('.nav-drop').forEach((drop, i) => {
   }
   toggle.addEventListener('click', (e) => {
     // On mobile/tablet the submenu opens as an accordion instead of scrolling.
-    if (window.innerWidth <= 980) {
+    if (window.innerWidth <= MOBILE_NAV_MAX_WIDTH) {
       e.preventDefault();
       const open = drop.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
@@ -226,7 +207,7 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', (e) => {
     const href = a.getAttribute('href');
-    if (a.classList.contains('nav-drop-toggle') && window.innerWidth <= 980) return;
+    if (a.classList.contains('nav-drop-toggle') && window.innerWidth <= MOBILE_NAV_MAX_WIDTH) return;
     if (href && href.startsWith('#') && href.length > 1) {
       const target = document.querySelector(href);
       if (target) {
@@ -663,224 +644,6 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('#about, #skills').forEach(el => skillObserver.observe(el));
 } else {
   document.querySelectorAll('#about, #skills').forEach(animate);
-}
-
-// =====================================================
-//  PROJECTS CAROUSEL (infinite loop + autoplay)
-// =====================================================
-const projectsCarousel = document.querySelector('.projects-carousel');
-const projectsTrack = document.querySelector('[data-projects-track]');
-const carouselPrev = document.querySelector('[data-carousel-prev]');
-const carouselNext = document.querySelector('[data-carousel-next]');
-const carouselStatus = document.querySelector('[data-carousel-status]');
-
-if (projectsCarousel && projectsTrack && carouselPrev && carouselNext) {
-  const originalCards = Array.from(projectsTrack.querySelectorAll('.project-card'));
-  const count = originalCards.length;
-
-  if (count < 2) {
-    const toolbar = projectsCarousel.previousElementSibling;
-    if (toolbar && toolbar.classList.contains('projects-toolbar')) toolbar.hidden = true;
-    projectsCarousel.removeAttribute('tabindex');
-  } else {
-    // Three copies: [wrap-before][originals][wrap-after] so there is always a card in either direction.
-    const cloneSet = () => {
-      const fragment = document.createDocumentFragment();
-      originalCards.forEach((card) => {
-        const clone = card.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        clone.querySelectorAll('a, button, input').forEach((el) => el.setAttribute('tabindex', '-1'));
-        fragment.appendChild(clone);
-      });
-      return fragment;
-    };
-    projectsTrack.prepend(cloneSet());
-    projectsTrack.append(cloneSet());
-
-    const mod = (n, m) => ((n % m) + m) % m;
-    const reduceMotion = prefersReducedMotion;
-    const autoplayMs = motionValue(EDITORIAL_MOTION.CAROUSEL.autoplayVar, EDITORIAL_MOTION.CAROUSEL.fallbackAutoplay);
-
-    let step = 0;
-    let setWidth = 0;
-    let targetLeft = 0;
-    let index = 0;
-    let hoverPaused = false;
-    let focusPaused = false;
-    let inView = true;
-    let autoplayTimer = null;
-    let settleTimer;
-    let resizeTimer;
-
-    let isPointerDown = false;
-    let isSwiping = false;
-    let suppressClick = false;
-    let startX = 0;
-    let startY = 0;
-    let startScrollLeft = 0;
-
-    const measure = () => {
-      const card = originalCards[0];
-      const gap = parseFloat(getComputedStyle(projectsTrack).columnGap) || 0;
-      step = card.getBoundingClientRect().width + gap;
-      setWidth = step * count;
-    };
-
-    const setScroll = (left, instant = false) => {
-      const previous = projectsCarousel.style.scrollBehavior;
-      projectsCarousel.style.scrollBehavior = instant ? 'auto' : 'smooth';
-      projectsCarousel.scrollLeft = left;
-      projectsCarousel.style.scrollBehavior = previous;
-    };
-
-    const renderStatus = () => {
-      if (carouselStatus) {
-        carouselStatus.textContent = `${String(index + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
-      }
-    };
-
-    const syncIndex = () => {
-      const next = mod(Math.round((projectsCarousel.scrollLeft - setWidth) / step), count);
-      if (next !== index) {
-        index = next;
-        renderStatus();
-      }
-    };
-
-    const wrapIfNeeded = () => {
-      const left = projectsCarousel.scrollLeft;
-      const set = Math.floor((left + 1) / setWidth);
-      if (set === 1) return;
-      const nextLeft = left - set * setWidth + setWidth;
-      targetLeft = Math.round(nextLeft / step) * step;
-      setScroll(targetLeft, true);
-    };
-
-    const goTo = (direction) => {
-      targetLeft += direction * step;
-      projectsCarousel.scrollTo({ left: targetLeft, behavior: scrollBehavior() });
-    };
-
-    const shouldAutoplay = () => !reduceMotion.matches && !hoverPaused && !focusPaused && inView && !document.hidden;
-
-    const stopAutoplay = () => {
-      clearInterval(autoplayTimer);
-      autoplayTimer = null;
-    };
-
-    const startAutoplay = () => {
-      stopAutoplay();
-      if (shouldAutoplay()) autoplayTimer = setInterval(() => goTo(1), autoplayMs);
-    };
-
-    const move = (direction) => {
-      goTo(direction);
-      startAutoplay();
-    };
-
-    carouselPrev.addEventListener('click', () => move(-1));
-    carouselNext.addEventListener('click', () => move(1));
-
-    projectsCarousel.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
-    });
-
-    // Swipe / drag support
-    projectsCarousel.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      isPointerDown = true;
-      isSwiping = false;
-      suppressClick = false;
-      startX = e.clientX;
-      startY = e.clientY;
-      startScrollLeft = projectsCarousel.scrollLeft;
-      projectsCarousel.style.scrollBehavior = 'auto';
-    });
-
-    projectsCarousel.addEventListener('pointermove', (e) => {
-      if (!isPointerDown) return;
-      const deltaX = e.clientX - startX;
-      const deltaY = e.clientY - startY;
-      if (!isSwiping) {
-        if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-        isSwiping = true;
-        projectsCarousel.classList.add('dragging');
-        if (projectsCarousel.setPointerCapture) {
-          projectsCarousel.setPointerCapture(e.pointerId);
-        }
-      }
-      e.preventDefault();
-      projectsCarousel.scrollLeft = startScrollLeft - deltaX;
-    });
-
-    const endPointer = () => {
-      if (!isPointerDown) return;
-      isPointerDown = false;
-      projectsCarousel.style.scrollBehavior = scrollBehavior();
-      projectsCarousel.classList.remove('dragging');
-      if (!isSwiping) return;
-      isSwiping = false;
-      suppressClick = true;
-      targetLeft = Math.round(projectsCarousel.scrollLeft / step) * step;
-      projectsCarousel.scrollTo({ left: targetLeft, behavior: scrollBehavior() });
-      startAutoplay();
-    };
-
-    projectsCarousel.addEventListener('pointerup', endPointer);
-    projectsCarousel.addEventListener('pointercancel', endPointer);
-    projectsCarousel.addEventListener('click', (e) => {
-      if (!suppressClick) return;
-      e.preventDefault();
-      e.stopPropagation();
-      suppressClick = false;
-    }, true);
-
-    const onScrollSettled = () => {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        if (isPointerDown) return;
-        wrapIfNeeded();
-        syncIndex();
-      }, 90);
-    };
-
-    projectsCarousel.addEventListener('scroll', onScrollSettled, { passive: true });
-
-    projectsCarousel.addEventListener('mouseenter', () => { hoverPaused = true; startAutoplay(); });
-    projectsCarousel.addEventListener('mouseleave', () => { hoverPaused = false; startAutoplay(); });
-    projectsCarousel.addEventListener('focusin', () => { focusPaused = true; startAutoplay(); });
-    projectsCarousel.addEventListener('focusout', () => { focusPaused = false; startAutoplay(); });
-
-    document.addEventListener('visibilitychange', startAutoplay);
-
-    if ('IntersectionObserver' in window) {
-      const carouselObserver = new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
-        startAutoplay();
-      }, { threshold: 0.15 });
-      carouselObserver.observe(projectsCarousel);
-    }
-
-    if (reduceMotion.addEventListener) {
-      reduceMotion.addEventListener('change', startAutoplay);
-    }
-
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        measure();
-        targetLeft = setWidth + index * step;
-        setScroll(targetLeft, true);
-      }, 120);
-    });
-
-    measure();
-    targetLeft = setWidth;
-    setScroll(targetLeft, true);
-    renderStatus();
-    startAutoplay();
-  }
 }
 
 // =====================================================

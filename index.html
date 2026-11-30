@@ -42,10 +42,10 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 720px) 280px, 320px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/home-editorial.css?v=29" />
+    <link rel="stylesheet" href="css/home-editorial.css?v=32" />
     <noscript>
       <style>
-        @media (max-width: 980px) {
+        @media (max-width: 1100px) {
           .navbar { flex-wrap: wrap; }
           .nav-links { display: flex !important; flex-wrap: wrap; gap: 0 4px; padding: 8px 0 12px; border-top: 1px solid var(--rule); }
           .hamburger { display: none !important; }
@@ -343,80 +343,31 @@
       </section>
 
       <!-- EXPERIENCE -->
-      <section id="experience" class="section container" aria-labelledby="experience-heading">
-        <div class="section-head" data-reveal><span class="section-index">02</span><div><h2 id="experience-heading" class="section-title">Experience</h2><p class="eyebrow section-kicker">Where I’ve contributed</p></div></div>
-        <div class="career-layout career-layout--work">
-          <div class="career-list" data-reveal aria-label="Work experience">
-            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
-              <div class="career-entry-meta"><span class="career-entry-no">01</span><span class="career-entry-kind">Work</span><span class="career-entry-date">Aug — Nov 2023</span></div>
-              <h3>Receptionist</h3>
-              <p class="career-entry-place">Swornim Multipurpose Co-operative</p>
-              <ul><li>Managed front-desk service and daily visitor communication.</li><li>Kept office operations running smoothly behind the scenes.</li></ul>
-            </article>
-            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
-              <div class="career-entry-meta"><span class="career-entry-no">02</span><span class="career-entry-kind">Work</span><span class="career-entry-date">Aug 2024 — Present</span></div>
-              <h3>Content Writer</h3>
-              <p class="career-entry-place">Longtail E-Media</p>
-              <ul><li>Write and manage website content, including copy for hotel brands.</li><li>Support CMS workflows and content delivery.</li><li>Assist with server-side and technical publishing tasks.</li></ul>
-            </article>
+      <section id="experience" class="section container experience-tower-section" aria-labelledby="experience-heading">
+        <div class="section-head tower-section-head" data-reveal><span class="section-index">02</span><div><h2 id="experience-heading" class="section-title">Experience</h2><p class="eyebrow section-kicker">Where I’ve contributed</p></div></div>
+        <div class="tower-sticky">
+          <div id="tower-stage" class="tower-stage" aria-hidden="true"></div>
+          <div class="tower-panel">
+            <div class="tower-bar" aria-hidden="true"><i id="tower-bar-fill"></i></div>
+            <div class="tower-current" aria-live="polite">
+              <h3 id="tower-role">Foundation</h3>
+              <p id="tower-org" class="mute">Mega College · 2021 – present</p>
+              <ul id="tower-bullets"></ul>
+            </div>
+            <div class="tower-tabs" role="group" aria-label="Jump to a floor">
+              <button type="button" data-i="0" aria-pressed="true">Foundation</button>
+              <button type="button" data-i="1" aria-pressed="false">Receptionist</button>
+              <button type="button" data-i="2" aria-pressed="false">Content Writer</button>
+              <button type="button" data-i="3" aria-pressed="false">Open to work</button>
+            </div>
+            <p class="mute tower-hint" id="tower-hint">Scroll through each role; choose a floor to jump there. Drag the tower to rotate it.</p>
           </div>
-          <figure class="career-art career-art--work" data-reveal aria-hidden="true">
-            <svg viewBox="0 0 420 340" focusable="false">
-              <g id="work-halo" class="work-halo-layer">
-                <circle class="career-art__halo work-circle" cx="210" cy="170" r="127" />
-                <g class="work-orbit">
-                  <ellipse class="career-art__orbit" cx="210" cy="170" rx="157" ry="78" transform="rotate(-27 210 170)" />
-                  <circle class="career-art__orbit-dot" cx="210" cy="92" r="5" />
-                </g>
-              </g>
-              <g class="work-decor work-decor--a"><path class="career-art__spark" d="M94 96v14m-7-7h14" /></g>
-              <g class="work-decor work-decor--b"><path class="career-art__spark career-art__spark--small" d="M318 118v12m-6-6h12" /></g>
-              <g id="work-sheet" class="work-sheet">
-                <rect class="career-art__sheet" x="112" y="46" width="196" height="245" rx="17" />
-                <g class="work-sheet__top">
-                  <circle class="career-art__badge" cx="145" cy="79" r="10" />
-                  <path class="career-art__rule" d="M166 79h84" />
-                </g>
-                <g class="work-lines work-lines--top">
-                  <path class="career-art__rule career-art__rule--short" d="M136 116h143M136 137h117M136 158h133" />
-                </g>
-                <g id="work-signature" class="work-signature">
-                  <path class="career-art__draw" d="M137 197c25-25 43 23 67-1s42-20 66-4" />
-                </g>
-                <g class="work-lines work-lines--bottom">
-                  <path class="career-art__rule career-art__rule--short" d="M137 231h92M137 252h124" />
-                </g>
-              </g>
-              <g id="work-pen" class="work-pen">
-                <g class="work-pen__float">
-                  <path class="career-art__pen" d="m268 219 27-44 12 8-27 44-15 8z" />
-                  <path class="career-art__pen-tip" d="m265 235 15-8-12-8z" />
-                </g>
-              </g>
-              <g id="work-cursor" class="work-cursor">
-                <circle class="career-art__cursor" cx="279" cy="116" r="4" />
-              </g>
-              <g id="work-props" class="work-props">
-                <g class="work-prop work-prop--tab">
-                  <rect class="work-tab__body" x="85" y="86" width="46" height="30" rx="7" />
-                  <path class="work-tab__line" d="M95 97h26m-26 8h16" />
-                </g>
-                <g class="work-prop work-prop--clock">
-                  <circle class="work-clock__face" cx="333" cy="248" r="16" />
-                  <path class="work-clock__hand" d="M333 248v-9m0 9 7 4" />
-                </g>
-                <g class="work-prop work-prop--mail">
-                  <rect class="work-mail__body" x="83" y="244" width="40" height="27" rx="4" />
-                  <path class="work-mail__fold" d="m83 247 20 15 20-15" />
-                </g>
-              </g>
-              <g class="work-focus-icons">
-                <path d="M96 176v12m-6-6h12" />
-                <circle cx="324" cy="96" r="3" />
-                <path d="M324 204v8m-4-4h8" />
-              </g>
-            </svg>
-          </figure>
+        </div>
+        <div class="tower-fallback" aria-label="Experience details">
+          <article class="tower-fallback-entry"><h3>Foundation</h3><p class="mute">Mega College · 2021 – present</p><ul><li>Higher Secondary (+2), 2021 – 2023.</li><li>Bachelor in Computer Applications, 2023 – present.</li></ul></article>
+          <article class="tower-fallback-entry"><h3>Receptionist</h3><p class="mute">Swornim Multipurpose Co-operative · Aug – Nov 2023</p><ul><li>Managed front-desk service and daily visitor communication.</li><li>Kept office operations running smoothly behind the scenes.</li></ul></article>
+          <article class="tower-fallback-entry"><h3>Content Writer</h3><p class="mute">Longtail E-Media · Aug 2024 – Present</p><ul><li>Write and manage website content, including copy for hotel brands.</li><li>Support CMS workflows and content delivery.</li><li>Assist with server-side and technical publishing tasks.</li></ul></article>
+          <article class="tower-fallback-entry"><h3>Open to work</h3><p class="mute">Freelance and full-time · Now</p><ul><li>Content writing and content handling.</li><li>Static web design and WordPress sites.</li></ul></article>
         </div>
       </section>
 
@@ -566,52 +517,51 @@
       </section>
 
       <!-- PROJECTS -->
-      <section id="projects" class="section container" aria-labelledby="projects-heading">
-        <div class="section-head" data-reveal><span class="section-index">05</span><div><h2 id="projects-heading" class="section-title">Some things I’ve built</h2><p class="eyebrow section-kicker">Featured work</p></div></div>
-        <div class="projects-toolbar"><span class="carousel-status" data-carousel-status aria-live="polite" aria-atomic="true" aria-label="Project position">01 / 04</span><div class="carousel-nav"><button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous project">←</button><button class="carousel-btn" type="button" data-carousel-next aria-label="Next project">→</button></div></div>
-        <div class="projects-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
-          <div class="projects-grid" data-projects-track>
-            <article class="project-card" data-reveal data-reveal-delay="0" data-category="web">
-              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">SMP</span><span class="project-visual-caption">Portfolio · editorial</span></div>
-              <div class="project-content">
-                <div class="project-head"><span class="project-num">01</span><span class="project-featured">Featured project</span></div>
-                <div class="project-title"><h3><a href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">This portfolio</a></h3><span class="project-lang">HTML · CSS · JavaScript</span></div>
-                <p>A calm, editorial home for my content work — hand-built with light and dark themes, considered typography, and a working contact form.</p>
-                <ul class="project-tech-list"><li>HTML</li><li>CSS</li><li>Design</li></ul>
-                <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-              </div>
-            </article>
-            <article class="project-card project-card--reverse" data-reveal data-reveal-delay="90" data-category="web">
-              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">IMS</span><span class="project-visual-caption">Inventory · PHP/MySQL</span></div>
-              <div class="project-content">
-                <div class="project-head"><span class="project-num">02</span><span class="project-featured">Featured project</span></div>
-                <div class="project-title"><h3><a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a></h3><span class="project-lang">PHP · MySQL</span></div>
-                <p>A medical inventory system with a stock dashboard, product and category management, stock logs, and authenticated user accounts.</p>
-                <ul class="project-tech-list"><li>PHP</li><li>MySQL</li><li>Inventory</li></ul>
-                <div class="project-links"><a class="btn small primary" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-              </div>
-            </article>
-            <article class="project-card" data-reveal data-reveal-delay="180" data-category="web">
-              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">MF</span><span class="project-visual-caption">Storefront · commerce</span></div>
-              <div class="project-content">
-                <div class="project-head"><span class="project-num">03</span><span class="project-featured">Featured project</span></div>
-                <div class="project-title"><h3><a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a></h3><span class="project-lang">PHP · MySQL · E-commerce</span></div>
-                <p>A browsable shoe-store demo with filters, cart and wishlist, order tracking, OTP accounts, an admin panel, and sandbox eSewa/Khalti checkout.</p>
-                <ul class="project-tech-list"><li>PHP</li><li>MySQL</li><li>Commerce</li></ul>
-                <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">Demo</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/shoe_store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-              </div>
-            </article>
-            <article class="project-card project-card--reverse" data-reveal data-reveal-delay="270" data-category="web">
-              <div class="project-visual" aria-hidden="true"><span class="project-visual-mark">D&amp;C</span><span class="project-visual-caption">Clothing · mobile-first</span></div>
-              <div class="project-content">
-                <div class="project-head"><span class="project-num">04</span><span class="project-featured">Featured project</span></div>
-                <div class="project-title"><h3><a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a></h3><span class="project-lang">HTML · CSS · JS · Bootstrap 5</span></div>
-                <p>A mobile-first clothing storefront with product grids, category sections, and cart interactions, built with a clean, flexible layout.</p>
-                <ul class="project-tech-list"><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul>
-                <div class="project-links"><a class="btn small primary" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/clothes-store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-              </div>
-            </article>
+      <section id="projects" class="section container projects-deck-section" aria-label="Featured projects">
+        <div class="projects-sticky">
+          <div id="projects-stage" class="projects-stage" aria-hidden="true"></div>
+          <div class="projects-panel">
+            <div class="projects-bar" aria-hidden="true"><i id="projects-bar-fill"></i></div>
+            <div class="projects-section-head"><span class="section-index">05</span><div><h2 id="projects-heading" class="section-title">Some things I’ve built</h2><p class="eyebrow section-kicker">Featured work</p></div></div>
+            <h3 id="projects-title">This portfolio</h3>
+            <p id="projects-meta" class="mute">HTML · CSS · JavaScript</p>
+            <ul id="projects-details" class="projects-details"></ul>
+            <div id="projects-links" class="project-links"></div>
+            <div class="projects-tabs" role="group" aria-label="Choose a project">
+              <button type="button" data-i="0" aria-pressed="true">Portfolio</button>
+              <button type="button" data-i="1" aria-pressed="false">Medical-IMS</button>
+              <button type="button" data-i="2" aria-pressed="false">MegaFoot</button>
+              <button type="button" data-i="3" aria-pressed="false">Daura &amp; Co.</button>
+            </div>
+            <p id="projects-hint" class="mute">Scroll to browse projects, or use the buttons to jump to one. Hover over the front card to lift it.</p>
           </div>
+        </div>
+        <div class="section-head projects-fallback-head"><span class="section-index">05</span><div><h2 class="section-title">Some things I’ve built</h2><p class="eyebrow section-kicker">Featured work</p></div></div>
+        <div class="projects-fallback">
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">01</span><span class="project-featured">Featured project</span></div>
+            <h3>This portfolio</h3><p class="mute">HTML · CSS · JavaScript</p>
+            <p>A calm, editorial home for my content work — hand-built with light and dark themes, considered typography, and a working contact form.</p>
+            <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">02</span><span class="project-featured">Featured project</span></div>
+            <h3>Medical-IMS</h3><p class="mute">PHP · MySQL</p>
+            <p>A medical inventory system with a stock dashboard, product and category management, stock logs, and authenticated user accounts.</p>
+            <div class="project-links"><a class="btn small primary" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">03</span><span class="project-featured">Featured project</span></div>
+            <h3>MegaFoot</h3><p class="mute">PHP · MySQL · E-commerce</p>
+            <p>A browsable shoe-store demo with filters, cart and wishlist, order tracking, OTP accounts, an admin panel, and sandbox eSewa/Khalti checkout.</p>
+            <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">Demo</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/shoe_store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">04</span><span class="project-featured">Featured project</span></div>
+            <h3>Daura &amp; Co.</h3><p class="mute">HTML · CSS · JS · Bootstrap 5</p>
+            <p>A mobile-first clothing storefront with product grids, category sections, and cart interactions, built with a clean, flexible layout.</p>
+            <div class="project-links"><a class="btn small primary" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/clothes-store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
         </div>
       </section>
 
@@ -697,7 +647,10 @@
 
     <button id="back-to-top" class="back-top" aria-label="Back to top">↑</button>
 
-    <script src="js/main.js?v=26" defer></script>
+    <script src="assets/vendor/three.min.js" defer></script>
+    <script src="js/experience-tower.js?v=1" defer></script>
+    <script src="js/projects-deck.js?v=1" defer></script>
+    <script src="js/main.js?v=28" defer></script>
     <script src="js/analytics.js" defer></script>
     <script data-goatcounter="https://sanskar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
