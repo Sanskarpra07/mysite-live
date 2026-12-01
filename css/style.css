@@ -103,12 +103,7 @@ html.theme-fading body::after {
   0% { opacity: 0.7; }
   100% { opacity: 0; }
 }
-html.theme-fading { animation: theme-flash 0.3s ease; }
-@keyframes theme-flash {
-  0% { filter: brightness(1); }
-  50% { filter: brightness(1.08); }
-  100% { filter: brightness(1); }
-}
+
 img { max-width: 100%; height: auto; display: block; }
 .icon { width: 1em; height: 1em; vertical-align: -0.125em; fill: currentColor; display: inline-block; flex-shrink: 0; overflow: visible; }
 .icon-spin { animation: icon-spin 1s linear infinite; }
@@ -174,7 +169,7 @@ button { font-family: inherit; cursor: pointer; }
 #scroll-progress {
   position: fixed; top: 0; left: 0; height: 2px;
   background: var(--accent);
-  width: 0; z-index: 9998;
+  width: 100%; transform: scaleX(0); transform-origin: left center; z-index: 9998;
 }
 
 /* =====================================================
@@ -745,10 +740,11 @@ button { font-family: inherit; cursor: pointer; }
 .skill-name .pct { margin-left: auto; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); }
 .skill-bar { height: 5px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
 .skill-fill {
-  height: 100%; width: 0;
+  height: 100%; width: 100%;
   background: var(--accent);
   border-radius: 999px;
-  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scaleX(var(--skill-scale, 1)); transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .tool-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -936,14 +932,16 @@ button { font-family: inherit; cursor: pointer; }
   height: 6px; background: var(--surface-2);
   border: 1px solid var(--border); border-radius: 999px;
   overflow: hidden; position: relative;
-  transition: height 0.15s;
+  transform: scaleY(1); transform-origin: center;
+  transition: transform 0.15s;
 }
 .player-progress:hover .player-progress-track,
-.player-progress:focus .player-progress-track { height: 8px; }
+.player-progress:focus .player-progress-track { transform: scaleY(1.33); }
 .player-progress-fill {
-  height: 100%; width: 0%;
+  height: 100%; width: 100%;
   background: var(--accent);
   border-radius: 999px;
+  transform: scaleX(0); transform-origin: left center;
 }
 
 .music-status {
@@ -1019,6 +1017,7 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute; left: 50%; top: 56%;
   width: clamp(150px, 24vw, 300px);
   height: clamp(140px, 22vh, 240px);
+  container-type: inline-size;
   transform: translate(-50%, -50%);
   opacity: 0.09;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 13% 87%, transparent 100%);
@@ -1065,11 +1064,11 @@ button { font-family: inherit; cursor: pointer; }
   animation: music-sweep 4s ease-in-out infinite;
 }
 @keyframes music-sweep {
-  0%, 10%  { left: 0%;   opacity: 0; }
-  18%      { left: 0%;   opacity: 0.85; }
-  60%      { left: 100%; opacity: 0.9; }
-  72%      { opacity: 0; }
-  100%     { left: 100%; opacity: 0; }
+  0%, 10%  { transform: translateX(-50%); opacity: 0; }
+  18%      { transform: translateX(-50%); opacity: 0.85; }
+  60%      { transform: translateX(calc(100cqi - 50%)); opacity: 0.9; }
+  72%      { transform: translateX(calc(100cqi - 50%)); opacity: 0; }
+  100%     { transform: translateX(calc(100cqi - 50%)); opacity: 0; }
 }
 
 /* Tuner dial with soft glow, tick ring + sweeping needle */
@@ -1157,16 +1156,17 @@ button { font-family: inherit; cursor: pointer; }
 }
 .music-player.playing .player-eq { visibility: visible; }
 .player-eq i {
-  width: 3px; height: 4px; border-radius: 2px;
+  width: 3px; height: 16px; border-radius: 2px;
   background: var(--accent); opacity: 0.6;
+  transform: scaleY(0.25); transform-origin: bottom center;
   animation: eq-bounce 0.9s ease-in-out infinite;
 }
 .player-eq i:nth-child(2) { animation-delay: 0.12s; }
 .player-eq i:nth-child(3) { animation-delay: 0.24s; }
 .player-eq i:nth-child(4) { animation-delay: 0.36s; }
 @keyframes eq-bounce {
-  0%, 100% { height: 4px; opacity: 0.55; }
-  50%      { height: 16px; opacity: 1; }
+  0%, 100% { transform: scaleY(0.25); opacity: 0.55; }
+  50%      { transform: scaleY(1); opacity: 1; }
 }
 
 /* Tuner-scale tick marks on the progress bar */

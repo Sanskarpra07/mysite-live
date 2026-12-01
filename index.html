@@ -42,7 +42,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 720px) 280px, 320px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/home-editorial.css?v=32" />
+    <link rel="stylesheet" href="css/home-editorial.css?v=35" />
     <noscript>
       <style>
         @media (max-width: 1100px) {
@@ -343,32 +343,47 @@
       </section>
 
       <!-- EXPERIENCE -->
-      <section id="experience" class="section container experience-tower-section" aria-labelledby="experience-heading">
-        <div class="section-head tower-section-head" data-reveal><span class="section-index">02</span><div><h2 id="experience-heading" class="section-title">Experience</h2><p class="eyebrow section-kicker">Where I’ve contributed</p></div></div>
-        <div class="tower-sticky">
-          <div id="tower-stage" class="tower-stage" aria-hidden="true"></div>
-          <div class="tower-panel">
-            <div class="tower-bar" aria-hidden="true"><i id="tower-bar-fill"></i></div>
-            <div class="tower-current" aria-live="polite">
-              <h3 id="tower-role">Foundation</h3>
-              <p id="tower-org" class="mute">Mega College · 2021 – present</p>
-              <ul id="tower-bullets"></ul>
-            </div>
-            <div class="tower-tabs" role="group" aria-label="Jump to a floor">
-              <button type="button" data-i="0" aria-pressed="true">Foundation</button>
-              <button type="button" data-i="1" aria-pressed="false">Receptionist</button>
-              <button type="button" data-i="2" aria-pressed="false">Content Writer</button>
-              <button type="button" data-i="3" aria-pressed="false">Open to work</button>
-            </div>
-            <p class="mute tower-hint" id="tower-hint">Scroll through each role; choose a floor to jump there. Drag the tower to rotate it.</p>
-          </div>
-        </div>
-        <div class="tower-fallback" aria-label="Experience details">
-          <article class="tower-fallback-entry"><h3>Foundation</h3><p class="mute">Mega College · 2021 – present</p><ul><li>Higher Secondary (+2), 2021 – 2023.</li><li>Bachelor in Computer Applications, 2023 – present.</li></ul></article>
-          <article class="tower-fallback-entry"><h3>Receptionist</h3><p class="mute">Swornim Multipurpose Co-operative · Aug – Nov 2023</p><ul><li>Managed front-desk service and daily visitor communication.</li><li>Kept office operations running smoothly behind the scenes.</li></ul></article>
-          <article class="tower-fallback-entry"><h3>Content Writer</h3><p class="mute">Longtail E-Media · Aug 2024 – Present</p><ul><li>Write and manage website content, including copy for hotel brands.</li><li>Support CMS workflows and content delivery.</li><li>Assist with server-side and technical publishing tasks.</li></ul></article>
-          <article class="tower-fallback-entry"><h3>Open to work</h3><p class="mute">Freelance and full-time · Now</p><ul><li>Content writing and content handling.</li><li>Static web design and WordPress sites.</li></ul></article>
-        </div>
+      <section id="experience" class="section container experience-section" aria-labelledby="experience-heading">
+        <div class="section-head" data-reveal><span class="section-index">02</span><div><h2 id="experience-heading" class="section-title">Experience</h2><p class="eyebrow section-kicker">Where I’ve contributed</p></div></div>
+        <ol class="experience-timeline" aria-label="Experience timeline">
+          <li class="experience-entry" data-reveal data-reveal-delay="0">
+            <p class="experience-entry__date">2021 – present</p>
+            <h3>Foundation</h3>
+            <p class="experience-entry__org">Mega College</p>
+            <ul>
+              <li>Higher Secondary (+2), 2021 – 2023.</li>
+              <li>Bachelor in Computer Applications, 2023 – present.</li>
+            </ul>
+          </li>
+          <li class="experience-entry" data-reveal data-reveal-delay="90">
+            <p class="experience-entry__date">Aug – Nov 2023</p>
+            <h3>Receptionist</h3>
+            <p class="experience-entry__org">Swornim Multipurpose Co-operative</p>
+            <ul>
+              <li>Managed front-desk service and daily visitor communication.</li>
+              <li>Kept office operations running smoothly behind the scenes.</li>
+            </ul>
+          </li>
+          <li class="experience-entry" data-reveal data-reveal-delay="180">
+            <p class="experience-entry__date">Aug 2024 – present</p>
+            <h3>Content Writer</h3>
+            <p class="experience-entry__org">Longtail E-Media</p>
+            <ul>
+              <li>Write and manage website content, including copy for hotel brands.</li>
+              <li>Support CMS workflows and content delivery.</li>
+              <li>Assist with server-side and technical publishing tasks.</li>
+            </ul>
+          </li>
+          <li class="experience-entry" data-reveal data-reveal-delay="270">
+            <p class="experience-entry__date">Now</p>
+            <h3>Open to work</h3>
+            <p class="experience-entry__org">Freelance and full-time</p>
+            <ul>
+              <li>Content writing and content handling.</li>
+              <li>Static web design and WordPress sites.</li>
+            </ul>
+          </li>
+        </ol>
       </section>
 
       <!-- STUDY -->
@@ -648,9 +663,8 @@
     <button id="back-to-top" class="back-top" aria-label="Back to top">↑</button>
 
     <script src="assets/vendor/three.min.js" defer></script>
-    <script src="js/experience-tower.js?v=1" defer></script>
-    <script src="js/projects-deck.js?v=1" defer></script>
-    <script src="js/main.js?v=28" defer></script>
+    <script src="js/projects-deck.js?v=3" defer></script>
+    <script src="js/main.js?v=29" defer></script>
     <script src="js/analytics.js" defer></script>
     <script data-goatcounter="https://sanskar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>

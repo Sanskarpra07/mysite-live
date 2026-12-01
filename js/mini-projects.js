@@ -332,7 +332,7 @@
     else if (score <= 4) { label = 'medium'; level = 'medium'; width = 66; }
     else { label = 'strong'; level = 'strong'; width = 100; }
     bar.className = 'pg-strength-bar ' + level;
-    bar.querySelector('i').style.width = width + '%';
+    bar.querySelector('i').style.transform = `scaleX(${width / 100})`;
     barTxt.textContent = label;
   };
 

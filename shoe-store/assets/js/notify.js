@@ -1,5 +1,27 @@
 /* MegaFoot - SweetAlert2 notifications for flash messages and confirm dialogs */
 (function () {
+    // Pause ambient hero loops when off-screen or when the tab is hidden.
+    (function () {
+        var hero = document.querySelector('.hero-section');
+        if (!hero) return;
+        var inView = true;
+        var pageHidden = Boolean(document.hidden);
+        var sync = function () {
+            hero.classList.toggle('is-paused', !inView || pageHidden);
+        };
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                inView = entries[0].isIntersecting;
+                sync();
+            }, { threshold: 0 }).observe(hero);
+        }
+        document.addEventListener('visibilitychange', function () {
+            pageHidden = Boolean(document.hidden);
+            sync();
+        });
+        sync();
+    })();
+
     if (typeof Swal === 'undefined') {
         return;
     }

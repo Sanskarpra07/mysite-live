@@ -325,6 +325,7 @@
     else window.addEventListener('resize', resize);
 
     stage.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
       setPointer(event);
       hoverIndex = hitTest();
       stage.classList.toggle('hit', hoverIndex > -1);
@@ -389,7 +390,7 @@
     smoothed += (active - smoothed) * follow;
 
     setStage(Math.round(clamp(active, 0, 3)));
-    bar.style.width = `${progress * 100}%`;
+    bar.style.transform = `scaleX(${progress.toFixed(3)})`;
     hint.style.opacity = progress < 0.03 ? '1' : '0.45';
 
     cards.forEach((card, index) => {

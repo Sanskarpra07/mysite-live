@@ -36,8 +36,8 @@
 
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/home-editorial.css?v=25" />
-    <link rel="stylesheet" href="css/site-editorial.css?v=1" />
+    <link rel="stylesheet" href="css/home-editorial.css?v=35" />
+    <link rel="stylesheet" href="css/site-editorial.css?v=2" />
         <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:optional;src:url('assets/fonts/inter-latin.woff2') format('woff2')}
 @font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.40%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
@@ -176,7 +176,7 @@
         display: inline-flex; align-items: center; gap: 8px;
         padding: 11px 18px; border-radius: var(--radius-sm);
         font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600;
-        border: 1px solid transparent; cursor: pointer; transition: all 0.2s;
+        border: 1px solid transparent; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease;
       }
       .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
       .btn.primary:hover { box-shadow: 0 6px 24px var(--accent-glow); transform: translateY(-1px); }
@@ -290,9 +290,10 @@
         </div>
       </div>
     </main>
+
+    <script src="js/main.js?v=29" defer></script>
+    <script src="js/analytics.js" defer></script>
+    <script data-goatcounter="https://sanskar.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
   </body>
-  <script src="js/main.js?v=19" defer></script>
-  <script src="js/analytics.js" defer></script>
-  <script data-goatcounter="https://sanskar.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
 </html>

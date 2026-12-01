@@ -729,17 +729,6 @@ if (form) {
 }
 
 // =====================================================
-//  HEADER SETTLE ON SCROLL
-// =====================================================
-(() => {
-  const header = document.getElementById('site-header');
-  if (!header) return;
-  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 60);
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-})();
-
-// =====================================================
 //  BACK TO TOP + SCROLL PROGRESS
 // =====================================================
 const backBtn = document.getElementById('back-to-top');
@@ -777,7 +766,7 @@ window.addEventListener('scroll', () => {
   if (!el) return;
   const max = document.body.scrollHeight - window.innerHeight;
   const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-  el.style.width = Math.min(100, Math.max(0, pct)) + '%';
+  el.style.transform = `scaleX(${Math.min(1, Math.max(0, pct / 100)).toFixed(4)})`;
 }, { passive: true });
 
 // =====================================================
@@ -984,7 +973,7 @@ const musicTracks = Array.isArray(window.MUSIC_TRACKS) ? window.MUSIC_TRACKS : [
   const updateProgress = () => {
     const dur = durationCache[current] || audio.duration || 0;
     const pct = dur ? (audio.currentTime / dur) * 100 : 0;
-    fillEl.style.width = pct + '%';
+    fillEl.style.transform = `scaleX(${Math.min(1, Math.max(0, pct / 100)).toFixed(4)})`;
     currentEl.textContent = fmt(audio.currentTime);
     if (progress) {
       progress.setAttribute('aria-valuenow', String(Math.round(pct)));
@@ -1100,7 +1089,9 @@ const musicTracks = Array.isArray(window.MUSIC_TRACKS) ? window.MUSIC_TRACKS : [
         select(i, true);
       }
     });
-    list.appendChild(row);
+    const item = document.createElement('li');
+    item.appendChild(row);
+    list.appendChild(item);
   });
 
   toggle.addEventListener('click', () => {

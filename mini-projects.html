@@ -252,13 +252,14 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
   border-radius: 999px; overflow: hidden;
 }
 .pg-strength-bar i {
-  display: block; height: 100%; width: 0;
+  display: block; height: 100%; width: 100%;
   background: var(--accent);
-  transition: width 0.3s ease, background 0.3s ease;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
-.pg-strength-bar.weak i { background: #ff6b6b; }
-.pg-strength-bar.medium i { background: #ffcc33; }
-.pg-strength-bar.strong i { background: var(--accent); }
+.pg-strength-bar.weak i { opacity: 0.55; }
+.pg-strength-bar.medium i { opacity: 0.8; }
+.pg-strength-bar.strong i { opacity: 1; }
 
 .pg-actions { margin-top: 14px; }
 .pg-gen {
@@ -467,7 +468,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
       "@id": "https://www.sanskarmanpradhan.com.np/mini-projects.html#webpage",
       "url": "https://www.sanskarmanpradhan.com.np/mini-projects.html",
       "name": "Mini Projects — Sanskar Man Pradhan",
-      "description": "Small experiments by Sanskar Man Pradhan — pomodoro timer, to-do list, calculator, password generator, dice roller, and word counter.",
+      "description": "Small experiments by Sanskar Man Pradhan — pomodoro timer, to-do list, calculator, password generator, MD5 cracker, dice roller, and word counter.",
       "inLanguage": "en",
       "isPartOf": { "@id": "https://www.sanskarmanpradhan.com.np/#website" },
       "about": { "@id": "https://www.sanskarmanpradhan.com.np/#person" },
@@ -488,8 +489,18 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/home-editorial.css?v=25" />
-    <link rel="stylesheet" href="css/site-editorial.css?v=1" />
+    <link rel="stylesheet" href="css/home-editorial.css?v=35" />
+    <link rel="stylesheet" href="css/site-editorial.css?v=2" />
+    <noscript>
+      <style>
+        @media (max-width: 900px) {
+          .navbar { flex-wrap: wrap; }
+          .nav-links { display: flex !important; flex-wrap: wrap; gap: 0 4px; padding: 8px 0 12px; border-top: 1px solid var(--rule); }
+          .hamburger { display: none !important; }
+          .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu { display: block; }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
 <svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
@@ -847,8 +858,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
     <button id="back-to-top" class="back-top" aria-label="Back to top"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-up"></use></svg></button>
 
-    <script src="js/main.js?v=19" defer></script>
-    <script src="js/mini-projects.js?v=5" defer></script>
+    <script src="js/main.js?v=29" defer></script>
+    <script src="js/mini-projects.js?v=6" defer></script>
     <script src="js/analytics.js" defer></script>
 
     <script data-goatcounter="https://sanskar.goatcounter.com/count"
