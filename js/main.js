@@ -266,8 +266,9 @@ sections.forEach(s => navObserver.observe(s));
   const playHero = () => {
     if (heroPlayed) return;
     heroPlayed = true;
+    document.querySelectorAll('.hero__eyebrow').forEach(el => el.classList.add('is-animated'));
     document.querySelectorAll('[data-hero-anim]').forEach((el, i) => {
-      if (el.classList.contains('hero-title__line')) {
+      if (el.classList.contains('hero__line')) {
         el.animate(
           [
             { opacity: 0, clipPath: 'inset(0 0 100% 0)', transform: `translateY(${lineDistance}px)` },
@@ -570,6 +571,40 @@ sections.forEach(s => navObserver.observe(s));
   };
 
   Object.keys(EDITORIAL_MOTION.PARALLAX).forEach(setupArt);
+})();
+
+// =====================================================
+//  SVG DRAW-ON-SCROLL DECOR
+// =====================================================
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = Array.from(document.querySelectorAll('.process, .hero-scene__decor, [data-draw]'));
+  if (!targets.length) return;
+  if (reduced) { targets.forEach(t => t.classList.add('is-drawn')); return; }
+
+  const draw = (el) => el.classList.add('is-drawn');
+  const heroDecor = document.querySelector('.hero-scene__decor');
+  if (heroDecor) {
+    // Draw hero decor with the hero entrance.
+    const play = () => draw(heroDecor);
+    if (document.documentElement.classList.contains('intro-pending')) {
+      document.addEventListener('smp:intro-done', play, { once: true });
+      window.setTimeout(play, 3500);
+    } else {
+      play();
+    }
+  }
+
+  const rest = targets.filter(t => !t.classList.contains('hero-scene__decor'));
+  if (!rest.length || !('IntersectionObserver' in window)) { rest.forEach(draw); return; }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      draw(entry.target);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  rest.forEach(t => obs.observe(t));
 })();
 
 // =====================================================
