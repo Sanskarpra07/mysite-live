@@ -15,7 +15,7 @@ Live at [www.sanskarmanpradhan.com.np](https://www.sanskarmanpradhan.com.np/).
 | --- | --- |
 | `index.html` | The main portfolio. Hero, About, Experience, Skills, Projects, FAQ, and Contact on one page. |
 | `mini-projects.html` | Seven small interactive tools I built to practise JavaScript. Kept in the repo for local access only — not linked from any page and excluded from the sitemap and search engines. |
-| `music.html` | A small player for my recorded songs. |
+| `music.html` | A small player for my recorded songs. Local only — git-ignored, so not deployed or listed in the sitemap. |
 | `blog/index.html` | The blog, listing every post. |
 | `blog/why-content-handling-matters.html` | Why content structure and upkeep matter more than design. |
 | `blog/static-web-design-basics.html` | Why a plain static page is the right call for most small projects. |
@@ -123,7 +123,7 @@ and SweetAlert2 from a CDN.
 ```
 index.html              Main portfolio page (hero, sections, FAQ, contact)
 mini-projects.html      The seven demos
-music.html              Recorded songs + audio player
+music.html              Recorded songs + audio player (local only, git-ignored)
 404.html                Custom not-found page
 blog/                   Blog index and posts
 
@@ -231,7 +231,7 @@ Checked locally before handoff:
   The only unresolved references are `add_to_cart.php` and
   `process_customer_login.php` inside the static `shoe-store/` demo — those are
   intentional pointers to the separate PHP backend.
-- `sitemap.xml` lists every public page, including `music.html`; JSON-LD blocks
+- `sitemap.xml` lists every public page; JSON-LD blocks
   parse as valid JSON; no duplicate element IDs.
 - Reduced-motion rules exist in both editorial stylesheets, and no reveal rule
   hides content before JavaScript runs. The intro is JavaScript-gated, replays
