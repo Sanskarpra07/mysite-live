@@ -4,35 +4,35 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.sanskarmanpradhan.com.np/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan.jpg</image:loc>
-      <image:title>Sanskar Man Pradhan portrait</image:title>
+      <image:loc>https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan-hero-912.jpg</image:loc>
+      <image:title>Sanskar Man Pradhan</image:title>
       <image:caption>Sanskar Man Pradhan — content writer and content handler in Lalitpur, Nepal</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan-portrait.jpg</image:loc>
-      <image:title>Sanskar Man Pradhan</image:title>
+      <image:loc>https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan-profile-640.jpg</image:loc>
+      <image:title>Sanskar Man Pradhan portrait</image:title>
       <image:caption>Sanskar Man Pradhan, BCA student and content writer</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://www.sanskarmanpradhan.com.np/blog/index.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sanskarmanpradhan.com.np/blog/static-web-design-basics.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

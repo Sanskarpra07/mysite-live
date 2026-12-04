@@ -88,9 +88,7 @@ Each one is a single self-contained demo on `mini-projects.html`:
 
 There is no build step. Each interior page keeps a small inline critical-CSS
 block for layout stability; the editorial stylesheets load after it and remap
-its CSS variables to the new palette. `css/style.css` and
-`css/mini-projects.css` are retained for reference but are **no longer loaded**
-by the main site.
+its CSS variables to the new palette.
 
 - `css/home-editorial.css` is the design system: tokens, typography, header,
   buttons, homepage sections, motion, and responsive rules.
@@ -102,9 +100,8 @@ by the main site.
 Fonts are self-hosted: Inter (body copy) and JetBrains Mono (small labels and
 code-like text) live in `assets/fonts/`. Headlines use a system serif stack, so
 no extra font file is needed. Icons are inline SVGs injected per page as a
-hidden symbol sprite, so there are no icon font files. Three.js r128 is
-vendored in `assets/vendor/` for the homepage tower and projects deck, with its
-MIT licence alongside it; no CDN is required at runtime.
+hidden symbol sprite trimmed to just the symbols that page uses, so there are
+no icon font files.
 
 `js/main.js` is loaded with `defer`, which means the browser downloads it while
 still reading the page and runs it once the HTML is parsed. Every page repeats
@@ -129,22 +126,17 @@ blog/                   Blog index and posts
 
 css/home-editorial.css  Editorial design system + homepage styling
 css/site-editorial.css  Editorial styling for interior pages
-css/style.css           Legacy stylesheet (kept, not loaded by main pages)
-css/mini-projects.css   Legacy mini-project stylesheet (kept, not loaded)
 
-js/main.js              Theme, menu, scroll motion, reveals, note rotator, player
-js/experience-tower.js  Three.js experience tower on the homepage
-js/projects-deck.js     Three.js projects deck on the homepage
+js/main.js              Theme, menu, scroll motion, reveals, player
 js/mini-projects.js     Logic for the seven demos
 js/analytics.js         Analytics configuration
 
-assets/icons.svg        SVG icon sprite (symbols injected into pages)
 assets/                 Photos, fonts, CV (PDF), audio tracks, OG image
 sitemap.xml             Every page listed for search engines
 sitemap.xsl             Makes that sitemap render as a styled table
 robots.txt              Points crawlers to the sitemap
 ads.txt                 Declares that no ad sellers are authorized
-favicon.png / .svg      Site icons
+favicon.svg / .ico      Site icons (plus PNG touch icons)
 CNAME                   Custom domain setting for GitHub Pages
 deploy-handoff.md       Shoe-store deployment notes (separate project)
 ```
@@ -180,15 +172,9 @@ comment marking where it starts and ends.
 
 **Change the first impression** — the hero `h1` in `#home` is your name; the
 paragraph below it says what you do. Keep both visible without scrolling. The
-numbers and skill-bar widths in `#about` and `#skills` are written as final
+numbers and skill-bar widths in `#profile` and `#skills` are written as final
 values in the HTML, so they stay correct without JavaScript; `js/main.js` only
 animates them when motion is allowed.
-
-**Change the experience tower** — edit the `floors` array in
-`js/experience-tower.js` and keep the matching `.tower-fallback-entry` articles
-in `#experience` in the same order. The four tabs, sign text, and floor order
-all come from that array. With WebGL unavailable, reduced motion, or no
-JavaScript, the fallback list stays readable as a simple vertical stack.
 
 **Change the intro card** — edit `#intro` at the top of `index.html` and the
 `.intro-*` rules in `css/home-editorial.css`. Its timing lives in the inline
@@ -196,21 +182,9 @@ script beside the markup; `1900` is how long the card stays before fading.
 It replays on every load; add `?intro=0` to the homepage URL to skip it for
 testing.
 
-**Change the featured projects** — edit the `projects` array in
-`js/projects-deck.js` and keep the matching `.projects-fallback-entry` articles
-in `#projects` in the same order. Each entry supplies the panel title, meta line,
-details, links, and a `paint` function that draws the placeholder screen on a
-1024×640 canvas. The tab labels live in `.projects-tabs` in `index.html`. With
-WebGL unavailable or no JavaScript, the fallback list stays readable as a
-simple two-column grid.
-
 **Change the colours** — edit `:root` and `[data-theme='dark']` in
 `css/home-editorial.css`, then keep the token values at the top of
 `css/site-editorial.css` in sync so the interior pages match.
-
-**Change the homepage side card** — edit `#now-card` in `index.html`. The three
-note lines are the `[data-note]` paragraphs; the first one is what appears
-without JavaScript.
 
 **Write a blog post** — copy an existing file in `blog/`, rename it, and update
 the `<title>`, meta description, canonical URL, and Open Graph tags. Then add a

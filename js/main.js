@@ -2,30 +2,6 @@
 //  EDITORIAL MOTION — TUNABLE CONSTANTS
 // =====================================================
 const EDITORIAL_MOTION = {
-  FOCUS_BAND_RATIO: 0.42,
-  FOCUS_RECALC_DELAY: 120,
-  TIMELINE_CLASS: 'has-career-timeline',
-  SECTIONS: {
-    study: {
-      phaseAttr: 'data-study-phase',
-      timelineClass: 'has-study-timeline',
-      artSelector: '.career-art--study',
-      phases: [
-        { test: /higher secondary/i, value: 'plus-two' },
-        { test: /bachelor in computer applications/i, value: 'bachelor' },
-      ],
-    },
-  },
-  PARALLAX: {
-    study: {
-      tiltVar: '--study-hover-tilt',
-      distanceVar: '--study-parallax-distance',
-      fallbackTilt: 5,
-      fallbackDistance: 8,
-      properties: ['person', 'book', 'icons', 'cup', 'code', 'laptop'],
-      depth: { person: 0.45, book: 0.25, icons: -0.55, cup: 0.6, code: -0.7, laptop: 0.35 },
-    },
-  },
   HERO: {
     lineDurationVar: '--hero-line-duration',
     lineStaggerVar: '--hero-line-stagger',
@@ -37,14 +13,6 @@ const EDITORIAL_MOTION = {
     fallbackLineDistance: 36,
     fallbackPortraitDuration: 1050,
     fallbackPortraitDelay: 260,
-  },
-  ON_DESK: {
-    enterDurationVar: '--desk-note-enter-duration',
-    exitDurationVar: '--desk-note-exit-duration',
-    intervalVar: '--desk-note-interval',
-    fallbackEnterDuration: 380,
-    fallbackExitDuration: 240,
-    fallbackInterval: 5200,
   },
   ABOUT: {
     countDurationVar: '--about-count-duration',
@@ -125,11 +93,6 @@ const closeMenu = () => {
     hamburger.setAttribute('aria-label', 'Open menu');
   }
   if (navLinks) { navLinks.classList.remove('nav-mobile-open'); navLinks.style.display = ''; }
-  document.querySelectorAll('.nav-drop.open').forEach(dd => {
-    dd.classList.remove('open');
-    const t = dd.querySelector('.nav-drop-toggle');
-    if (t) t.setAttribute('aria-expanded', 'false');
-  });
 };
 
 if (hamburger && navLinks) {
@@ -148,11 +111,7 @@ if (hamburger && navLinks) {
   });
 
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      // Mobile dropdown toggles expand their submenu instead of closing the menu.
-      if (link.classList.contains('nav-drop-toggle') && window.innerWidth <= MOBILE_NAV_MAX_WIDTH) return;
-      closeMenu();
-    });
+    link.addEventListener('click', closeMenu);
   });
   document.addEventListener('click', (e) => {
     if (mobileMenuOpen && !hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu();
@@ -163,42 +122,11 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > MOBILE_NAV_MAX_WIDTH) closeMenu();
 });
 
-// =====================================================
-//  NAV DROPDOWN SUBMENUS ("Projects ▾")
-// =====================================================
-document.querySelectorAll('.nav-drop').forEach((drop, i) => {
-  const toggle = drop.querySelector('.nav-drop-toggle');
-  if (!toggle) return;
-  const menu = drop.querySelector('.nav-drop-menu');
-  if (menu) {
-    if (!menu.id) menu.id = `projects-submenu-${i + 1}`;
-    toggle.setAttribute('aria-controls', menu.id);
-  }
-  toggle.addEventListener('click', (e) => {
-    // On mobile/tablet the submenu opens as an accordion instead of scrolling.
-    if (window.innerWidth <= MOBILE_NAV_MAX_WIDTH) {
-      e.preventDefault();
-      const open = drop.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-    }
-  });
-});
-
+// Close the mobile menu with Escape.
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  if (mobileMenuOpen && hamburger) {
-    closeMenu();
-    hamburger.focus();
-    return;
-  }
-  document.querySelectorAll('.nav-drop.open').forEach((drop) => {
-    const toggle = drop.querySelector('.nav-drop-toggle');
-    drop.classList.remove('open');
-    if (toggle) {
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.focus();
-    }
-  });
+  if (e.key !== 'Escape' || !mobileMenuOpen || !hamburger) return;
+  closeMenu();
+  hamburger.focus();
 });
 
 // =====================================================
@@ -207,7 +135,6 @@ document.addEventListener('keydown', (e) => {
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', (e) => {
     const href = a.getAttribute('href');
-    if (a.classList.contains('nav-drop-toggle') && window.innerWidth <= MOBILE_NAV_MAX_WIDTH) return;
     if (href && href.startsWith('#') && href.length > 1) {
       const target = document.querySelector(href);
       if (target) {
@@ -299,21 +226,6 @@ sections.forEach(s => navObserver.observe(s));
   const reveal = (el) => {
     el.classList.add('in-view');
     const delay = Number(el.dataset.revealDelay || 0);
-    if (el.dataset.revealDirection === 'horizontal') {
-      const styles = getComputedStyle(root);
-      const duration = parseFloat(styles.getPropertyValue('--study-entry-duration')) || 700;
-      const distance = parseFloat(styles.getPropertyValue('--study-entry-distance')) || 24;
-      const stagger = parseFloat(styles.getPropertyValue('--study-entry-stagger')) || 120;
-      const index = Array.from(el.parentElement.children).indexOf(el);
-      el.animate(
-        [
-          { opacity: 0, transform: `translateX(${distance}px)` },
-          { opacity: 1, transform: 'translateX(0)' },
-        ],
-        { duration, delay: delay + index * stagger, easing: ease, fill: 'backwards' }
-      );
-      return;
-    }
     if (el.hasAttribute('data-portrait')) {
       el.animate(
         [
@@ -351,9 +263,7 @@ sections.forEach(s => navObserver.observe(s));
 // =====================================================
 (() => {
   const hero = document.getElementById('home');
-  const ticker = document.querySelector('.ticker');
-  const learning = document.querySelector('.learning');
-  const targets = [hero, ticker, learning].filter(Boolean);
+  const targets = hero ? [hero] : [];
   if (!targets.length) return;
 
   const state = new Map(targets.map(target => [target, { inView: true }]));
@@ -379,198 +289,6 @@ sections.forEach(s => navObserver.observe(s));
     sync();
   });
   sync();
-})();
-
-// =====================================================
-//  CAREER TIMELINE FOCUS + ILLUSTRATION RESPONSE
-// =====================================================
-(() => {
-  const setupSection = (sectionId) => {
-    const config = EDITORIAL_MOTION.SECTIONS[sectionId];
-    const section = document.getElementById(sectionId);
-    const art = section && section.querySelector(config.artSelector);
-    const list = section && section.querySelector('.career-list');
-    const entries = section ? Array.from(section.querySelectorAll('.career-entry')) : [];
-    if (!section || !art || !list || !entries.length) return;
-
-    const phaseOf = (entry) => {
-      const text = entry.textContent || '';
-      const match = config.phases.find(phase => phase.test.test(text));
-      return match ? match.value : '';
-    };
-    const recognized = entries.some(entry => phaseOf(entry));
-    art.classList.toggle(EDITORIAL_MOTION.TIMELINE_CLASS, recognized);
-    art.classList.toggle(config.timelineClass, recognized);
-
-    let inView = true;
-    let pageHidden = Boolean(document.hidden);
-    let observer;
-    let pauseObserver;
-    let resizeTimer;
-    const focusedEntries = new Set();
-    const syncPaused = () => art.classList.toggle('is-paused', !inView || pageHidden);
-
-    const updateFocus = () => {
-      const center = window.innerHeight / 2;
-      const active = Array.from(focusedEntries)
-        .sort((a, b) => {
-          const aRect = a.getBoundingClientRect();
-          const bRect = b.getBoundingClientRect();
-          return Math.abs((aRect.top + aRect.bottom) / 2 - center)
-            - Math.abs((bRect.top + bRect.bottom) / 2 - center);
-        })[0];
-      entries.forEach(entry => entry.classList.toggle('is-current', entry === active));
-      art.classList.toggle('is-reacting', Boolean(active));
-
-      const phase = active ? phaseOf(active) : '';
-      if (phase) art.setAttribute(config.phaseAttr, phase);
-      else art.removeAttribute(config.phaseAttr);
-
-      const index = entries.indexOf(active);
-      const progress = index < 0 ? 0 : (index + 1) / entries.length;
-      list.classList.toggle('has-current', Boolean(active));
-      list.style.setProperty('--career-progress', progress.toFixed(3));
-    };
-
-    const observeFocusBand = () => {
-      if (observer) observer.disconnect();
-      focusedEntries.clear();
-      updateFocus();
-      if (!('IntersectionObserver' in window)) return;
-      const inset = Math.round(window.innerHeight * EDITORIAL_MOTION.FOCUS_BAND_RATIO);
-      observer = new IntersectionObserver((records) => {
-        records.forEach(record => {
-          if (record.isIntersecting) focusedEntries.add(record.target);
-          else focusedEntries.delete(record.target);
-        });
-        updateFocus();
-      }, { rootMargin: `-${inset}px 0px -${inset}px 0px`, threshold: 0 });
-      entries.forEach(entry => observer.observe(entry));
-    };
-
-    const observeArtVisibility = () => {
-      if (!('IntersectionObserver' in window)) {
-        inView = true;
-        syncPaused();
-        return;
-      }
-      if (pauseObserver) pauseObserver.disconnect();
-      pauseObserver = new IntersectionObserver(([record]) => {
-        inView = record.isIntersecting;
-        syncPaused();
-      }, { threshold: 0 });
-      pauseObserver.observe(art);
-    };
-
-    const reobserve = () => {
-      observeFocusBand();
-      observeArtVisibility();
-    };
-
-    document.addEventListener('visibilitychange', () => {
-      pageHidden = Boolean(document.hidden);
-      syncPaused();
-    });
-
-    reobserve();
-    syncPaused();
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(reobserve, EDITORIAL_MOTION.FOCUS_RECALC_DELAY);
-    });
-  };
-
-  Object.keys(EDITORIAL_MOTION.SECTIONS).forEach(setupSection);
-})();
-
-// =====================================================
-//  CAREER ARTWORK POINTER PARALLAX
-// =====================================================
-(() => {
-  if (prefersReducedMotion.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-  const setupArt = (sectionId) => {
-    const config = EDITORIAL_MOTION.PARALLAX[sectionId];
-    const art = document.querySelector(`#${sectionId} ${EDITORIAL_MOTION.SECTIONS[sectionId].artSelector}`);
-    if (!art) return;
-
-    const styles = getComputedStyle(root);
-    const maxTilt = parseFloat(styles.getPropertyValue(config.tiltVar)) || config.fallbackTilt;
-    const maxParallax = parseFloat(styles.getPropertyValue(config.distanceVar)) || config.fallbackDistance;
-    const properties = [`--${sectionId}-tilt-x`, `--${sectionId}-tilt-y`];
-    config.properties.forEach(name => {
-      properties.push(`--${sectionId}-${name}-x`, `--${sectionId}-${name}-y`);
-    });
-    let pointerBounds;
-    let latestPointer;
-    let frame = 0;
-
-    const reset = () => {
-      pointerBounds = null;
-      latestPointer = null;
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      art.classList.remove('is-tilting');
-      properties.forEach(property => art.style.removeProperty(property));
-    };
-    const capturePointerBounds = () => {
-      const bounds = art.getBoundingClientRect();
-      pointerBounds = {
-        left: bounds.left + window.scrollX,
-        top: bounds.top + window.scrollY,
-        right: bounds.right + window.scrollX,
-        bottom: bounds.bottom + window.scrollY,
-        width: bounds.width,
-        height: bounds.height,
-      };
-    };
-    const update = () => {
-      frame = 0;
-      if (!pointerBounds || !latestPointer || prefersReducedMotion.matches) return reset();
-
-      const x = Math.max(-1, Math.min(1, ((latestPointer.x - pointerBounds.left) / pointerBounds.width - 0.5) * 2));
-      const y = Math.max(-1, Math.min(1, ((latestPointer.y - pointerBounds.top) / pointerBounds.height - 0.5) * 2));
-      const magnitude = Math.hypot(x, y) || 1;
-      const scale = Math.min(1, 1 / magnitude);
-      const parallaxX = x * maxParallax;
-      const parallaxY = y * maxParallax;
-
-      const setParallax = (name, offsetX, offsetY) => {
-        art.style.setProperty(`--${sectionId}-${name}-x`, `${offsetX.toFixed(2)}px`);
-        art.style.setProperty(`--${sectionId}-${name}-y`, `${offsetY.toFixed(2)}px`);
-      };
-      art.style.setProperty(`--${sectionId}-tilt-x`, `${(-y * maxTilt * scale).toFixed(2)}deg`);
-      art.style.setProperty(`--${sectionId}-tilt-y`, `${(x * maxTilt * scale).toFixed(2)}deg`);
-      config.properties.forEach(name => {
-        setParallax(name, parallaxX * config.depth[name], parallaxY * config.depth[name]);
-      });
-      art.classList.add('is-tilting');
-    };
-    const onPointerMove = (event) => {
-      if (!pointerBounds) {
-        if (!art.contains(event.target)) return;
-        capturePointerBounds();
-      }
-      const x = event.clientX + window.scrollX;
-      const y = event.clientY + window.scrollY;
-      if (x < pointerBounds.left || x > pointerBounds.right || y < pointerBounds.top || y > pointerBounds.bottom) {
-        reset();
-        return;
-      }
-      latestPointer = { x, y };
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    art.addEventListener('pointerenter', capturePointerBounds);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('resize', reset);
-    window.addEventListener('blur', reset);
-    prefersReducedMotion.addEventListener?.('change', () => {
-      if (prefersReducedMotion.matches) reset();
-    });
-  };
-
-  Object.keys(EDITORIAL_MOTION.PARALLAX).forEach(setupArt);
 })();
 
 // =====================================================
@@ -676,9 +394,9 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.2 });
 
-  document.querySelectorAll('#about, #skills').forEach(el => skillObserver.observe(el));
+  document.querySelectorAll('#profile, #skills').forEach(el => skillObserver.observe(el));
 } else {
-  document.querySelectorAll('#about, #skills').forEach(animate);
+  document.querySelectorAll('#profile, #skills').forEach(animate);
 }
 
 // =====================================================
@@ -834,110 +552,6 @@ if (localTimeEl) {
   tickLocalTime();
   syncTimer();
 }
-
-// =====================================================
-//  ON THE DESK — small rotating note
-// =====================================================
-(() => {
-  const card = document.getElementById('now-card');
-  const notes = card ? Array.from(card.querySelectorAll('[data-note]')) : [];
-  const dotsWrap = document.getElementById('note-dots');
-  if (!card || notes.length < 2 || !dotsWrap) return;
-
-  const config = EDITORIAL_MOTION.ON_DESK;
-  const enterDuration = motionValue(config.enterDurationVar, config.fallbackEnterDuration);
-  const exitDuration = motionValue(config.exitDurationVar, config.fallbackExitDuration);
-  const interval = motionValue(config.intervalVar, config.fallbackInterval);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canAnimate = !reduced && typeof Element.prototype.animate === 'function';
-  let current = Math.max(0, notes.findIndex(n => !n.hidden));
-  let busy = false;
-  let timer;
-  let inView = true;
-  let pageHidden = Boolean(document.hidden);
-  let hoverPaused = false;
-  let focusPaused = false;
-
-  const show = (next) => {
-    if (next === current || busy) return;
-    busy = true;
-    const outgoing = notes[current];
-    const incoming = notes[next];
-    current = next;
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === next);
-      dot.setAttribute('aria-pressed', String(i === next));
-    });
-
-    const swap = () => {
-      if (typeof outgoing.getAnimations === 'function') {
-        outgoing.getAnimations().forEach(a => a.cancel());
-      }
-      outgoing.hidden = true;
-      incoming.hidden = false;
-      if (canAnimate) {
-        incoming.animate(
-          [
-            { opacity: 0, transform: 'translateY(8px)' },
-            { opacity: 1, transform: 'translateY(0)' },
-          ],
-          { duration: enterDuration, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'backwards' }
-        );
-      }
-      busy = false;
-    };
-
-    if (canAnimate) {
-      outgoing.animate(
-        [
-          { opacity: 1, transform: 'translateY(0)' },
-          { opacity: 0, transform: 'translateY(-8px)' },
-        ],
-        { duration: exitDuration, easing: 'ease-in', fill: 'forwards' }
-      );
-      setTimeout(swap, exitDuration);
-    } else {
-      swap();
-    }
-  };
-
-  const dots = notes.map((_, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'note-dot' + (i === current ? ' is-active' : '');
-    dot.setAttribute('aria-label', `Show note ${i + 1} of ${notes.length}`);
-    dot.setAttribute('aria-pressed', String(i === current));
-    dot.addEventListener('click', () => { show(i); syncTimer(); });
-    dotsWrap.appendChild(dot);
-    return dot;
-  });
-
-  const syncTimer = () => {
-    clearInterval(timer);
-    if (!reduced && inView && !pageHidden && !hoverPaused && !focusPaused) {
-      timer = setInterval(() => show((current + 1) % notes.length), interval);
-    }
-  };
-  const setHoverPaused = (paused) => { hoverPaused = paused; syncTimer(); };
-  const setFocusPaused = (paused) => { focusPaused = paused; syncTimer(); };
-
-  card.addEventListener('mouseenter', () => setHoverPaused(true));
-  card.addEventListener('mouseleave', () => setHoverPaused(false));
-  card.addEventListener('focusin', () => setFocusPaused(true));
-  card.addEventListener('focusout', () => setFocusPaused(false));
-  document.addEventListener('visibilitychange', () => {
-    pageHidden = Boolean(document.hidden);
-    syncTimer();
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      syncTimer();
-    }, { threshold: 0.12 }).observe(card);
-  }
-  syncTimer();
-})();
 
 // =====================================================
 //  MUSIC PLAYER

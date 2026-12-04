@@ -19,6 +19,7 @@
   --dot-base: transparent;
   --radius: 2px;
   --radius-sm: 2px;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --font-sans: Inter, 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, Menlo, monospace;
 }
