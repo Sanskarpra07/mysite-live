@@ -138,7 +138,6 @@ robots.txt              Points crawlers to the sitemap
 ads.txt                 Declares that no ad sellers are authorized
 favicon.svg / .ico      Site icons (plus PNG touch icons)
 CNAME                   Custom domain setting for GitHub Pages
-deploy-handoff.md       Shoe-store deployment notes (separate project)
 ```
 
 Colours and fonts are defined once as CSS variables in the `:root` block at

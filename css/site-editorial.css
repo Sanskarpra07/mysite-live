@@ -210,9 +210,6 @@ main h3, .post-body h3 {
   transform: scaleX(0); transform-origin: left center;
   transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
 }
-.pg-strength-bar.weak i { opacity: 0.55; }
-.pg-strength-bar.medium i { opacity: 0.8; }
-.pg-strength-bar.strong i { opacity: 1; }
 .dc-die { background: var(--paper) !important; border-color: var(--rule) !important; }
 .wc-num { font-family: var(--serif) !important; color: var(--accent) !important; }
 
