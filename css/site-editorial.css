@@ -158,9 +158,20 @@ main h3, .post-body h3 {
   color: var(--ink) !important;
   font-family: var(--mono) !important;
   font-size: 0.72rem !important;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 0 0 0 var(--accent);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
-.demo button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.demo button:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 0 var(--accent);
+}
+.demo button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 0 var(--accent);
+}
 .demo button.active, .demo button.pt-start, .demo button.pg-gen,
 .demo button.td-add, .demo button.md5-btn, .demo button.dc-roll {
   background: var(--ink) !important;
@@ -300,11 +311,23 @@ main h3, .post-body h3 {
   color: var(--paper) !important;
   border: 0 !important;
   border-radius: 50% !important;
-  transition: background 0.25s ease, transform 0.25s var(--ease);
+  transition: background 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
 }
-.player-toggle:hover { background: var(--accent) !important; transform: scale(1.06); }
-.player-ctl { color: var(--ink-soft) !important; background: transparent !important; border-color: transparent !important; transition: color 0.2s ease !important; }
+.player-toggle:hover {
+  background: var(--accent) !important;
+  transform: scale(1.08) rotate(4deg);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+.player-toggle:active { transform: scale(0.96); }
+.player-ctl {
+  color: var(--ink-soft) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  transition: color 0.2s ease, transform 0.2s var(--ease-out) !important;
+}
 .player-ctl:hover, .player-ctl.active { color: var(--accent) !important; }
+.player-ctl:hover { transform: translateY(-2px) scale(1.12); }
+.player-ctl:active { transform: scale(0.94); }
 .player-title { font-family: var(--serif) !important; font-size: 1.4rem !important; color: var(--ink) !important; }
 .player-time, .player-sep, .music-hint, .music-status {
   font-family: var(--mono) !important;
@@ -339,7 +362,14 @@ main h3, .post-body h3 {
 }
 .music-row:hover { background: var(--paper-2); transform: translateX(6px); }
 .music-row.active { background: var(--accent-dim); }
-.music-row-play { color: var(--accent) !important; background: transparent !important; border: 0 !important; }
+.music-row-play {
+  color: var(--accent) !important;
+  background: transparent !important;
+  border: 0 !important;
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+}
+.music-row-play:hover { transform: scale(1.2) rotate(-8deg); }
+.music-row-play:active { transform: scale(0.92); }
 .music-row-num { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); }
 .music-row-title { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
 .music-row-dur { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); }
@@ -389,6 +419,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 @media (hover: none) {
   .post-card:hover, .mp-card:hover, .music-row:hover { transform: none !important; }
+  .demo button:hover { transform: none; box-shadow: 0 0 0 0 var(--accent); }
+  .player-ctl:hover, .music-row-play:hover, .player-toggle:hover { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

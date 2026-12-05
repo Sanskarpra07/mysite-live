@@ -895,6 +895,135 @@ const musicTracks = Array.isArray(window.MUSIC_TRACKS) ? window.MUSIC_TRACKS : [
 })();
 
 // =====================================================
+//  BUTTON HOVER FX — ink spill, rolling labels, magnet
+// =====================================================
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+  // Wrap button text so the label can roll on hover without editing markup.
+  const wrapButtonLabels = () => {
+    document.querySelectorAll('.btn').forEach((btn) => {
+      if (btn.dataset.rollReady === 'true') return;
+      const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.textContent.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest('.btn__label')) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest('[aria-hidden="true"]')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach((node) => {
+        const text = node.textContent.replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        const label = document.createElement('span');
+        label.className = 'btn__label';
+        const main = document.createElement('span');
+        main.className = 'btn__label-main';
+        main.textContent = text;
+        const clone = document.createElement('span');
+        clone.className = 'btn__label-clone';
+        clone.setAttribute('aria-hidden', 'true');
+        clone.textContent = text;
+        label.append(main, clone);
+        node.replaceWith(label);
+      });
+      btn.dataset.rollReady = 'true';
+    });
+  };
+
+  // Ink spill starts wherever the pointer first touches the button.
+  const setSpillOrigin = (btn, event) => {
+    const rect = btn.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    btn.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    btn.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+  };
+
+  const bindInkSpill = (btn) => {
+    // Only the entry point matters; updating it on every move repaints the
+    // fill for no visual gain and makes the hover feel heavier than it is.
+    btn.addEventListener('pointerenter', (event) => setSpillOrigin(btn, event), { passive: true });
+    btn.addEventListener('pointerdown', (event) => setSpillOrigin(btn, event), { passive: true });
+  };
+
+  // Primary CTAs lean toward the cursor. The movement is eased in rAF instead
+  // of via a CSS transition, so it tracks the pointer without lagging behind.
+  const bindMagnet = (btn) => {
+    let frame = 0;
+    let hovering = false;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    const clear = () => {
+      btn.style.removeProperty('--mag-x');
+      btn.style.removeProperty('--mag-y');
+    };
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.35;
+      currentY += (targetY - currentY) * 0.35;
+      const settled = Math.abs(targetX - currentX) < 0.08 && Math.abs(targetY - currentY) < 0.08;
+      if (settled) {
+        currentX = targetX;
+        currentY = targetY;
+      }
+      btn.style.setProperty('--mag-x', `${currentX.toFixed(2)}px`);
+      btn.style.setProperty('--mag-y', `${currentY.toFixed(2)}px`);
+      if (!settled) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        frame = 0;
+        if (!hovering) clear();
+      }
+    };
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    btn.addEventListener('pointerenter', () => {
+      hovering = true;
+    }, { passive: true });
+
+    btn.addEventListener('pointermove', (event) => {
+      if (reduceMotion.matches || !finePointer.matches) return;
+      hovering = true;
+      const rect = btn.getBoundingClientRect();
+      targetX = clamp((event.clientX - (rect.left + rect.width / 2)) * 0.16, -5, 5);
+      targetY = clamp((event.clientY - (rect.top + rect.height / 2)) * 0.22, -4, 4);
+      start();
+    }, { passive: true });
+
+    const reset = () => {
+      hovering = false;
+      if (reduceMotion.matches) {
+        currentX = 0;
+        currentY = 0;
+        clear();
+        return;
+      }
+      targetX = 0;
+      targetY = 0;
+      start();
+    };
+    btn.addEventListener('pointerleave', reset, { passive: true });
+    btn.addEventListener('blur', reset);
+  };
+
+  wrapButtonLabels();
+  document.querySelectorAll('.btn').forEach((btn) => {
+    bindInkSpill(btn);
+    if (btn.classList.contains('primary')) bindMagnet(btn);
+  });
+})();
+
+// =====================================================
 //  KEYBOARD FOCUS STYLES
 // =====================================================
 let usingMouse = false;
