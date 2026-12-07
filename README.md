@@ -149,7 +149,7 @@ inline CSS variables used by the interior pages.
 
 ## Running it locally
 
-There's no build step, so any static file server works. From the project folder:
+There's no build step required to serve the site, so any static file server works. From the project folder:
 
 ```bash
 npx serve .
@@ -161,6 +161,17 @@ Then open the address it prints. Opening `index.html` directly from the file
 system mostly works, but a real server is closer to how the site is hosted.
 Because stylesheets and scripts carry version query strings for cache busting,
 do a hard refresh (Cmd/Ctrl + Shift + R) after editing them.
+
+The pages load the minified `.min.css` / `.min.js` siblings, not the readable
+sources. After editing `css/home-editorial.css`, `css/site-editorial.css`,
+`js/main.js`, or any other first-party asset, rebuild them (Node required):
+
+```bash
+./scripts/minify.sh
+```
+
+Then bump the matching `?v=` number in the HTML references so browsers pick up
+the new build.
 
 ---
 
@@ -177,9 +188,8 @@ animates them when motion is allowed.
 
 **Change the intro card** — edit `#intro` at the top of `index.html` and the
 `.intro-*` rules in `css/home-editorial.css`. Its timing lives in the inline
-script beside the markup; `1900` is how long the card stays before fading.
-It replays on every load; add `?intro=0` to the homepage URL to skip it for
-testing.
+script beside the markup; it plays once per session, exits at `1350`ms, and
+clears at `1500`ms. Add `?intro=1` to force a replay or `?intro=0` to skip it.
 
 **Change the colours** — edit `:root` and `[data-theme='dark']` in
 `css/home-editorial.css`, then keep the token values at the top of
