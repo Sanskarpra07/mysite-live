@@ -584,9 +584,9 @@ html.intro-exiting .intro-overlay::after {
 .hero__visual { position: relative; z-index: 1; }
 .hero-scene {
   position: relative;
-  width: min(100%, 480px);
+  width: min(100%, 400px);
   margin-left: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3;
 }
 .hero-scene__decor {
   position: absolute;
@@ -613,11 +613,16 @@ html.intro-exiting .intro-overlay::after {
 }
 .hero-scene__portrait {
   position: absolute;
-  inset: clamp(16px, 3vw, 28px);
+  top: clamp(16px, 3vw, 28px);
   bottom: clamp(56px, 8vw, 72px);
+  left: 50%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 2 / 3;
   margin: 0;
   border-radius: calc(var(--radius-md) - 4px);
   overflow: hidden;
+  transform: translateX(-50%);
 }
 .hero-scene__portrait img {
   width: 100%;
@@ -948,9 +953,7 @@ html.intro-exiting .intro-overlay::after {
 }
 .profile-visual__frame img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
   filter: saturate(0.88) contrast(1.02);
 }
 .profile-visual__caption {
