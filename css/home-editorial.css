@@ -1,22 +1,17 @@
-@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/inter-latin.woff2') format('woff2')}
-@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New');size-adjust:100%;ascent-override:98%;descent-override:25%;line-gap-override:0%}
-
 :root {
-  /* Palette — paper/ink editorial with sienna accent */
-  --paper: #f7f4ed;
-  --paper-2: #efeae0;
-  --ink: #1c1a17;
-  --ink-soft: #48443d;
-  --muted: #6b645a;
-  --rule: #d9d3c7;
-  --accent: #a34b2c;
-  --accent-wash: #f0e2d8;
-  --accent-soft: #d8c7bb;
-  --surface: #ffffff;
+  /* Dark (default) */
+  --paper: #171613;
+  --paper-2: #201e1a;
+  --ink: #f2ede3;
+  --ink-soft: #cfc8bb;
+  --muted: #9a9285;
+  --rule: #35322c;
+  --accent: #d97a51;
+  --accent-wash: #2b211b;
+  --accent-soft: #4a382f;
+  --surface: #1c1a17;
 
-  /* Spacing scale — fluid, consistent rhythm */
+  /* Spacing scale �?" fluid, consistent rhythm */
   --space-1: clamp(4px, 1vw, 8px);
   --space-2: clamp(8px, 1.5vw, 12px);
   --space-3: clamp(12px, 2vw, 18px);
@@ -47,7 +42,7 @@
   --header-h: 72px;
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
 
-  /* Editorial motion controls — shared tokens */
+  /* Editorial motion controls �?" shared tokens */
   --hero-line-duration: 900ms;
   --hero-line-stagger: 110ms;
   --hero-line-distance: 36px;
@@ -59,18 +54,13 @@
   --local-time-interval: 30000ms;
 }
 
-[data-theme='dark'] {
-  --paper: #171613;
-  --paper-2: #201e1a;
-  --ink: #f2ede3;
-  --ink-soft: #cfc8bb;
-  --muted: #9a9285;
-  --rule: #35322c;
-  --accent: #d97a51;
-  --accent-wash: #2b211b;
-  --accent-soft: #4a382f;
-  --surface: #1c1a17;
+/* light mode (kept for later)
+:root {
+  --paper: #f7f4ed; --paper-2: #efeae0; --ink: #1c1a17; --ink-soft: #48443d;
+  --muted: #6b645a; --rule: #d9d3c7; --accent: #a34b2c; --accent-wash: #f0e2d8;
+  --accent-soft: #d8c7bb; --surface: #ffffff;
 }
+*/
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }

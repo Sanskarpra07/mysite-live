@@ -31,10 +31,9 @@ const EDITORIAL_MOTION = {
 };
 
 // =====================================================
-//  THEME TOGGLE (data-theme on <html>)
 // =====================================================
-const themeToggle = document.getElementById('theme-toggle');
-const themeIcon = themeToggle ? themeToggle.querySelector('.icon, i') : null;
+//  THEME (dark-only for now; light mode kept commented in CSS)
+// =====================================================
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const root = document.documentElement;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,16 +44,9 @@ const motionValue = (name, fallback) => {
 };
 
 const applyTheme = (theme) => {
-  root.setAttribute('data-theme', theme);
-  if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#171613' : '#f7f4ed');
-  if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
-  if (themeIcon) {
-    const use = themeIcon.querySelector('use');
-    if (use) {
-      use.setAttribute('href', '#i-solid-' + (theme === 'light' ? 'sun' : 'moon'));
-    }
-  }
-  document.dispatchEvent(new CustomEvent('smp:theme-change', { detail: { theme } }));
+  root.setAttribute('data-theme', 'dark');
+  if (themeMeta) themeMeta.setAttribute('content', '#171613');
+  document.dispatchEvent(new CustomEvent('smp:theme-change', { detail: { theme: 'dark' } }));
 };
 
 const readStoredValue = (key) => {
@@ -64,21 +56,8 @@ const writeStoredValue = (key, value) => {
   try { localStorage.setItem(key, value); } catch (e) { /* storage may be unavailable */ }
 };
 
-const savedTheme = readStoredValue('theme');
-if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+applyTheme('dark');
 
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    writeStoredValue('theme', next);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    root.classList.add('theme-fading');
-    setTimeout(() => root.classList.remove('theme-fading'), 350);
-  });
-}
-
-// =====================================================
 //  HAMBURGER MOBILE MENU
 // =====================================================
 const MOBILE_NAV_MAX_WIDTH = 1100;

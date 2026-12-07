@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -12,17 +12,8 @@
     <link rel="icon" href="/assets/icons/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#f7f4ed" />
+    <meta name="theme-color" content="#171613" />
 
-    <script>
-      // Honour a saved dark theme before first paint.
-      try {
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
-        }
-      } catch (e) {}
-    </script>
     <script>
       // Editorial intro: JS only, replayed on every page load, skipped for reduced motion.
       (function () {
@@ -171,11 +162,7 @@
           <span class="brand-mark">SMP</span>
           <span class="brand-name">Sanskar Man Pradhan</span>
         </a>
-
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
-        </button>
-        <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+<button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
 
@@ -276,7 +263,7 @@
               <div class="work-card__body">
                 <p class="work-card__kind">Personal site · Portfolio</p>
                 <h3 class="work-card__title"><a href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">This portfolio</a></h3>
-                <p class="work-card__desc">A calm, editorial home for my content and web work — hand-built with light/dark themes, considered typography, and a working contact form.</p>
+                <p class="work-card__desc">A calm, editorial home for my content and web work — hand-built with a dark editorial theme, considered typography, and a working contact form.</p>
                 <ul class="work-card__tags" aria-label="Project tags"><li>HTML/CSS/JS</li><li>Design</li><li>Content</li></ul>
                 <div class="work-card__links">
                   <a class="link-arrow" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
