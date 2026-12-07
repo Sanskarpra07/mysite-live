@@ -197,7 +197,7 @@ sections.forEach(s => navObserver.observe(s));
 
   if (introActive) {
     document.addEventListener('smp:intro-done', playHero, { once: true });
-    window.setTimeout(playHero, 3500);
+    window.setTimeout(playHero, 1800);
   } else {
     playHero();
   }
@@ -286,7 +286,7 @@ sections.forEach(s => navObserver.observe(s));
     const play = () => draw(heroDecor);
     if (document.documentElement.classList.contains('intro-pending')) {
       document.addEventListener('smp:intro-done', play, { once: true });
-      window.setTimeout(play, 3500);
+      window.setTimeout(play, 1800);
     } else {
       play();
     }

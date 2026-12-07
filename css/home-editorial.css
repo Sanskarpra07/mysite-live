@@ -91,7 +91,7 @@ h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.04em; line-
 h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; }
 h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
 
-/* First-load intro (added only by JS, once per page load) */
+/* First-load intro (added only by JS, once per session) */
 .intro-overlay { display: none; }
 html.intro-pending .intro-overlay,
 html.intro-exiting .intro-overlay {
@@ -100,39 +100,118 @@ html.intro-exiting .intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: var(--paper);
   padding: var(--space-6);
   text-align: center;
 }
 html.intro-pending, html.intro-pending body,
 html.intro-exiting, html.intro-exiting body { overflow: hidden; }
-.intro-inner { width: min(100%, 480px); }
-.intro-mark {
-  font-family: var(--serif);
-  font-size: clamp(4rem, 14vw, 7rem);
-  line-height: 0.95;
-  letter-spacing: -0.1em;
-  color: var(--accent);
-  opacity: 0;
-  transform: translateY(18px) scale(0.94);
-  animation: intro-mark 0.7s var(--ease-out) 0.05s forwards;
+
+/* Two paper panels close over the page, then part like a curtain. */
+.intro-overlay::before,
+.intro-overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  z-index: 0;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(242, 237, 227, 0.028) 1px, transparent 0);
+  background-size: 3px 3px;
+  will-change: transform;
 }
+.intro-overlay::before { top: 0; }
+.intro-overlay::after { bottom: 0; }
+
+/* Corner registration marks, like a printer's proof. */
+.intro-frame {
+  position: absolute;
+  inset: clamp(14px, 4vw, 36px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.015);
+  animation: intro-frame 0.45s var(--ease-out) 0.05s forwards;
+}
+.intro-frame span {
+  position: absolute;
+  width: clamp(14px, 2.5vw, 22px);
+  height: clamp(14px, 2.5vw, 22px);
+  border: 0 solid var(--rule);
+}
+.intro-frame span:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.intro-frame span:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.intro-frame span:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.intro-frame span:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; border-color: var(--accent); }
+
+.intro-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+}
+.intro-kicker {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: intro-up 0.35s var(--ease-out) 0.05s forwards;
+}
+.intro-signature {
+  display: block;
+  width: min(100%, 430px);
+  height: auto;
+  margin: var(--space-4) auto 0;
+  overflow: visible;
+}
+.intro-signature path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 0.3s var(--ease-out) forwards;
+}
+.intro-signature path:nth-child(1) { animation-delay: 0.08s; animation-duration: 0.34s; }
+.intro-signature path:nth-child(2) { animation-delay: 0.3s; animation-duration: 0.3s; }
+.intro-signature path:nth-child(3) { animation-delay: 0.52s; animation-duration: 0.22s; }
+.intro-signature path:nth-child(4) { animation-delay: 0.66s; animation-duration: 0.26s; }
+
 .intro-rule {
+  position: relative;
+  width: 64px;
   height: 1px;
-  width: 56px;
   margin: var(--space-5) auto var(--space-4);
-  background: var(--rule);
+  background: var(--accent);
   transform: scaleX(0);
-  animation: intro-rule 0.8s var(--ease-out) 0.25s forwards;
+  animation: intro-rule 0.4s var(--ease-out) 0.58s forwards;
+}
+.intro-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--accent);
+  background: var(--paper);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 .intro-name {
   font-family: var(--serif);
-  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-size: clamp(1.5rem, 5vw, 2.35rem);
   line-height: 1.15;
   letter-spacing: -0.03em;
-  opacity: 0;
-  transform: translateY(14px);
-  animation: intro-up 0.7s var(--ease-out) 0.45s forwards;
+  overflow: hidden;
+}
+.intro-name > span {
+  display: block;
+  transform: translateY(110%);
+  animation: intro-name 0.45s var(--ease-out) 0.62s forwards;
 }
 .intro-role {
   margin-top: var(--space-2);
@@ -142,39 +221,40 @@ html.intro-exiting, html.intro-exiting body { overflow: hidden; }
   text-transform: uppercase;
   color: var(--muted);
   opacity: 0;
-  transform: translateY(10px);
-  animation: intro-up 0.6s var(--ease-out) 0.62s forwards;
+  transform: translateY(8px);
+  animation: intro-up 0.35s var(--ease-out) 0.8s forwards;
 }
-.intro-skip {
-  margin-top: var(--space-6);
-  padding: 6px 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: 0;
-  animation: intro-up 0.4s ease 1s forwards;
-  transition: color 0.2s ease, border-color 0.2s ease, letter-spacing 0.3s var(--ease-out);
-}
-.intro-skip:hover, .intro-skip:focus-visible { color: var(--accent); border-color: var(--accent); letter-spacing: 0.24em; }
-.intro-skip:focus-visible { opacity: 1; animation: none; outline: 2px solid var(--accent); outline-offset: 4px; }
-html.intro-exiting .intro-overlay {
-  opacity: 0;
-  transition: opacity 0.45s var(--ease-out);
-}
+
+/* Exit: the type lifts away, then the paper parts to reveal the page. */
 html.intro-exiting .intro-inner {
-  transform: translateY(-12px);
-  transition: transform 0.45s var(--ease-out);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+  transition: opacity 0.22s ease, transform 0.32s var(--ease-out);
 }
-@keyframes intro-mark {
-  to { opacity: 1; transform: translateY(0) scale(1); }
+html.intro-exiting .intro-frame {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+html.intro-exiting .intro-overlay::before {
+  transform: translateY(-101%);
+  transition: transform 0.42s var(--ease-out);
+}
+html.intro-exiting .intro-overlay::after {
+  transform: translateY(101%);
+  transition: transform 0.42s var(--ease-out);
+}
+
+@keyframes intro-frame {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
 }
 @keyframes intro-rule {
   to { transform: scaleX(1); }
+}
+@keyframes intro-name {
+  to { transform: translateY(0); }
 }
 @keyframes intro-up {
   to { opacity: 1; transform: translateY(0); }
