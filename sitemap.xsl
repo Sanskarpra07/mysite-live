@@ -11,32 +11,32 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex" />
-        <meta name="theme-color" content="#f7f4ed" />
+        <meta name="theme-color" content="#171613" />
         <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
         <title>Sitemap | Sanskar Man Pradhan</title>
         <style>
           :root {
-            --paper: #f7f4ed;
-            --paper-2: #efeae0;
-            --ink: #1c1a17;
-            --ink-soft: #48443d;
-            --muted: #6b645a;
-            --rule: #d9d3c7;
-            --accent: #a34b2c;
-            --accent-wash: #f0e2d8;
-            --surface: #ffffff;
+            --paper: #171613;
+            --paper-2: #201e1a;
+            --ink: #f2ede3;
+            --ink-soft: #cfc8bb;
+            --muted: #9a9285;
+            --rule: #35322c;
+            --accent: #d97a51;
+            --accent-wash: #2b211b;
+            --surface: #1c1a17;
             --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
             --sans: Inter, 'Inter Fallback', system-ui, -apple-system, sans-serif;
             --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, Menlo, monospace;
             --container: 1100px;
           }
-          @media (prefers-color-scheme: dark) {
-            :root {
-              --paper: #171613; --paper-2: #201e1a; --ink: #f2ede3; --ink-soft: #cfc8bb;
-              --muted: #9a9285; --rule: #35322c; --accent: #d97a51; --accent-wash: #2b211b; --surface: #1c1a17;
-            }
+          /* light mode (kept for later)
+          :root {
+            --paper: #f7f4ed; --paper-2: #efeae0; --ink: #1c1a17; --ink-soft: #48443d;
+            --muted: #6b645a; --rule: #d9d3c7; --accent: #a34b2c; --accent-wash: #f0e2d8; --surface: #ffffff;
           }
+          */
           * { box-sizing: border-box; margin: 0; padding: 0; }
           body {
             font-family: var(--sans); background: var(--paper); color: var(--ink);
