@@ -1,0 +1,39 @@
+/* MegaFoot: same expressive family, tuned for a fast-moving footwear shop. */
+:root { --primary:#171523; --primary-dark:#0e0d18; --accent:#ff5c35; --accent-2:#ff9b45; --accent-gradient:linear-gradient(120deg,#ff5c35,#ff9b45); --light-bg:#f5f1e8; --card-radius:5px; --shadow-sm:0 4px 0 rgba(23,21,35,.12); --shadow-md:0 9px 0 rgba(23,21,35,.14); --shadow-lg:0 18px 44px rgba(23,21,35,.18); }
+body { background:#f5f1e8; color:#171523; }
+.navbar { background:#171523!important; box-shadow:0 3px 0 #d9ff39; padding:.72rem 0; }
+.navbar-brand { font-weight:900; letter-spacing:-.055em; }
+.navbar-logo { border:2px solid #d9ff39; border-radius:3px; box-shadow:4px 4px 0 #ff5c35; }
+.navbar-nav .nav-link { font-weight:750; text-transform:uppercase; font-size:.78rem; letter-spacing:.035em; }
+.navbar-nav .nav-link.active::after { height:4px; border-radius:0; background:#d9ff39; }
+.btn-accent { color:#171523; border:2px solid #171523; border-radius:3px; background:#d9ff39; box-shadow:4px 4px 0 #171523; font-weight:850; text-transform:uppercase; }
+.btn-accent:hover,.btn-accent:focus { color:white; border-color:#171523; background:#7358ff; transform:translate(-2px,-2px); box-shadow:6px 6px 0 #171523; }
+.hero-section { min-height:500px; display:grid; align-items:center; padding:clamp(68px,10vw,130px) 0; background:radial-gradient(circle at 80% 48%,rgba(255,92,53,.26),transparent 25%),linear-gradient(130deg,#171523,#24203d 70%,#34284f); }
+.hero-section::before { top:-23%; right:5%; width:min(42vw,490px); height:min(42vw,490px); border:24px solid rgba(217,255,57,.86); border-radius:50%; }
+.hero-section::after { display:none; }
+.hero-section h1 { font-size:clamp(3.6rem,10vw,8rem); line-height:.82; font-weight:950; letter-spacing:-.1em; text-transform:uppercase; background:linear-gradient(100deg,#fff 15%,#d9ff39 70%); -webkit-background-clip:text; }
+.hero-section p { max-width:600px; font-weight:550; }
+.sd-banner { background:#d9ff39; color:#171523; border-bottom:2px solid #171523; font-weight:650; }
+.sd-chip { background:#171523; color:#d9ff39; border-radius:2px; }
+.section-title { font-size:clamp(2.5rem,6vw,5.4rem); font-weight:950; letter-spacing:-.085em; text-transform:uppercase; }
+.section-title::after { width:78px; height:7px; border-radius:0; background:#ff5c35; }
+.product-card { border:2px solid #171523; border-radius:3px; background:#fffdf7; box-shadow:5px 5px 0 #171523; transition:transform .25s steps(4),box-shadow .25s; }
+.product-card:hover { transform:translate(-4px,-4px); box-shadow:9px 9px 0 #171523; }
+.product-card .card-img-top { background:#e5e0d6; }
+.product-card .price { color:#ff5c35; font-size:1.2rem; font-weight:900; }
+.product-card .badge-brand { background:#d9ff39; color:#171523; border:1px solid #171523; border-radius:2px; font-weight:850; }
+.product-card .add-to-cart { border-radius:2px; background:#171523; color:white; font-weight:800; text-transform:uppercase; }
+.category-card { border:2px solid #171523; border-radius:3px; background:#d9ff39; box-shadow:5px 5px 0 #171523; }
+.category-card:nth-child(even) { background:#c9baff; }
+.category-card:hover { transform:translateY(-5px) rotate(-1deg); }
+.form-control,.form-select { border:2px solid #c9c3b8; border-radius:3px; background:#fffdf7; }
+.form-control:focus,.form-select:focus { border-color:#7358ff; box-shadow:0 0 0 3px rgba(115,88,255,.18); }
+.breadcrumb { border-radius:3px; }
+.footer { background:#171523; border-top:5px solid #d9ff39; }
+.footer h5,.footer h6 { color:#d9ff39; font-weight:850; text-transform:uppercase; }
+.footer a:hover { color:#d9ff39; }
+.product-image-container { border:2px solid #171523; border-radius:3px; background:#e9e4da; }
+.cart-table thead th { background:#171523; color:#fff; }
+.alert,.card { border-radius:3px; }
+@media(max-width:767px) { .hero-section { min-height:410px; padding:70px 0; } .hero-section::before { width:240px;height:240px;top:-10%;right:-20%;opacity:.45; } .navbar { padding:.55rem 0; } }
+@media(prefers-reduced-motion:reduce) { .hero-section::before,.hero-section::after { animation:none; } }
