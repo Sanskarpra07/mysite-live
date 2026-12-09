@@ -44,7 +44,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 720px) 280px, 320px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/home-editorial.min.css?v=47" />
+    <link rel="stylesheet" href="css/home-editorial.min.css?v=50" />
     <noscript>
       <style>
         @media (max-width: 1100px) {
@@ -290,8 +290,7 @@
                   <div class="work-card__mock work-card__mock--portfolio">
                     <div class="mock-browser"><span></span><span></span><span></span></div>
                     <div class="mock-body">
-                      <p class="mock-kicker">Editorial portfolio</p>
-                      <h3>Clear words,<br><em>considered pages.</em></h3>
+                      <h3>Sanskar<br><em>Man Pradhan</em></h3>
                       <p class="mock-line"></p><p class="mock-line mock-line--short"></p>
                     </div>
                   </div>
@@ -431,7 +430,7 @@
         </div>
       </section>
 
-      <!-- PROFILE -->
+      <!-- PROFILE + SKILLS -->
       <section id="profile" class="section" aria-labelledby="profile-heading">
         <div class="container profile-layout">
           <figure class="profile-visual" data-reveal>
@@ -469,65 +468,63 @@
               <a class="btn primary" href="assets/Sanskar-Man-Pradhan-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
               <a class="btn ghost" href="#contact">Get in touch</a>
             </div>
-          </div>
-        </div>
-      </section>
 
-
-      <!-- SKILLS -->
-      <section id="skills" class="section section--tint" aria-labelledby="skills-heading">
-        <div class="container">
-          <div class="chapter" data-reveal>
-            <p class="eyebrow"><span class="line" aria-hidden="true"></span>Skills &amp; tools</p>
-            <div class="chapter__row">
-              <h2 id="skills-heading" class="chapter__title">A small, practical <em>toolkit.</em></h2>
-              <p class="chapter__intro">Writing first, with code and design close behind — the tools I use to shape, build, and publish clear work.</p>
-            </div>
-          </div>
-
-          <div class="skills-grid">
-            <div class="skills-group" data-reveal>
-              <div class="skill-group-head"><span class="skill-group-num">01</span><h3>Languages</h3></div>
-              <p class="skill-group-note">The building blocks when a page needs more than words.</p>
-              <ul class="skill-list">
-                <li><div class="skill-name"><span>HTML</span><span class="pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="70" style="--skill-scale:0.7"></div></div></li>
-                <li><div class="skill-name"><span>CSS</span><span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="--skill-scale:0.5"></div></div></li>
-                <li><div class="skill-name"><span>JavaScript</span><span class="pct">40%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="40" style="--skill-scale:0.4"></div></div></li>
-                <li><div class="skill-name"><span>PHP</span><span class="pct">45%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="45" style="--skill-scale:0.45"></div></div></li>
-              </ul>
-            </div>
-            <div class="skills-group" data-reveal>
-              <div class="skill-group-head"><span class="skill-group-num">02</span><h3>Platforms</h3></div>
-              <p class="skill-group-note">Where content gets published, organised, and kept live.</p>
-              <ul class="skill-list">
-                <li><div class="skill-name"><span>WordPress / WooCommerce</span><span class="pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="65" style="--skill-scale:0.65"></div></div></li>
-                <li><div class="skill-name"><span>Responsive design</span><span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="--skill-scale:0.5"></div></div></li>
-                <li><div class="skill-name"><span>SEO basics</span><span class="pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="55" style="--skill-scale:0.55"></div></div></li>
-              </ul>
-            </div>
-            <div class="skills-group" data-reveal>
-              <div class="skill-group-head"><span class="skill-group-num">03</span><h3>Studio</h3></div>
-              <p class="skill-group-note">The everyday workspace for layout and the small details.</p>
-              <div class="tool-chips">
-                <span class="tool-chip">GitHub</span>
-                <span class="tool-chip">Figma</span>
-                <span class="tool-chip">Photoshop</span>
-                <span class="tool-chip">WordPress</span>
+            <div id="skills" class="toolkit" aria-labelledby="skills-heading">
+              <div class="toolkit__head">
+                <p class="eyebrow"><span class="line" aria-hidden="true"></span>Skills &amp; tools</p>
+                <h3 id="skills-heading" class="toolkit__title">A small, practical <em>toolkit.</em></h3>
               </div>
-              <div class="learning-block">
-                <p class="learning-label"><span class="learning-dot" aria-hidden="true"></span>Currently learning</p>
-                <div class="tool-chips">
-                  <span class="tool-chip chip-learning">React</span>
-                  <span class="tool-chip chip-learning">Design systems</span>
-                  <span class="tool-chip chip-learning">SEO writing</span>
+              <dl class="toolkit__list">
+                <div class="toolkit__row">
+                  <dt class="toolkit__label">Languages</dt>
+                  <dd class="toolkit__items">
+                    <div class="tool-chips">
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Semantic HTML5</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Responsive CSS</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Vanilla JavaScript</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>PHP fundamentals</span>
+                    </div>
+                  </dd>
                 </div>
-              </div>
+                <div class="toolkit__row">
+                  <dt class="toolkit__label">Platforms</dt>
+                  <dd class="toolkit__items">
+                    <div class="tool-chips">
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>WordPress publishing</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>WooCommerce setup</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>On-page SEO</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Content workflows</span>
+                    </div>
+                  </dd>
+                </div>
+                <div class="toolkit__row">
+                  <dt class="toolkit__label">Studio</dt>
+                  <dd class="toolkit__items">
+                    <div class="tool-chips">
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>GitHub</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>Figma</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Photoshop</span>
+                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>WordPress</span>
+                    </div>
+                  </dd>
+                </div>
+                <div class="toolkit__row">
+                  <dt class="toolkit__label">Learning</dt>
+                  <dd class="toolkit__items">
+                    <div class="tool-chips">
+                      <span class="tool-chip chip-learning"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>React</span>
+                      <span class="tool-chip chip-learning"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Design systems</span>
+                      <span class="tool-chip chip-learning"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>SEO writing</span>
+                    </div>
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
       </section>
       <!-- FAQ -->
-      <section id="faq" class="section" aria-labelledby="faq-heading">
+      <section id="faq" class="section section--tint" aria-labelledby="faq-heading">
         <div class="container faq-layout">
           <div class="chapter" data-reveal>
             <p class="eyebrow"><span class="line" aria-hidden="true"></span>FAQ</p>
@@ -537,18 +534,18 @@
             </div>
           </div>
           <div class="faq-list" data-reveal>
-            <details class="faq-item"><summary class="faq-q">What can you help with?</summary><div class="faq-a"><p>Writing and managing website content, content delivery workflows, WordPress and WooCommerce sites, and clean static pages. I can also help with layouts in Figma or Photoshop and the basics of SEO.</p></div></details>
-            <details class="faq-item"><summary class="faq-q">Are you taking on new work?</summary><div class="faq-a"><p>Yes. I'm open to freelance projects and full-time roles in content writing, content handling, and static web design. The <a href="#contact">contact form</a> is the easiest way to start.</p></div></details>
-            <details class="faq-item"><summary class="faq-q">Where are you based?</summary><div class="faq-a"><p>Lalitpur, Nepal (UTC+5:45). I work with clients remotely.</p></div></details>
-            <details class="faq-item"><summary class="faq-q">What's in your toolkit?</summary><div class="faq-a"><p>Content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive design, and SEO basics. Figma and Photoshop for design; React is currently in progress.</p></div></details>
-            <details class="faq-item"><summary class="faq-q">Can you build a site for my business?</summary><div class="faq-a"><p>Yes — especially if you need a clear static site, a content-focused WordPress site, or a well-structured landing page. For larger applications we can talk through the scope together.</p></div></details>
-            <details class="faq-item"><summary class="faq-q">What have you worked on?</summary><div class="faq-a"><p>This portfolio, <a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a>, <a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a>, and <a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a> The <a href="#work">work section</a> has the details.</p></div></details>
+            <details class="faq-item" name="faq"><summary class="faq-q">What can you help with?</summary><div class="faq-a"><p>Writing and managing website content, content delivery workflows, WordPress and WooCommerce sites, and clean static pages. I can also help with layouts in Figma or Photoshop and the basics of SEO.</p></div></details>
+            <details class="faq-item" name="faq"><summary class="faq-q">Are you taking on new work?</summary><div class="faq-a"><p>Yes. I'm open to freelance projects and full-time roles in content writing, content handling, and static web design. The <a href="#contact">contact form</a> is the easiest way to start.</p></div></details>
+            <details class="faq-item" name="faq"><summary class="faq-q">Where are you based?</summary><div class="faq-a"><p>Lalitpur, Nepal (UTC+5:45). I work with clients remotely.</p></div></details>
+            <details class="faq-item" name="faq"><summary class="faq-q">What's in your toolkit?</summary><div class="faq-a"><p>Content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive design, and SEO basics. Figma and Photoshop for design; React is currently in progress.</p></div></details>
+            <details class="faq-item" name="faq"><summary class="faq-q">Can you build a site for my business?</summary><div class="faq-a"><p>Yes — especially if you need a clear static site, a content-focused WordPress site, or a well-structured landing page. For larger applications we can talk through the scope together.</p></div></details>
+            <details class="faq-item" name="faq"><summary class="faq-q">What have you worked on?</summary><div class="faq-a"><p>This portfolio, <a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a>, <a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a>, and <a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a> The <a href="#work">work section</a> has the details.</p></div></details>
           </div>
         </div>
       </section>
 
       <!-- CONTACT -->
-      <section id="contact" class="section section--tint" aria-labelledby="contact-heading">
+      <section id="contact" class="section" aria-labelledby="contact-heading">
         <div class="container contact-layout">
           <div class="contact-lead" data-reveal>
             <p class="eyebrow"><span class="line" aria-hidden="true"></span>Contact</p>
@@ -605,14 +602,25 @@
       </div>
       <div class="container footer-bottom">
         <p>© <span id="year">2026</span> Sanskar Man Pradhan</p>
-        <p id="local-time">--:-- NPT</p>
+        <p id="local-time"></p>
         <a href="sitemap.xml">Sitemap</a>
       </div>
     </footer>
+    <script>
+      (function () {
+        var el = document.getElementById('local-time');
+        if (!el) return;
+        try {
+          el.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(new Date()) + ' NPT';
+        } catch (e) {}
+      })();
+    </script>
 
     <button id="back-to-top" class="back-top" aria-label="Back to top">↑</button>
 
-    <script src="js/main.min.js?v=36" defer></script>
+    <script src="js/main.min.js?v=37" defer></script>
     <script src="js/analytics.min.js?v=1" defer></script>
     <script data-goatcounter="https://sanskar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>

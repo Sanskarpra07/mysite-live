@@ -49,8 +49,6 @@
   --hero-portrait-duration: 1050ms;
   --hero-portrait-delay: 260ms;
   --about-count-duration: 1400ms;
-  --skill-fill-duration: 1100ms;
-  --skill-fill-stagger: 90ms;
   --local-time-interval: 30000ms;
 }
 
@@ -1028,7 +1026,19 @@ html.intro-exiting .intro-overlay::after {
 .profile-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* ===== FAQ ===== */
-.faq-layout .chapter { margin-bottom: clamp(32px, 4vw, 56px); }
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.faq-layout .chapter {
+  margin-bottom: 0;
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+.faq-layout .chapter__row { grid-template-columns: 1fr; gap: var(--space-4); }
+.faq-layout .chapter__intro { justify-self: start; max-width: 34ch; }
 .faq-list { border-top: 1px solid var(--rule); }
 .faq-item { border-bottom: 1px solid var(--rule); }
 .faq-q {
@@ -1226,80 +1236,52 @@ html.intro-exiting .intro-overlay::after {
 .back-top:hover::before { transform: translateY(0); }
 
 
-/* ===== SKILLS ===== */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 56px);
+/* ===== TOOLKIT ===== */
+.toolkit {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
 }
-.skills-group { min-width: 0; }
-@media (min-width: 981px) {
-  .skills-group + .skills-group { padding-left: clamp(28px, 4vw, 56px); border-left: 1px solid var(--rule); }
-}
-.skill-group-head {
+.toolkit__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-3);
-  margin-bottom: var(--space-2);
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
 }
-.skill-group-num {
+.toolkit__head .eyebrow { margin: 0; }
+.toolkit__title {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+.toolkit__title em { font-style: italic; color: var(--accent); }
+.toolkit__list { margin: 0; padding: 0; display: flex; flex-direction: column; }
+.toolkit__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.toolkit__row:first-child { border-top: 1px solid var(--rule); }
+.toolkit__label {
   font-family: var(--mono);
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
-  color: var(--accent);
-}
-.skill-group-head h3 {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  margin: 0;
-  line-height: 1.15;
-}
-.skill-group-note {
-  font-size: var(--text-sm);
-  line-height: 1.7;
+  text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 var(--space-5);
-  max-width: 34ch;
+  padding-top: 9px;
 }
-.skill-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 18px; }
-.skill-name {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-}
-.skill-name .pct {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.skill-bar {
-  position: relative;
-  height: 3px;
-  background: var(--rule);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-.skill-fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--accent-soft), var(--accent));
-  transform: scaleX(var(--skill-scale, 0));
-  transform-origin: left center;
-  border-radius: var(--radius-full);
-  will-change: transform;
-}
-.tool-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.toolkit__items { margin: 0; }
+.tool-chips { display: flex; flex-wrap: wrap; gap: 9px; }
 .tool-chip {
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   padding: 8px 14px;
   border: 1px solid var(--rule);
   border-radius: var(--radius-full);
@@ -1310,46 +1292,21 @@ html.intro-exiting .intro-overlay::after {
   color: var(--ink-soft);
   background: var(--surface);
 }
+.chip-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
 .chip-learning {
   border-style: dashed;
   color: var(--accent);
   background: transparent;
-}
-.learning-block {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--rule);
-}
-.learning-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 var(--space-3);
-}
-.learning-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  position: relative;
-  flex-shrink: 0;
-}
-.learning-dot::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  opacity: 0;
-  transform: scale(0.6);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .learning-dot::after { animation: dotPulse 2.4s ease-out infinite; }
 }
 
 /* ===== SVG DRAW / DECOR ANIMATIONS ===== */
@@ -1447,7 +1404,10 @@ html.intro-exiting .intro-overlay::after {
   .profile-layout { grid-template-columns: 1fr; gap: clamp(32px, 5vw, 56px); }
   .profile-visual { position: static; max-width: 400px; }
   .contact-layout { grid-template-columns: 1fr; gap: clamp(32px, 5vw, 56px); }
-  .skills-grid { grid-template-columns: 1fr; gap: var(--space-7); }
+  .faq-layout { grid-template-columns: 1fr; gap: clamp(32px, 5vw, 56px); }
+  .faq-layout .chapter { position: static; }
+  .toolkit__row { grid-template-columns: 1fr; gap: var(--space-3); }
+  .toolkit__label { padding-top: 0; }
   .footer-grid { grid-template-columns: 1fr; gap: var(--space-7); }
 }
 @media (max-width: 720px) {

@@ -13,7 +13,7 @@ Live at [www.sanskarmanpradhan.com.np](https://www.sanskarmanpradhan.com.np/).
 
 | Page | What it does |
 | --- | --- |
-| `index.html` | The main portfolio. Hero, About, Experience, Skills, Projects, FAQ, and Contact on one page. |
+| `index.html` | The main portfolio. Hero, Work, Services, Profile &amp; skills, FAQ, and Contact on one page. |
 | `mini-projects.html` | Seven small interactive tools I built to practise JavaScript. Kept in the repo for local access only — not linked from any page and excluded from the sitemap and search engines. |
 | `music.html` | A small player for my recorded songs. Local only — git-ignored, so not deployed or listed in the sitemap. |
 | `blog/index.html` | The blog, listing every post. |
@@ -182,9 +182,10 @@ comment marking where it starts and ends.
 
 **Change the first impression** — the hero `h1` in `#home` is your name; the
 paragraph below it says what you do. Keep both visible without scrolling. The
-numbers and skill-bar widths in `#profile` and `#skills` are written as final
-values in the HTML, so they stay correct without JavaScript; `js/main.js` only
-animates them when motion is allowed.
+counters in `#profile` are written as final values in the HTML, so they stay
+correct without JavaScript; `js/main.js` only animates them when motion is
+allowed. The `#skills` toolkit lists capabilities as tagged chips inside the
+profile section.
 
 **Change the intro card** — edit `#intro` at the top of `index.html` and the
 `.intro-*` rules in `css/home-editorial.css`. Its timing lives in the inline

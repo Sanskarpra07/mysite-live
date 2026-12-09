@@ -18,12 +18,6 @@ const EDITORIAL_MOTION = {
     countDurationVar: '--about-count-duration',
     fallbackCountDuration: 1400,
   },
-  SKILLS: {
-    fillDurationVar: '--skill-fill-duration',
-    fillStaggerVar: '--skill-fill-stagger',
-    fallbackFillDuration: 1100,
-    fallbackFillStagger: 90,
-  },
   LOCAL_TIME: {
     intervalVar: '--local-time-interval',
     fallbackInterval: 30000,
@@ -305,16 +299,13 @@ sections.forEach(s => navObserver.observe(s));
 })();
 
 // =====================================================
-//  INTERSECTION OBSERVER — COUNTERS + SKILL BARS
+//  INTERSECTION OBSERVER — COUNTERS
 // =====================================================
-// The HTML already contains the final numbers and bar scales, so visitors
-// without JS (or with reduced motion) see the right values immediately.
+// The HTML already contains the final numbers, so visitors without JS (or with
+// reduced motion) see the right values immediately.
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const aboutConfig = EDITORIAL_MOTION.ABOUT;
-const skillsConfig = EDITORIAL_MOTION.SKILLS;
 const countDuration = motionValue(aboutConfig.countDurationVar, aboutConfig.fallbackCountDuration);
-const fillDuration = motionValue(skillsConfig.fillDurationVar, skillsConfig.fallbackFillDuration);
-const fillStagger = motionValue(skillsConfig.fillStaggerVar, skillsConfig.fallbackFillStagger);
 
 const animate = (target) => {
   if (!motionOK) return;
@@ -334,32 +325,6 @@ const animate = (target) => {
       if (progress < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-  });
-
-  // Drive the bar scale and its number from the same value so they stay in
-  // sync. JS adds the pre-animation state; without JS the HTML's final values show.
-  target.querySelectorAll('.skill-bar').forEach((bar, i) => {
-    const fill = bar.querySelector('.skill-fill');
-    if (!fill || fill.dataset.started) return;
-    fill.dataset.started = '1';
-    const goal = +fill.dataset.percent;
-    const pct = bar.closest('li')?.querySelector('.pct');
-    const delay = i * fillStagger;
-    fill.style.transition = 'none';
-    fill.style.transform = 'scaleX(0)';
-    requestAnimationFrame(() => {
-      fill.style.transition = `transform ${fillDuration}ms var(--ease-out) ${delay}ms`;
-      fill.style.transform = `scaleX(${goal / 100})`;
-    });
-    let start = null;
-    const step = (now) => {
-      if (start === null) start = now;
-      const progress = Math.min(Math.max(now - start - delay, 0) / fillDuration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      if (pct) pct.textContent = Math.round(goal * eased) + '%';
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
   });
 };
 
