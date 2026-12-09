@@ -146,16 +146,12 @@ sections.forEach(s => navObserver.observe(s));
   if (typeof Element.prototype.animate !== 'function') return;
 
   const ease = 'cubic-bezier(.22,.7,.2,1)';
-  const revealDuration = motionValue('--reveal-duration', 700);
-  const revealStagger = motionValue('--reveal-stagger', 90);
-  const revealDistance = motionValue('--reveal-distance', 22);
-
   const rise = (el, delay, distance) => el.animate(
     [
-      { opacity: 0, transform: `translateY(${distance}px) scale(0.97)` },
-      { opacity: 1, transform: 'translateY(0) scale(1)' },
+      { opacity: 0, transform: `translateY(${distance}px)` },
+      { opacity: 1, transform: 'translateY(0)' },
     ],
-    { duration: revealDuration, delay, easing: ease, fill: 'backwards' }
+    { duration: 780, delay, easing: ease, fill: 'backwards' }
   );
 
   // If the load intro is running, let it hand off to the hero reveal.
@@ -176,7 +172,7 @@ sections.forEach(s => navObserver.observe(s));
         el.animate(
           [
             { opacity: 0, clipPath: 'inset(0 0 100% 0)', transform: `translateY(${lineDistance}px)` },
-            { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: `translateY(0)` },
+            { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'translateY(0)' },
           ],
           { duration: lineDuration, delay: i * lineStagger, easing: ease, fill: 'backwards' }
         );
@@ -219,7 +215,7 @@ sections.forEach(s => navObserver.observe(s));
         { duration: 1050, delay, easing: ease, fill: 'backwards' }
       );
     } else {
-      rise(el, delay, revealDistance);
+      rise(el, delay, 22);
     }
   };
 
