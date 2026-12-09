@@ -180,6 +180,13 @@ sections.forEach(s => navObserver.observe(s));
       }
       rise(el, i * lineStagger, lineDistance);
     });
+    document.querySelectorAll('.hero__rule').forEach((el, i) => el.animate(
+      [
+        { transform: 'scaleX(0)', opacity: 1 },
+        { transform: 'scaleX(1)', opacity: 1 },
+      ],
+      { duration: lineDuration * 1.35, delay: lineStagger * 6 + lineDuration, easing: ease, fill: 'backwards' }
+    ));
     document.querySelectorAll('#home [data-portrait]').forEach((el, i) => el.animate(
       [
         { opacity: 0, clipPath: 'inset(0 0 100% 0)' },
