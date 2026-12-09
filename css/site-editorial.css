@@ -1,21 +1,22 @@
 :root {
-  /* Dark (default) */
-  --bg: #171613;
-  --surface: #201e1a;
-  --surface-2: #26231e;
-  --border: #35322c;
-  --text: #f2ede3;
-  --text-bright: #f2ede3;
-  --text-dim: #cfc8bb;
-  --text-faint: #9a9285;
-  --accent: #d97a51;
-  --accent-ink: #171613;
-  --accent-dim: rgba(217, 122, 81, 0.12);
-  --accent-glow: rgba(217, 122, 81, 0.2);
+  /* Dark (default) — matches home-editorial editorial palette */
+  --bg: #131210;
+  --surface: #1c1a17;
+  --surface-2: #1a1815;
+  --border: #2e2b25;
+  --text: #f4efe6;
+  --text-bright: #f4efe6;
+  --text-dim: #c9c1b4;
+  --text-faint: #8a8275;
+  --accent: #c47f56;
+  --accent-ink: #131210;
+  --accent-dim: rgba(196, 127, 86, 0.12);
+  --accent-glow: rgba(196, 127, 86, 0.18);
   --grid-line: transparent;
   --dot-base: transparent;
   --radius: 2px;
   --radius-sm: 2px;
+  --radius-md: 8px;
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --font-sans: Inter, 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, Menlo, monospace;
