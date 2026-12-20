@@ -189,8 +189,8 @@ profile section.
 
 **Change the intro card** — edit `#intro` at the top of `index.html` and the
 `.intro-*` rules in `css/home-editorial.css`. Its timing lives in the inline
-script beside the markup; it plays once per session, exits at `1350`ms, and
-clears at `1500`ms. Add `?intro=1` to force a replay or `?intro=0` to skip it.
+script beside the markup; it plays on each page load, starts exiting at
+`1900`ms, and clears `420`ms later. Add `?intro=0` to skip it.
 
 **Change the colours** — edit `:root` and `[data-theme='dark']` in
 `css/home-editorial.css`, then keep the token values at the top of

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -12,30 +12,29 @@
     <link rel="icon" href="/assets/icons/favicon.ico?v=2" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#171613" />
+    <meta name="theme-color" content="#f7f4ed" />
 
     <script>
-      // Editorial intro: JS only, shown once per session (skip for reduced motion).
-      // Add ?intro=1 to force a replay and ?intro=0 to skip.
+      // Honour a saved dark theme before first paint; light is the default.
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
+        }
+      } catch (e) {}
+    </script>
+    <script>
+      // Editorial intro: JS only, replayed on every page load, skipped for reduced motion.
       (function () {
         var root = document.documentElement;
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var introParam = new URLSearchParams(window.location.search).get('intro');
-        if (introParam === '0') return;
-        if (introParam !== '1') {
-          try {
-            if (window.sessionStorage.getItem('smp-intro-seen') === '1') return;
-            window.sessionStorage.setItem('smp-intro-seen', '1');
-          } catch (e) {
-            // Storage blocked: fall back to showing the intro.
-          }
-        }
+        if (new URLSearchParams(window.location.search).get('intro') === '0') return;
         root.classList.add('intro-pending');
         // Last-resort unlock if a later script fails to parse.
         window.setTimeout(function () {
           root.classList.remove('intro-pending', 'intro-exiting');
           root.classList.add('intro-complete');
-        }, 3000);
+        }, 5000);
       })();
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
@@ -44,8 +43,7 @@
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/sanskar-man-pradhan-180.webp" as="image" type="image/webp" imagesrcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" imagesizes="(max-width: 720px) 280px, 320px" fetchpriority="high" />
-    <link rel="stylesheet" href="css/home-editorial.min.css?v=51" />
-    <link rel="stylesheet" href="css/afterglow.css?v=2" />
+    <link rel="stylesheet" href="css/home-editorial.min.css?v=53" />
     <noscript>
       <style>
         @media (max-width: 1100px) {
@@ -134,20 +132,14 @@
     }
     </script>
   </head>
-  <body>
+<body>
 <div id="intro" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Introduction">
-  <div class="intro-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="intro-inner">
-    <p class="intro-kicker">Portfolio · Vol. 01</p>
-    <svg class="intro-signature" viewBox="14 14 342 126" fill="none" aria-hidden="true" focusable="false">
-      <path pathLength="1" d="M84 34 C56 24 28 36 28 58 C28 78 66 76 70 94 C74 112 44 120 26 106 C36 118 62 116 80 106" />
-      <path pathLength="1" d="M92 108 C94 88 98 62 102 46 C108 66 116 90 120 108 C124 90 132 66 138 46 C144 66 150 90 152 108 C158 100 166 94 174 92" />
-      <path pathLength="1" d="M176 108 C179 86 183 58 186 38 C208 30 226 42 222 62 C218 82 198 86 186 78" />
-      <path pathLength="1" d="M206 124 C238 138 286 132 336 110" />
-    </svg>
+    <div class="intro-mark" aria-hidden="true">SMP</div>
     <div class="intro-rule" aria-hidden="true"></div>
-    <p class="intro-name"><span>Sanskar Man Pradhan</span></p>
+    <p class="intro-name">Sanskar Man Pradhan</p>
     <p class="intro-role">Content &amp; design · Lalitpur, Nepal</p>
+    <button class="intro-skip" type="button" data-intro-skip>Skip intro</button>
   </div>
 </div>
 <script>
@@ -157,6 +149,7 @@
     if (!root.classList.contains('intro-pending')) return;
     var finished = false;
     var pageRegions = [];
+    var previousFocus = null;
 
     function setPageInert(on) {
       pageRegions.forEach(function (el) {
@@ -172,23 +165,95 @@
       root.classList.remove('intro-pending');
       root.classList.add('intro-exiting');
       document.dispatchEvent(new CustomEvent('smp:intro-done'));
+      if (previousFocus && previousFocus.focus) previousFocus.focus();
       window.setTimeout(function () {
         root.classList.remove('intro-exiting');
         root.classList.add('intro-complete');
-      }, 480);
+      }, 420);
     }
 
     document.addEventListener('DOMContentLoaded', function () {
       pageRegions = Array.prototype.slice.call(document.querySelectorAll('#site-header, #main, .site-footer, .skip-link, #hire-me'));
+      previousFocus = document.activeElement;
       setPageInert(true);
+      var skip = document.querySelector('[data-intro-skip]');
+      if (skip) {
+        skip.addEventListener('click', finish);
+        skip.focus();
+      }
     });
 
-    window.setTimeout(finish, 1350);
+    window.setTimeout(finish, 1900);
   })();
 </script>
-<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-solid-moon" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-solid-paper-plane" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480l0-83.6c0-4 1.5-7.8 4.2-10.8L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol><symbol id="i-solid-pause" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M48 64C21.5 64 0 85.5 0 112L0 400c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48L48 64zm192 0c-26.5 0-48 21.5-48 48l0 288c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48l-32 0z"/></symbol><symbol id="i-solid-play" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol><symbol id="i-solid-repeat" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 224c0 17.7 14.3 32 32 32s32-14.3 32-32c0-53 43-96 96-96l160 0 0 32c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l64-64c12.5-12.5 12.5-32.8 0-45.3l-64-64c-9.2-9.2-22.9-11.9-34.9-6.9S320 19.1 320 32l0 32L160 64C71.6 64 0 135.6 0 224zm512 64c0-17.7-14.3-32-32-32s-32 14.3-32 32c0 53-43 96-96 96l-160 0 0-32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9l-64 64c-12.5 12.5-12.5 32.8 0 45.3l64 64c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6l0-32 160 0c88.4 0 160-71.6 160-160z"/></symbol><symbol id="i-solid-shuffle" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M403.8 34.4c12-5 25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-10.1 0-19.6 4.7-25.6 12.8L284 229.3 244 176l31.2-41.6C293.3 110.2 321.8 96 352 96l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6zM164 282.7L204 336l-31.2 41.6C154.7 401.8 126.2 416 96 416l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c10.1 0 19.6-4.7 25.6-12.8L164 282.7zm274.6 188c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-30.2 0-58.7-14.2-76.8-38.4L121.6 172.8c-6-8.1-15.5-12.8-25.6-12.8l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c30.2 0 58.7 14.2 76.8 38.4L326.4 339.2c6 8.1 15.5 12.8 25.6 12.8l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64z"/></symbol><symbol id="i-solid-spinner" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M304 48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 416a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM48 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm464-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM142.9 437A48 48 0 1 0 75 369.1 48 48 0 1 0 142.9 437zm0-294.2A48 48 0 1 0 75 75a48 48 0 1 0 67.9 67.9zM369.1 437A48 48 0 1 0 437 369.1 48 48 0 1 0 369.1 437z"/></symbol><symbol id="i-solid-sun" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-solid-volume-high" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"/></symbol><symbol id="i-solid-volume-low" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM412.6 181.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5z"/></symbol><symbol id="i-solid-volume-xmark" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol></svg>
-
-    <div id="scroll-progress" aria-hidden="true"></div>
+<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
+  <symbol id="i-brands-bootstrap" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M333.5,201.4c0-22.1-15.6-34.3-43-34.3h-50.4v71.2h42.5C315.4,238.2,333.5,225,333.5,201.4z M517,188.6 c-9.5-30.9-10.9-68.8-9.8-98.1c1.1-30.5-22.7-58.5-54.7-58.5H123.7c-32.1,0-55.8,28.1-54.7,58.5c1,29.3-0.3,67.2-9.8,98.1 c-9.6,31-25.7,50.6-52.2,53.1v28.5c26.4,2.5,42.6,22.1,52.2,53.1c9.5,30.9,10.9,68.8,9.8,98.1c-1.1,30.5,22.7,58.5,54.7,58.5h328.7 c32.1,0,55.8-28.1,54.7-58.5c-1-29.3,0.3-67.2,9.8-98.1c9.6-31,25.7-50.6,52.1-53.1v-28.5C542.7,239.2,526.5,219.6,517,188.6z M300.2,375.1h-97.9V136.8h97.4c43.3,0,71.7,23.4,71.7,59.4c0,25.3-19.1,47.9-43.5,51.8v1.3c33.2,3.6,55.5,26.6,55.5,58.3 C383.4,349.7,352.1,375.1,300.2,375.1z M290.2,266.4h-50.1v78.4h52.3c34.2,0,52.3-13.7,52.3-39.5 C344.7,279.6,326.1,266.4,290.2,266.4z"/></symbol>
+  <symbol id="i-brands-css3-alt" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 32l34.9 395.8L192 480l157.1-52.2L384 32H0zm313.1 80l-4.8 47.3L193 208.6l-.3.1h111.5l-12.8 146.6-98.2 28.7-98.8-29.2-6.4-73.9h48.9l3.2 38.3 52.6 13.3 54.7-15.4 3.7-61.6-166.3-.5v-.1l-.2.1-3.6-46.3L193.1 162l6.5-2.7H76.7L70.9 112h242.2z"/></symbol>
+  <symbol id="i-brands-facebook-f" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></symbol>
+  <symbol id="i-brands-figma" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M14 95.7924C14 42.8877 56.8878 0 109.793 0H274.161C327.066 0 369.954 42.8877 369.954 95.7924C369.954 129.292 352.758 158.776 326.711 175.897C352.758 193.019 369.954 222.502 369.954 256.002C369.954 308.907 327.066 351.795 274.161 351.795H272.081C247.279 351.795 224.678 342.369 207.666 326.904V415.167C207.666 468.777 163.657 512 110.309 512C57.5361 512 14 469.243 14 416.207C14 382.709 31.1945 353.227 57.2392 336.105C31.1945 318.983 14 289.5 14 256.002C14 222.502 31.196 193.019 57.2425 175.897C31.196 158.776 14 129.292 14 95.7924ZM176.288 191.587H109.793C74.2172 191.587 45.3778 220.427 45.3778 256.002C45.3778 291.44 73.9948 320.194 109.381 320.416C109.518 320.415 109.655 320.415 109.793 320.415H176.288V191.587ZM207.666 256.002C207.666 291.577 236.505 320.417 272.081 320.417H274.161C309.737 320.417 338.576 291.577 338.576 256.002C338.576 220.427 309.737 191.587 274.161 191.587H272.081C236.505 191.587 207.666 220.427 207.666 256.002ZM109.793 351.795C109.655 351.795 109.518 351.794 109.381 351.794C73.9948 352.015 45.3778 380.769 45.3778 416.207C45.3778 451.652 74.6025 480.622 110.309 480.622C146.591 480.622 176.288 451.186 176.288 415.167V351.795H109.793ZM109.793 31.3778C74.2172 31.3778 45.3778 60.2173 45.3778 95.7924C45.3778 131.368 74.2172 160.207 109.793 160.207H176.288V31.3778H109.793ZM207.666 160.207H274.161C309.737 160.207 338.576 131.368 338.576 95.7924C338.576 60.2173 309.737 31.3778 274.161 31.3778H207.666V160.207Z"/></symbol>
+  <symbol id="i-brands-github" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+  <symbol id="i-brands-html5" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 32l34.9 395.8L191.5 480l157.6-52.2L384 32H0zm308.2 127.9H124.4l4.1 49.4h175.6l-13.6 148.4-97.9 27v.3h-1.1l-98.7-27.3-6-75.8h47.7L138 320l53.5 14.5 53.7-14.5 6-62.2H84.3L71.5 112.2h241.1l-4.4 47.7z"/></symbol>
+  <symbol id="i-brands-instagram" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+  <symbol id="i-brands-js" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 32v448h448V32H0zm243.8 349.4c0 43.6-25.6 63.5-62.9 63.5-33.7 0-53.2-17.4-63.2-38.5l34.3-20.7c6.6 11.7 12.6 21.6 27.1 21.6 13.8 0 22.6-5.4 22.6-26.5V237.7h42.1v143.7zm99.6 63.5c-39.1 0-64.4-18.6-76.7-43l34.3-19.8c9 14.7 20.8 25.6 41.5 25.6 17.4 0 28.6-8.7 28.6-20.8 0-14.4-11.4-19.5-30.7-28l-10.5-4.5c-30.4-12.9-50.5-29.2-50.5-63.5 0-31.6 24.1-55.6 61.6-55.6 26.8 0 46 9.3 59.8 33.7L368 290c-7.2-12.9-15-18-27.1-18-12.3 0-20.1 7.8-20.1 18 0 12.6 7.8 17.7 25.9 25.6l10.5 4.5c35.8 15.3 55.9 31 55.9 66.2 0 37.8-29.8 58.6-69.7 58.6z"/></symbol>
+  <symbol id="i-brands-linkedin-in" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></symbol>
+  <symbol id="i-brands-php" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M320 104.5c171.4 0 303.2 72.2 303.2 151.5S491.3 407.5 320 407.5c-171.4 0-303.2-72.2-303.2-151.5S148.7 104.5 320 104.5m0-16.8C143.3 87.7 0 163 0 256s143.3 168.3 320 168.3S640 349 640 256 496.7 87.7 320 87.7zM218.2 242.5c-7.9 40.5-35.8 36.3-70.1 36.3l13.7-70.6c38 0 63.8-4.1 56.4 34.3zM97.4 350.3h36.7l8.7-44.8c41.1 0 66.6 3 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7h-70.7L97.4 350.3zm185.7-213.6h36.5l-8.7 44.8c31.5 0 60.7-2.3 74.8 10.7 14.8 13.6 7.7 31-8.3 113.1h-37c15.4-79.4 18.3-86 12.7-92-5.4-5.8-17.7-4.6-47.4-4.6l-18.8 96.6h-36.5l32.7-168.6zM505 242.5c-8 41.1-36.7 36.3-70.1 36.3l13.7-70.6c38.2 0 63.8-4.1 56.4 34.3zM384.2 350.3H421l8.7-44.8c43.2 0 67.1 2.5 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7H417l-32.8 168.7z"/></symbol>
+  <symbol id="i-brands-react" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M418.2 177.2c-5.4-1.8-10.8-3.5-16.2-5.1.9-3.7 1.7-7.4 2.5-11.1 12.3-59.6 4.2-107.5-23.1-123.3-26.3-15.1-69.2.6-112.6 38.4-4.3 3.7-8.5 7.6-12.5 11.5-2.7-2.6-5.5-5.2-8.3-7.7-45.5-40.4-91.1-57.4-118.4-41.5-26.2 15.2-34 60.3-23 116.7 1.1 5.6 2.3 11.1 3.7 16.7-6.4 1.8-12.7 3.8-18.6 5.9C38.3 196.2 0 225.4 0 255.6c0 31.2 40.8 62.5 96.3 81.5 4.5 1.5 9 3 13.6 4.3-1.5 6-2.8 11.9-4 18-10.5 55.5-2.3 99.5 23.9 114.6 27 15.6 72.4-.4 116.6-39.1 3.5-3.1 7-6.3 10.5-9.7 4.4 4.3 9 8.4 13.6 12.4 42.8 36.8 85.1 51.7 111.2 36.6 27-15.6 35.8-62.9 24.4-120.5-.9-4.4-1.9-8.9-3-13.5 3.2-.9 6.3-1.9 9.4-2.9 57.7-19.1 99.5-50 99.5-81.7 0-30.3-39.4-59.7-93.8-78.4zM282.9 92.3c37.2-32.4 71.9-45.1 87.7-36 16.9 9.7 23.4 48.9 12.8 100.4-.7 3.4-1.4 6.7-2.3 10-22.2-5-44.7-8.6-67.3-10.6-13-18.6-27.2-36.4-42.6-53.1 3.9-3.7 7.7-7.2 11.7-10.7zM167.2 307.5c5.1 8.7 10.3 17.4 15.8 25.9-15.6-1.7-31.1-4.2-46.4-7.5 4.4-14.4 9.9-29.3 16.3-44.5 4.6 8.8 9.3 17.5 14.3 26.1zm-30.3-120.3c14.4-3.2 29.7-5.8 45.6-7.8-5.3 8.3-10.5 16.8-15.4 25.4-4.9 8.5-9.7 17.2-14.2 26-6.3-14.9-11.6-29.5-16-43.6zm27.4 68.9c6.6-13.8 13.8-27.3 21.4-40.6s15.8-26.2 24.4-38.9c15-1.1 30.3-1.7 45.9-1.7s31 .6 45.9 1.7c8.5 12.6 16.6 25.5 24.3 38.7s14.9 26.7 21.7 40.4c-6.7 13.8-13.9 27.4-21.6 40.8-7.6 13.3-15.7 26.2-24.2 39-14.9 1.1-30.4 1.6-46.1 1.6s-30.9-.5-45.6-1.4c-8.7-12.7-16.9-25.7-24.6-39s-14.8-26.8-21.5-40.6zm180.6 51.2c5.1-8.8 9.9-17.7 14.6-26.7 6.4 14.5 12 29.2 16.9 44.3-15.5 3.5-31.2 6.2-47 8 5.4-8.4 10.5-17 15.5-25.6zm14.4-76.5c-4.7-8.8-9.5-17.6-14.5-26.2-4.9-8.5-10-16.9-15.3-25.2 16.1 2 31.5 4.7 45.9 8-4.6 14.8-10 29.2-16.1 43.4zM256.2 118.3c10.5 11.4 20.4 23.4 29.6 35.8-19.8-.9-39.7-.9-59.5 0 9.8-12.9 19.9-24.9 29.9-35.8zM140.2 57c16.8-9.8 54.1 4.2 93.4 39 2.5 2.2 5 4.6 7.6 7-15.5 16.7-29.8 34.5-42.9 53.1-22.6 2-45 5.5-67.2 10.4-1.3-5.1-2.4-10.3-3.5-15.5-9.4-48.4-3.2-84.9 12.6-94zm-24.5 263.6c-4.2-1.2-8.3-2.5-12.4-3.9-21.3-6.7-45.5-17.3-63-31.2-10.1-7-16.9-17.8-18.8-29.9 0-18.3 31.6-41.7 77.2-57.6 5.7-2 11.5-3.8 17.3-5.5 6.8 21.7 15 43 24.5 63.6-9.6 20.9-17.9 42.5-24.8 64.5zm116.6 98c-16.5 15.1-35.6 27.1-56.4 35.3-11.1 5.3-23.9 5.8-35.3 1.3-15.9-9.2-22.5-44.5-13.5-92 1.1-5.6 2.3-11.2 3.7-16.7 22.4 4.8 45 8.1 67.9 9.8 13.2 18.7 27.7 36.6 43.2 53.4-3.2 3.1-6.4 6.1-9.6 8.9zm24.5-24.3c-10.2-11-20.4-23.2-30.3-36.3 9.6.4 19.5.6 29.5.6 10.3 0 20.4-.2 30.4-.7-9.2 12.7-19.1 24.8-29.6 36.4zm130.7 30c-.9 12.2-6.9 23.6-16.5 31.3-15.9 9.2-49.8-2.8-86.4-34.2-4.2-3.6-8.4-7.5-12.7-11.5 15.3-16.9 29.4-34.8 42.2-53.6 22.9-1.9 45.7-5.4 68.2-10.5 1 4.1 1.9 8.2 2.7 12.2 4.9 21.6 5.7 44.1 2.5 66.3zm18.2-107.5c-2.8.9-5.6 1.8-8.5 2.6-7-21.8-15.6-43.1-25.5-63.8 9.6-20.4 17.7-41.4 24.5-62.9 5.2 1.5 10.2 3.1 15 4.7 46.6 16 79.3 39.8 79.3 58 0 19.6-34.9 44.9-84.8 61.4zm-149.7-15c25.3 0 45.8-20.5 45.8-45.8s-20.5-45.8-45.8-45.8c-25.3 0-45.8 20.5-45.8 45.8s20.5 45.8 45.8 45.8z"/></symbol>
+  <symbol id="i-brands-wordpress" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M61.7 169.4l101.5 278C92.2 413 43.3 340.2 43.3 256c0-30.9 6.6-60.1 18.4-86.6zm337.9 75.9c0-26.3-9.4-44.5-17.5-58.7-10.8-17.5-20.9-32.4-20.9-49.9 0-19.6 14.8-37.8 35.7-37.8.9 0 1.8.1 2.8.2-37.9-34.7-88.3-55.9-143.7-55.9-74.3 0-139.7 38.1-177.8 95.9 5 .2 9.7.3 13.7.3 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l77.5 230.4L249.8 247l-33.1-90.8c-11.5-.7-22.3-2-22.3-2-11.5-.7-10.1-18.2 1.3-17.5 0 0 35.1 2.7 56 2.7 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l76.9 228.7 21.2-70.9c9-29.4 16-50.5 16-68.7zm-139.9 29.3l-63.8 185.5c19.1 5.6 39.2 8.7 60.1 8.7 24.8 0 48.5-4.3 70.6-12.1-.6-.9-1.1-1.9-1.5-2.9l-65.4-179.2zm183-120.7c.9 6.8 1.4 14 1.4 21.9 0 21.6-4 45.8-16.2 76.2l-65 187.9C426.2 403 468.7 334.5 468.7 256c0-37-9.4-71.8-26-102.1zM504 256c0 136.8-111.3 248-248 248C119.2 504 8 392.7 8 256 8 119.2 119.2 8 256 8c136.7 0 248 111.2 248 248zm-11.4 0c0-130.5-106.2-236.6-236.6-236.6C125.5 19.4 19.4 125.5 19.4 256S125.6 492.6 256 492.6c130.5 0 236.6-106.1 236.6-236.6z"/></symbol>
+  <symbol id="i-solid-arrow-left" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol>
+  <symbol id="i-solid-arrow-right" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+  <symbol id="i-solid-arrow-up" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol>
+  <symbol id="i-solid-arrow-up-right-from-square" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3l0 82.7c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 32C35.8 32 0 67.8 0 112L0 432c0 44.2 35.8 80 80 80l320 0c44.2 0 80-35.8 80-80l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-320c0-8.8 7.2-16 16-16l112 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 32z"/></symbol>
+  <symbol id="i-solid-award" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M173.8 5.5c11-7.3 25.4-7.3 36.4 0L228 17.2c6 3.9 13 5.8 20.1 5.4l21.3-1.3c13.2-.8 25.6 6.4 31.5 18.2l9.6 19.1c3.2 6.4 8.4 11.5 14.7 14.7L344.5 83c11.8 5.9 19 18.3 18.2 31.5l-1.3 21.3c-.4 7.1 1.5 14.2 5.4 20.1l11.8 17.8c7.3 11 7.3 25.4 0 36.4L366.8 228c-3.9 6-5.8 13-5.4 20.1l1.3 21.3c.8 13.2-6.4 25.6-18.2 31.5l-19.1 9.6c-6.4 3.2-11.5 8.4-14.7 14.7L301 344.5c-5.9 11.8-18.3 19-31.5 18.2l-21.3-1.3c-7.1-.4-14.2 1.5-20.1 5.4l-17.8 11.8c-11 7.3-25.4 7.3-36.4 0L156 366.8c-6-3.9-13-5.8-20.1-5.4l-21.3 1.3c-13.2 .8-25.6-6.4-31.5-18.2l-9.6-19.1c-3.2-6.4-8.4-11.5-14.7-14.7L39.5 301c-11.8-5.9-19-18.3-18.2-31.5l1.3-21.3c.4-7.1-1.5-14.2-5.4-20.1L5.5 210.2c-7.3-11-7.3-25.4 0-36.4L17.2 156c3.9-6 5.8-13 5.4-20.1l-1.3-21.3c-.8-13.2 6.4-25.6 18.2-31.5l19.1-9.6C65 70.2 70.2 65 73.4 58.6L83 39.5c5.9-11.8 18.3-19 31.5-18.2l21.3 1.3c7.1 .4 14.2-1.5 20.1-5.4L173.8 5.5zM272 192a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM1.3 441.8L44.4 339.3c.2 .1 .3 .2 .4 .4l9.6 19.1c11.7 23.2 36 37.3 62 35.8l21.3-1.3c.2 0 .5 0 .7 .2l17.8 11.8c5.1 3.3 10.5 5.9 16.1 7.7l-37.6 89.3c-2.3 5.5-7.4 9.2-13.3 9.7s-11.6-2.2-14.8-7.2L74.4 455.5l-56.1 8.3c-5.7 .8-11.4-1.5-15-6s-4.3-10.7-2.1-16zm248 60.4L211.7 413c5.6-1.8 11-4.3 16.1-7.7l17.8-11.8c.2-.1 .4-.2 .7-.2l21.3 1.3c26 1.5 50.3-12.6 62-35.8l9.6-19.1c.1-.2 .2-.3 .4-.4l43.2 102.5c2.2 5.3 1.4 11.4-2.1 16s-9.3 6.9-15 6l-56.1-8.3-32.2 49.2c-3.2 5-8.9 7.7-14.8 7.2s-11-4.3-13.3-9.7z"/></symbol>
+  <symbol id="i-solid-backward-step" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M267.5 440.6c9.5 7.9 22.8 9.7 34.1 4.4s18.4-16.6 18.4-29l0-320c0-12.4-7.2-23.7-18.4-29s-24.5-3.6-34.1 4.4l-192 160L64 241 64 96c0-17.7-14.3-32-32-32S0 78.3 0 96L0 416c0 17.7 14.3 32 32 32s32-14.3 32-32l0-145 11.5 9.6 192 160z"/></symbol>
+  <symbol id="i-solid-bag-shopping" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M160 112c0-35.3 28.7-64 64-64s64 28.7 64 64l0 48-128 0 0-48zm-48 48l-64 0c-26.5 0-48 21.5-48 48L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-208c0-26.5-21.5-48-48-48l-64 0 0-48C336 50.1 285.9 0 224 0S112 50.1 112 112l0 48zm24 48a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm152 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></symbol>
+  <symbol id="i-solid-basket-shopping" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M253.3 35.1c6.1-11.8 1.5-26.3-10.2-32.4s-26.3-1.5-32.4 10.2L117.6 192 32 192c-17.7 0-32 14.3-32 32s14.3 32 32 32L83.9 463.5C91 492 116.6 512 146 512L430 512c29.4 0 55-20 62.1-48.5L544 256c17.7 0 32-14.3 32-32s-14.3-32-32-32l-85.6 0L365.3 12.9C359.2 1.2 344.7-3.4 332.9 2.7s-16.3 20.6-10.2 32.4L404.3 192l-232.6 0L253.3 35.1zM192 304l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16s16 7.2 16 16zm96-16c8.8 0 16 7.2 16 16l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16zm128 16l0 96c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-96c0-8.8 7.2-16 16-16s16 7.2 16 16z"/></symbol>
+  <symbol id="i-solid-bolt" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288l111.5 0L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7l-111.5 0L349.4 44.6z"/></symbol>
+  <symbol id="i-solid-boxes-stacked" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M248 0L208 0c-26.5 0-48 21.5-48 48l0 112c0 35.3 28.7 64 64 64l128 0c35.3 0 64-28.7 64-64l0-112c0-26.5-21.5-48-48-48L328 0l0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80zM64 256c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l160 0c35.3 0 64-28.7 64-64l0-128c0-35.3-28.7-64-64-64l-40 0 0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80-40 0zM352 512l160 0c35.3 0 64-28.7 64-64l0-128c0-35.3-28.7-64-64-64l-40 0 0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80-40 0c-15 0-28.8 5.1-39.7 13.8c4.9 10.4 7.7 22 7.7 34.2l0 160c0 12.2-2.8 23.8-7.7 34.2C323.2 506.9 337 512 352 512z"/></symbol>
+  <symbol id="i-solid-briefcase" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M184 48l144 0c4.4 0 8 3.6 8 8l0 40L176 96l0-40c0-4.4 3.6-8 8-8zm-56 8l0 40L64 96C28.7 96 0 124.7 0 160l0 96 192 0 128 0 192 0 0-96c0-35.3-28.7-64-64-64l-64 0 0-40c0-30.9-25.1-56-56-56L184 0c-30.9 0-56 25.1-56 56zM512 288l-192 0 0 32c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-32L0 288 0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-128z"/></symbol>
+  <symbol id="i-solid-cart-shopping" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></symbol>
+  <symbol id="i-solid-certificate" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M211 7.3C205 1 196-1.4 187.6 .8s-14.9 8.9-17.1 17.3L154.7 80.6l-62-17.5c-8.4-2.4-17.4 0-23.5 6.1s-8.5 15.1-6.1 23.5l17.5 62L18.1 170.6c-8.4 2.1-15 8.7-17.3 17.1S1 205 7.3 211l46.2 45L7.3 301C1 307-1.4 316 .8 324.4s8.9 14.9 17.3 17.1l62.5 15.8-17.5 62c-2.4 8.4 0 17.4 6.1 23.5s15.1 8.5 23.5 6.1l62-17.5 15.8 62.5c2.1 8.4 8.7 15 17.1 17.3s17.3-.2 23.4-6.4l45-46.2 45 46.2c6.1 6.2 15 8.7 23.4 6.4s14.9-8.9 17.1-17.3l15.8-62.5 62 17.5c8.4 2.4 17.4 0 23.5-6.1s8.5-15.1 6.1-23.5l-17.5-62 62.5-15.8c8.4-2.1 15-8.7 17.3-17.1s-.2-17.4-6.4-23.4l-46.2-45 46.2-45c6.2-6.1 8.7-15 6.4-23.4s-8.9-14.9-17.3-17.1l-62.5-15.8 17.5-62c2.4-8.4 0-17.4-6.1-23.5s-15.1-8.5-23.5-6.1l-62 17.5L341.4 18.1c-2.1-8.4-8.7-15-17.1-17.3S307 1 301 7.3L256 53.5 211 7.3z"/></symbol>
+  <symbol id="i-solid-check" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol>
+  <symbol id="i-solid-chevron-down" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol>
+  <symbol id="i-solid-chevron-left" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></symbol>
+  <symbol id="i-solid-chevron-right" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></symbol>
+  <symbol id="i-solid-copy" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M208 0L332.1 0c12.7 0 24.9 5.1 33.9 14.1l67.9 67.9c9 9 14.1 21.2 14.1 33.9L448 336c0 26.5-21.5 48-48 48l-192 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48zM48 128l80 0 0 64-64 0 0 256 192 0 0-32 64 0 0 48c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 176c0-26.5 21.5-48 48-48z"/></symbol>
+  <symbol id="i-solid-database" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z"/></symbol>
+  <symbol id="i-solid-download" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 242.7-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7 288 32zM64 352c-35.3 0-64 28.7-64 64l0 32c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-32c0-35.3-28.7-64-64-64l-101.5 0-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352 64 352zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></symbol>
+  <symbol id="i-solid-envelope" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+  <symbol id="i-solid-file-arrow-up" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM216 408c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-102.1-31 31c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l72-72c9.4-9.4 24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-31-31L216 408z"/></symbol>
+  <symbol id="i-solid-file-pen" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 125.7-86.8 86.8c-10.3 10.3-17.5 23.1-21 37.2l-18.7 74.9c-2.3 9.2-1.8 18.8 1.3 27.5L64 512c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM549.8 235.7l14.4 14.4c15.6 15.6 15.6 40.9 0 56.6l-29.4 29.4-71-71 29.4-29.4c15.6-15.6 40.9-15.6 56.6 0zM311.9 417L441.1 287.8l71 71L382.9 487.9c-4.1 4.1-9.2 7-14.9 8.4l-60.1 15c-5.5 1.4-11.2-.2-15.2-4.2s-5.6-9.7-4.2-15.2l15-60.1c1.4-5.6 4.3-10.8 8.4-14.9z"/></symbol>
+  <symbol id="i-solid-fill-drip" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M41.4 9.4C53.9-3.1 74.1-3.1 86.6 9.4L168 90.7l53.1-53.1c28.1-28.1 73.7-28.1 101.8 0L474.3 189.1c28.1 28.1 28.1 73.7 0 101.8L283.9 481.4c-37.5 37.5-98.3 37.5-135.8 0L30.6 363.9c-37.5-37.5-37.5-98.3 0-135.8L122.7 136 41.4 54.6c-12.5-12.5-12.5-32.8 0-45.3zm176 221.3L168 181.3 75.9 273.4c-4.2 4.2-7 9.3-8.4 14.6l319.2 0 42.3-42.3c3.1-3.1 3.1-8.2 0-11.3L277.7 82.9c-3.1-3.1-8.2-3.1-11.3 0L213.3 136l49.4 49.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0zM512 512c-35.3 0-64-28.7-64-64c0-25.2 32.6-79.6 51.2-108.7c6-9.4 19.5-9.4 25.5 0C543.4 368.4 576 422.8 576 448c0 35.3-28.7 64-64 64z"/></symbol>
+  <symbol id="i-solid-flask" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M288 0L160 0 128 0C110.3 0 96 14.3 96 32s14.3 32 32 32l0 132.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512l309.2 0c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5L320 64c17.7 0 32-14.3 32-32s-14.3-32-32-32L288 0zM192 196.8L192 64l64 0 0 132.8c0 23.7 6.6 46.9 19 67.1L309.5 320l-171 0L173 263.9c12.4-20.2 19-43.4 19-67.1z"/></symbol>
+  <symbol id="i-solid-forward-step" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M52.5 440.6c-9.5 7.9-22.8 9.7-34.1 4.4S0 428.4 0 416L0 96C0 83.6 7.2 72.3 18.4 67s24.5-3.6 34.1 4.4l192 160L256 241l0-145c0-17.7 14.3-32 32-32s32 14.3 32 32l0 320c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-145-11.5 9.6-192 160z"/></symbol>
+  <symbol id="i-solid-graduation-cap" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol>
+  <symbol id="i-solid-layer-group" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol>
+  <symbol id="i-solid-list" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M40 48C26.7 48 16 58.7 16 72l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24L40 48zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L192 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zM16 232l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0z"/></symbol>
+  <symbol id="i-solid-magnifying-glass" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></symbol>
+  <symbol id="i-solid-mobile-screen-button" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M16 64C16 28.7 44.7 0 80 0L304 0c35.3 0 64 28.7 64 64l0 384c0 35.3-28.7 64-64 64L80 512c-35.3 0-64-28.7-64-64L16 64zM224 448a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM304 64L80 64l0 320 224 0 0-320z"/></symbol>
+  <symbol id="i-solid-moon" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol>
+  <symbol id="i-solid-music" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M499.1 6.3c8.1 6 12.9 15.6 12.9 25.7l0 72 0 264c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6L448 147 192 223.8 192 432c0 44.2-43 80-96 80s-96-35.8-96-80s43-80 96-80c11.2 0 22 1.6 32 4.6L128 200l0-72c0-14.1 9.3-26.6 22.8-30.7l320-96c9.7-2.9 20.2-1.1 28.3 5z"/></symbol>
+  <symbol id="i-solid-paintbrush" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M339.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L568.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S517.7-4.4 499.1 9.6L262.4 187.2c-24 18-38.2 46.1-38.4 76.1L339.3 367.1zm-19.6 25.4l-116-104.4C143.9 290.3 96 339.6 96 400c0 3.9 .2 7.8 .6 11.6C98.4 429.1 86.4 448 68.8 448L64 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></symbol>
+  <symbol id="i-solid-palette" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M512 256c0 .9 0 1.8 0 2.7c-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48c0 3.4 .4 6.7 1 9.9c2.1 10.2 6.5 20 10.8 29.9c6.1 13.8 12.1 27.5 12.1 42c0 31.8-21.6 60.7-53.4 62c-3.5 .1-7 .2-10.6 .2C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></symbol>
+  <symbol id="i-solid-paper-plane" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480l0-83.6c0-4 1.5-7.8 4.2-10.8L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol>
+  <symbol id="i-solid-pause" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M48 64C21.5 64 0 85.5 0 112L0 400c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48L48 64zm192 0c-26.5 0-48 21.5-48 48l0 288c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48l-32 0z"/></symbol>
+  <symbol id="i-solid-pen" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></symbol>
+  <symbol id="i-solid-play" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol>
+  <symbol id="i-solid-repeat" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 224c0 17.7 14.3 32 32 32s32-14.3 32-32c0-53 43-96 96-96l160 0 0 32c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l64-64c12.5-12.5 12.5-32.8 0-45.3l-64-64c-9.2-9.2-22.9-11.9-34.9-6.9S320 19.1 320 32l0 32L160 64C71.6 64 0 135.6 0 224zm512 64c0-17.7-14.3-32-32-32s-32 14.3-32 32c0 53-43 96-96 96l-160 0 0-32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9l-64 64c-12.5 12.5-12.5 32.8 0 45.3l64 64c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6l0-32 160 0c88.4 0 160-71.6 160-160z"/></symbol>
+  <symbol id="i-solid-server" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M64 32C28.7 32 0 60.7 0 96l0 64c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 32zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64l0 64c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-64c0-35.3-28.7-64-64-64L64 288zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></symbol>
+  <symbol id="i-solid-shield-halved" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></symbol>
+  <symbol id="i-solid-shirt" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M211.8 0c7.8 0 14.3 5.7 16.7 13.2C240.8 51.9 277.1 80 320 80s79.2-28.1 91.5-66.8C413.9 5.7 420.4 0 428.2 0l12.6 0c22.5 0 44.2 7.9 61.5 22.3L628.5 127.4c6.6 5.5 10.7 13.5 11.4 22.1s-2.1 17.1-7.8 23.6l-56 64c-11.4 13.1-31.2 14.6-44.6 3.5L480 197.7 480 448c0 35.3-28.7 64-64 64l-192 0c-35.3 0-64-28.7-64-64l0-250.3-51.5 42.9c-13.3 11.1-33.1 9.6-44.6-3.5l-56-64c-5.7-6.5-8.5-15-7.8-23.6s4.8-16.6 11.4-22.1L137.7 22.3C155 7.9 176.7 0 199.2 0l12.6 0z"/></symbol>
+  <symbol id="i-solid-shuffle" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M403.8 34.4c12-5 25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-10.1 0-19.6 4.7-25.6 12.8L284 229.3 244 176l31.2-41.6C293.3 110.2 321.8 96 352 96l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6zM164 282.7L204 336l-31.2 41.6C154.7 401.8 126.2 416 96 416l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c10.1 0 19.6-4.7 25.6-12.8L164 282.7zm274.6 188c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-30.2 0-58.7-14.2-76.8-38.4L121.6 172.8c-6-8.1-15.5-12.8-25.6-12.8l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c30.2 0 58.7 14.2 76.8 38.4L326.4 339.2c6 8.1 15.5 12.8 25.6 12.8l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64z"/></symbol>
+  <symbol id="i-solid-spinner" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M304 48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 416a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM48 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm464-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM142.9 437A48 48 0 1 0 75 369.1 48 48 0 1 0 142.9 437zm0-294.2A48 48 0 1 0 75 75a48 48 0 1 0 67.9 67.9zM369.1 437A48 48 0 1 0 437 369.1 48 48 0 1 0 369.1 437z"/></symbol>
+  <symbol id="i-solid-sun" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol>
+  <symbol id="i-solid-terminal" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M9.4 86.6C-3.1 74.1-3.1 53.9 9.4 41.4s32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L178.7 256 9.4 86.6zM256 416l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol>
+  <symbol id="i-solid-trophy" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M400 0L176 0c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8L24 64C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9L192 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-26.1 0C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24L446.4 64c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112l84.4 0c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6l84.4 0c-5.1 66.3-31.1 111.2-63 142.3z"/></symbol>
+  <symbol id="i-solid-volume-high" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"/></symbol>
+  <symbol id="i-solid-volume-low" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM412.6 181.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5z"/></symbol>
+  <symbol id="i-solid-volume-xmark" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol>
+  <symbol id="i-solid-shoe-prints" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M416 0C352.3 0 256 32 256 32l0 128c48 0 76 16 104 32s56 32 104 32c56.4 0 176-16 176-96S512 0 416 0zM128 96c0 35.3 28.7 64 64 64l32 0 0-128-32 0c-35.3 0-64 28.7-64 64zM288 512c96 0 224-48 224-128s-119.6-96-176-96c-48 0-76 16-104 32s-56 32-104 32l0 128s96.3 32 160 32zM0 416c0 35.3 28.7 64 64 64l32 0 0-128-32 0c-35.3 0-64 28.7-64 64z"/></symbol>
+  <symbol id="i-solid-shapes" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M315.4 15.5C309.7 5.9 299.2 0 288 0s-21.7 5.9-27.4 15.5l-96 160c-5.9 9.9-6.1 22.2-.4 32.2s16.3 16.2 27.8 16.2l192 0c11.5 0 22.2-6.2 27.8-16.2s5.5-22.3-.4-32.2l-96-160zM288 312l0 144c0 22.1 17.9 40 40 40l144 0c22.1 0 40-17.9 40-40l0-144c0-22.1-17.9-40-40-40l-144 0c-22.1 0-40 17.9-40 40zM128 512a128 128 0 1 0 0-256 128 128 0 1 0 0 256z"/></symbol>
+</svg>
+<div id="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header id="site-header">
@@ -197,367 +262,364 @@
           <span class="brand-mark">SMP</span>
           <span class="brand-name">Sanskar Man Pradhan</span>
         </a>
-<button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+
+        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
+        </button>
+        <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
 
         <ul class="nav-links" id="nav-links">
           <li><a href="#home">Home</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#study">Study</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#profile">Profile</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
           <li><a href="blog/index.html">Journal</a></li>
-          <li><a class="nav-cta" href="#contact">Let's talk</a></li>
         </ul>
       </nav>
     </header>
 
+    <a id="hire-me" class="hire-me" href="#contact">Let's talk</a>
+
     <main id="main">
       <!-- HERO -->
-      <section id="home" class="hero section-hero" aria-labelledby="hero-heading">
-        <div class="container hero__grid">
-          <div class="hero__copy" data-reveal>
-            <p class="eyebrow hero__eyebrow" data-hero-anim><span class="line" aria-hidden="true"></span>Sanskar Man Pradhan</p>
-            <h1 id="hero-heading" class="hero__title">
-              <span class="hero__line" data-hero-anim>Make it</span>
-              <span class="hero__line" data-hero-anim><em>mean more.</em></span>
-            </h1>
-            <div class="hero__rule" aria-hidden="true"></div>
-            <p class="hero__sub" data-hero-anim>Words with purpose. Websites with a point of view.</p>
-            <p class="hero__lede" data-hero-anim>I'm Sanskar, a content writer and web designer in Lalitpur, Nepal. I turn complex ideas into clear stories, make publishing feel effortless, and build fast, thoughtful websites that bring the whole thing together.</p>
-            <div class="hero__actions" data-hero-anim>
-              <a class="btn primary" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
-              <a class="btn ghost" href="#work">Selected work</a>
-            </div>
-            <div class="hero__meta" data-hero-anim>
-              <div class="availability"><span class="dot" aria-hidden="true"></span><span>Open for select projects</span></div>
-              <div class="hero__social">
-                <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-                <a href="mailto:pradhansanskar86&#64;gmail.com" rel="me">Email</a>
-              </div>
-            </div>
+      <section id="home" class="hero-section container" aria-labelledby="hero-heading">
+        <div class="hero-content">
+          <div class="hero-eyebrow" data-hero-anim><span class="line" aria-hidden="true"></span><span class="eyebrow">Content &amp; design · Lalitpur, Nepal</span></div>
+          <h1 id="hero-heading" class="hero-title"><span class="hero-title__line" data-hero-anim>Sanskar Man</span><span class="hero-title__line" data-hero-anim><em>Pradhan</em></span></h1>
+          <p class="hero-lede" data-hero-anim>I shape clear, useful words and the pages they live on. Content writing, content handling, and considered static web design for teams that publish with purpose.</p>
+          <p class="hero-role" data-hero-anim>Content writing · Content handling · Static web design</p>
+          <div class="hero-actions" data-hero-anim>
+            <a class="btn primary" href="#projects">Selected work <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#contact">Start a conversation</a>
+            <a class="btn ghost" href="assets/Sanskar-Man-Pradhan-CV.pdf" download>View CV</a>
+          </div>
+          <div class="hero-social" data-hero-anim>
+            <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+            <a href="mailto:pradhansanskar86&#64;gmail.com" rel="me">Email</a>
+          </div>
+        </div>
+
+        <aside class="hero-aside">
+          <div data-hero-anim>
+            <div class="availability"><span class="dot" aria-hidden="true"></span><span>Open for select projects</span></div>
+            <figure class="portrait">
+              <img data-portrait src="assets/sanskar-man-pradhan-180.webp" srcset="assets/sanskar-man-pradhan-180.webp 180w, assets/sanskar-man-pradhan-360.webp 360w" sizes="(max-width: 720px) 100vw, 420px" alt="Sanskar Man Pradhan" loading="eager" fetchpriority="high" width="360" height="450" />
+              <figcaption><span>Portrait · Lalitpur</span><span>BCA · Content</span></figcaption>
+            </figure>
           </div>
 
-          <div class="hero__visual" data-reveal>
-            <div class="hero-scene">
-              <svg class="hero-scene__decor" viewBox="0 0 480 600" fill="none" aria-hidden="true" focusable="false">
-                <circle pathLength="1" class="draw-path" cx="392" cy="88" r="54" stroke="var(--rule)" stroke-width="1"/>
-                <circle pathLength="1" class="draw-path" cx="392" cy="88" r="72" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 8" opacity="0.6"/>
-                <path pathLength="1" class="draw-path" d="M24 520 L24 560 L64 560" stroke="var(--accent)" stroke-width="1.5"/>
-                <path pathLength="1" class="draw-path" d="M456 40 L456 80 L416 80" stroke="var(--rule)" stroke-width="1"/>
-                <line pathLength="1" class="draw-path" x1="0" y1="300" x2="48" y2="300" stroke="var(--rule)" stroke-width="1" opacity="0.7"/>
-                <line pathLength="1" class="draw-path" x1="432" y1="520" x2="480" y2="520" stroke="var(--rule)" stroke-width="1" opacity="0.7"/>
-              </svg>
-              <div class="hero-scene__frame"></div>
-              <div class="hero-scene__grain"></div>
-              <figure class="hero-scene__portrait" data-portrait>
-                <picture>
-                  <source type="image/webp" srcset="assets/sanskar-man-pradhan-hero-480.webp 480w, assets/sanskar-man-pradhan-hero-720.webp 720w, assets/sanskar-man-pradhan-hero-912.webp 912w" sizes="(max-width: 720px) 78vw, 420px" />
-                  <img data-portrait src="assets/sanskar-man-pradhan-hero-720.jpg" srcset="assets/sanskar-man-pradhan-hero-480.jpg 480w, assets/sanskar-man-pradhan-hero-720.jpg 720w, assets/sanskar-man-pradhan-hero-912.jpg 912w" sizes="(max-width: 720px) 78vw, 420px" alt="Portrait of Sanskar Man Pradhan" loading="eager" fetchpriority="high" width="720" height="1080" />
-                </picture>
-              </figure>
-              <div class="hero-scene__tag hero-scene__tag--a"><span class="tag-index">01</span>Content writing</div>
-              <div class="hero-scene__tag hero-scene__tag--b"><span class="tag-index">02</span>Content handling</div>
-              <div class="hero-scene__tag hero-scene__tag--c"><span class="tag-index">03</span>Static web design</div>
-              <div class="hero-scene__note">
-                <span class="hero-scene__note-label">On the desk</span>
-                <span class="hero-scene__note-text">Website content at Longtail E-Media</span>
+          <div id="now-card" class="now-card" aria-label="What Sanskar is working on" data-hero-anim>
+            <div class="now-head">
+              <h2>On the desk</h2>
+              <span class="eyebrow">Now · Lalitpur</span>
+            </div>
+            <ul class="now-list">
+              <li><span class="now-key">Writing</span><span class="now-val">Website content at Longtail E-Media</span></li>
+              <li><span class="now-key">Building</span><span class="now-val">Static pages and small tools</span></li>
+              <li><span class="now-key">Learning</span><span class="now-val">React and design systems</span></li>
+            </ul>
+            <div class="now-note">
+              <div class="now-note-body" aria-live="polite">
+                <p class="now-note-text" data-note>Most days I'm shaping copy for hotel websites.</p>
+                <p class="now-note-text" data-note hidden>I like pages that load fast and say less.</p>
+                <p class="now-note-text" data-note hidden>After hours: React, design systems, better SEO writing.</p>
+              </div>
+              <div class="now-note-foot">
+                <div class="note-dots" id="note-dots" aria-label="Choose a note"></div>
+                <a class="text-link" href="blog/index.html">Journal <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
-        </div>
-        <div class="hero__scroll container" aria-hidden="true">
-          <span class="hero__scroll-line"></span>
-          <span>Scroll</span>
-        </div>
+        </aside>
       </section>
 
-      <!-- WORK -->
-      <section id="work" class="section" aria-labelledby="work-heading">
-        <div class="container">
-          <div class="chapter" data-reveal>
-            <p class="eyebrow"><span class="line" aria-hidden="true"></span>Selected work</p>
-            <div class="chapter__row">
-              <h2 id="work-heading" class="chapter__title">Projects built with care, <em>purpose, and detail.</em></h2>
-              <p class="chapter__intro">A collection of useful things made with intention: clear content, considered interfaces, and the small details that make a digital experience feel complete.</p>
-            </div>
-          </div>
-
-          <div class="work-list">
-            <article class="work-card" data-reveal>
-              <a class="work-card__media" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer" aria-label="Visit This portfolio">
-                <div class="work-card__media-inner">
-                  <div class="work-card__mock work-card__mock--portfolio">
-                    <div class="mock-browser"><span></span><span></span><span></span></div>
-                    <div class="mock-body">
-                      <h3>Sanskar<br><em>Man Pradhan</em></h3>
-                      <p class="mock-line"></p><p class="mock-line mock-line--short"></p>
-                    </div>
-                  </div>
-                </div>
-              </a>
-              <div class="work-card__body">
-                <p class="work-card__kind">Personal site · Portfolio</p>
-                <h3 class="work-card__title"><a href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">This portfolio</a></h3>
-              <p class="work-card__desc">A personal portfolio bringing writing, content operations, and web design into one clear, fast-loading home.</p>
-                <ul class="work-card__tags" aria-label="Project tags"><li>HTML/CSS/JS</li><li>Design</li><li>Content</li></ul>
-                <div class="work-card__links">
-                  <a class="link-arrow" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
-                  <a class="link-arrow" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </article>
-
-            <article class="work-card work-card--reverse" data-reveal>
-              <a class="work-card__media" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer" aria-label="View Medical-IMS on GitHub">
-                <div class="work-card__media-inner">
-                  <div class="work-card__mock work-card__mock--ims">
-                    <div class="mock-browser"><span></span><span></span><span></span></div>
-                    <div class="mock-body mock-body--ui">
-                      <div class="mock-stat-row"><div class="mock-stat"></div><div class="mock-stat"></div><div class="mock-stat"></div></div>
-                      <div class="mock-table"><div></div><div></div><div></div><div></div></div>
-                    </div>
-                  </div>
-                </div>
-              </a>
-              <div class="work-card__body">
-                <p class="work-card__kind">Web app · Inventory system</p>
-                <h3 class="work-card__title"><a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a></h3>
-                <p class="work-card__desc">A medical inventory system with a stock dashboard, product and category management, stock logs, and authenticated user accounts.</p>
-                <ul class="work-card__tags" aria-label="Project tags"><li>PHP</li><li>MySQL</li><li>Dashboard</li></ul>
-                <div class="work-card__links">
-                  <a class="link-arrow" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </article>
-
-            <article class="work-card" data-reveal>
-              <a class="work-card__media" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer" aria-label="View MegaFoot demo">
-                <div class="work-card__media-inner">
-                  <div class="work-card__mock work-card__mock--shop">
-                    <div class="mock-browser"><span></span><span></span><span></span></div>
-                    <div class="mock-body mock-body--shop">
-                      <div class="mock-product"></div><div class="mock-product"></div><div class="mock-product"></div>
-                    </div>
-                  </div>
-                </div>
-              </a>
-              <div class="work-card__body">
-                <p class="work-card__kind">E-commerce · Demo</p>
-                <h3 class="work-card__title"><a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a></h3>
-                <p class="work-card__desc">A browsable shoe-store demo with filters, cart and wishlist, order tracking, accounts, an admin panel, and sandbox checkout flows.</p>
-                <ul class="work-card__tags" aria-label="Project tags"><li>PHP</li><li>MySQL</li><li>E-commerce</li></ul>
-                <div class="work-card__links">
-                  <a class="link-arrow" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">Demo <span aria-hidden="true">↗</span></a>
-                  <a class="link-arrow" href="https://github.com/Sanskarpra07/shoe_store" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </article>
-
-            <article class="work-card work-card--reverse" data-reveal>
-              <a class="work-card__media" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Visit Daura &amp; Co.">
-                <div class="work-card__media-inner">
-                  <div class="work-card__mock work-card__mock--daura">
-                    <div class="mock-browser"><span></span><span></span><span></span></div>
-                    <div class="mock-body mock-body--fashion">
-                      <p class="mock-kicker">Clothing storefront</p>
-                      <div class="mock-fashion-grid"><div></div><div></div></div>
-                    </div>
-                  </div>
-                </div>
-              </a>
-              <div class="work-card__body">
-                <p class="work-card__kind">Storefront · Frontend</p>
-                <h3 class="work-card__title"><a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a></h3>
-                <p class="work-card__desc">A mobile-first clothing storefront with product grids, category sections, and cart interactions, built with a clean, flexible layout.</p>
-                <ul class="work-card__tags" aria-label="Project tags"><li>HTML/CSS/JS</li><li>Bootstrap</li><li>UI</li></ul>
-                <div class="work-card__links">
-                  <a class="link-arrow" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
-                  <a class="link-arrow" href="https://github.com/Sanskarpra07/clothes-store" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-            </article>
-          </div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Content writing</span><span>Content handling</span><span>Static web design</span><span>WordPress</span><span>Lalitpur, Nepal</span>
+          <span>Content writing</span><span>Content handling</span><span>Static web design</span><span>WordPress</span><span>Lalitpur, Nepal</span>
         </div>
-      </section>
+      </div>
 
-      <!-- SERVICES -->
-      <section id="services" class="section section--tint" aria-labelledby="services-heading">
-        <div class="container services-layout">
-          <div class="services-lead" data-reveal>
-            <p class="eyebrow"><span class="line" aria-hidden="true"></span>Services</p>
-            <h2 id="services-heading" class="chapter__title">Writing, handling, and building <em>for the web.</em></h2>
-            <p class="chapter__intro">I work where content and web design meet — from the words on the page to the structure that keeps them clear and publishable.</p>
-            <div class="process" aria-label="Process">
-              <svg class="process__svg" viewBox="0 0 400 48" fill="none" aria-hidden="true" focusable="false">
-                <line pathLength="1" class="draw-path process__line" x1="16" y1="24" x2="384" y2="24" stroke="var(--rule)" stroke-width="1"/>
-                <line pathLength="1" class="draw-path process__line-fill" x1="16" y1="24" x2="384" y2="24" stroke="var(--accent)" stroke-width="1.5"/>
-                <circle cx="16" cy="24" r="5" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.5"/>
-                <circle cx="200" cy="24" r="5" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.5"/>
-                <circle cx="384" cy="24" r="5" fill="var(--paper-2)" stroke="var(--accent)" stroke-width="1.5"/>
-                <circle cx="16" cy="24" r="2" fill="var(--accent)"/>
-                <circle cx="200" cy="24" r="2" fill="var(--accent)"/>
-                <circle cx="384" cy="24" r="2" fill="var(--accent)"/>
-              </svg>
-              <div class="process__steps">
-                <div class="process__step"><span class="process__num">01</span><span class="process__name">Discover</span><span class="process__desc">Understand the goal, audience, and content.</span></div>
-                <div class="process__step"><span class="process__num">02</span><span class="process__name">Shape</span><span class="process__desc">Structure the message, layout, and flow.</span></div>
-                <div class="process__step"><span class="process__num">03</span><span class="process__name">Publish</span><span class="process__desc">Build, refine, and deliver something ready to live.</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="services-list">
-            <article class="service-item" data-reveal>
-              <span class="service-item__rule" aria-hidden="true"></span>
-              <div class="service-item__head"><span class="service-item__num">01</span><h3>Content writing</h3></div>
-              <p>Clear website copy, blog posts, and brand content shaped around what the reader needs to know and what the business needs to say.</p>
-              <a class="link-arrow" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="service-item" data-reveal>
-              <span class="service-item__rule" aria-hidden="true"></span>
-              <div class="service-item__head"><span class="service-item__num">02</span><h3>Content handling</h3></div>
-              <p>Organizing, updating, and managing website content so it stays accurate, consistent, and easy to publish — especially for teams working at scale.</p>
-              <a class="link-arrow" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="service-item" data-reveal>
-              <span class="service-item__rule" aria-hidden="true"></span>
-              <div class="service-item__head"><span class="service-item__num">03</span><h3>Static web design</h3></div>
-              <p>Fast, considered static pages built with HTML, CSS, and JavaScript — good for portfolios, landing pages, and content-focused sites that should load quickly.</p>
-              <a class="link-arrow" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROFILE + SKILLS -->
-      <section id="profile" class="section" aria-labelledby="profile-heading">
-        <div class="container profile-layout">
-          <figure class="profile-visual" data-reveal>
-            <div class="profile-visual__frame">
-              <picture>
-                <source type="image/webp" srcset="assets/sanskar-man-pradhan-profile-640.webp" />
-                <img data-portrait src="assets/sanskar-man-pradhan-profile-640.jpg" alt="Sanskar Man Pradhan" loading="lazy" width="640" height="960" />
-              </picture>
-            </div>
-            <figcaption class="profile-visual__caption">
-              <span>Based in Lalitpur, Nepal</span>
-              <span>BCA · Mega College</span>
-            </figcaption>
+      <!-- ABOUT -->
+      <section id="about" class="section container" aria-labelledby="about-heading">
+        <div class="section-head" data-reveal><span class="section-index">01</span><div><h2 id="about-heading" class="section-title">About</h2><p class="eyebrow section-kicker">The person behind the words</p></div></div>
+        <div class="about-grid">
+          <figure class="about-photo" data-reveal data-reveal-delay="0">
+            <img data-portrait src="assets/sanskar-man-pradhan-profile-640.webp" alt="Sanskar Man Pradhan" loading="lazy" width="640" height="960" />
           </figure>
-
-          <div class="profile-body" data-reveal>
-            <p class="eyebrow"><span class="line" aria-hidden="true"></span>Profile</p>
-            <h2 id="profile-heading" class="chapter__title">A content writer who also <em>builds for the web.</em></h2>
-            <p class="profile-lede">I started with a curiosity for how words and technology work together. Today I write and manage content at Longtail E-Media, work on static web pages, and keep learning the craft behind good digital work.</p>
-            <p class="profile-text">My background in Computer Applications gives me a practical edge — I understand not just what content should say, but how it lives on a page, how it’s structured, and how people find it.</p>
-
-            <div class="profile-stats" aria-label="Highlights">
+          <div class="about-body">
+            <p class="about-text" data-reveal data-reveal-delay="90">I'm a content writer and content handler based in Lalitpur, Nepal, currently completing a Bachelor in Computer Applications at Mega College. At Longtail E-Media I write and manage website content — much of it for hotel brands — and I support the publishing workflows that keep it live. Between writing and code, I build quiet, well-made static pages and help with layouts in Figma and Photoshop.</p>
+            <ul class="meta-list" data-reveal data-reveal-delay="140">
+              <li><span class="k">Based in</span><span class="v">Lalitpur, Nepal · UTC+5:45</span></li>
+              <li><span class="k">Studying</span><span class="v">BCA — Mega College</span></li>
+              <li><span class="k">Working</span><span class="v">Content Writer / Handler — Longtail E-Media</span></li>
+              <li><span class="k">Open to</span><span class="v">Freelance projects and new roles</span></li>
+            </ul>
+            <div class="stats" data-reveal data-reveal-delay="190">
               <div class="stat"><div class="stat-num count" data-target="2">2</div><div class="stat-label">Years writing</div></div>
               <div class="stat"><div class="stat-num count" data-target="4">4</div><div class="stat-label">Projects shipped</div></div>
               <div class="stat"><div class="stat-num count" data-target="2">2</div><div class="stat-label">Years coding</div></div>
             </div>
-
-            <div class="profile-details">
-              <div class="profile-detail"><span class="profile-detail__k">Currently</span><span class="profile-detail__v">Content Writer / Handler — Longtail E-Media</span></div>
-              <div class="profile-detail"><span class="profile-detail__k">Studying</span><span class="profile-detail__v">Bachelor in Computer Applications — Mega College</span></div>
-              <div class="profile-detail"><span class="profile-detail__k">Focus</span><span class="profile-detail__v">Content writing, content handling, static web design</span></div>
-            </div>
-
-            <div class="profile-actions">
-              <a class="btn primary" href="assets/Sanskar-Man-Pradhan-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
-              <a class="btn ghost" href="#contact">Get in touch</a>
-            </div>
-
-            <div id="skills" class="toolkit" aria-labelledby="skills-heading">
-              <div class="toolkit__head">
-                <p class="eyebrow"><span class="line" aria-hidden="true"></span>Skills &amp; tools</p>
-                <h3 id="skills-heading" class="toolkit__title">A small, practical <em>toolkit.</em></h3>
-              </div>
-              <dl class="toolkit__list">
-                <div class="toolkit__row">
-                  <dt class="toolkit__label">Languages</dt>
-                  <dd class="toolkit__items">
-                    <div class="tool-chips">
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Semantic HTML5</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Responsive CSS</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Vanilla JavaScript</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>PHP fundamentals</span>
-                    </div>
-                  </dd>
-                </div>
-                <div class="toolkit__row">
-                  <dt class="toolkit__label">Platforms</dt>
-                  <dd class="toolkit__items">
-                    <div class="tool-chips">
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>WordPress publishing</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>WooCommerce setup</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>On-page SEO</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Content workflows</span>
-                    </div>
-                  </dd>
-                </div>
-                <div class="toolkit__row">
-                  <dt class="toolkit__label">Studio</dt>
-                  <dd class="toolkit__items">
-                    <div class="tool-chips">
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>GitHub</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>Figma</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Photoshop</span>
-                      <span class="tool-chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>WordPress</span>
-                    </div>
-                  </dd>
-                </div>
-                <div class="toolkit__row">
-                  <dt class="toolkit__label">Learning</dt>
-                  <dd class="toolkit__items">
-                    <div class="tool-chips">
-                      <span class="tool-chip chip-learning"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>React</span>
-                      <span class="tool-chip chip-learning"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Design systems</span>
-                      <span class="tool-chip chip-learning"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>SEO writing</span>
-                    </div>
-                  </dd>
-                </div>
-              </dl>
-            </div>
           </div>
         </div>
       </section>
-      <!-- FAQ -->
-      <section id="faq" class="section section--tint" aria-labelledby="faq-heading">
-        <div class="container faq-layout">
-          <div class="chapter" data-reveal>
-            <p class="eyebrow"><span class="line" aria-hidden="true"></span>FAQ</p>
-            <div class="chapter__row">
-              <h2 id="faq-heading" class="chapter__title">Good questions, <em>straight answers.</em></h2>
-              <p class="chapter__intro">A few things people usually ask before we start working together.</p>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section container experience-tower-section" aria-labelledby="experience-heading">
+        <div class="section-head tower-section-head" data-reveal><span class="section-index">02</span><div><h2 id="experience-heading" class="section-title">Experience</h2><p class="eyebrow section-kicker">Where I’ve contributed</p></div></div>
+        <div class="tower-sticky">
+          <div id="tower-stage" class="tower-stage" aria-hidden="true"></div>
+          <div class="tower-panel">
+            <div class="tower-bar" aria-hidden="true"><i id="tower-bar-fill"></i></div>
+            <div class="tower-current" aria-live="polite">
+              <h3 id="tower-role">Foundation</h3>
+              <p id="tower-org" class="mute">Mega College · 2021 – present</p>
+              <ul id="tower-bullets"></ul>
             </div>
+            <div class="tower-tabs" role="group" aria-label="Jump to a floor">
+              <button type="button" data-i="0" aria-pressed="true">Foundation</button>
+              <button type="button" data-i="1" aria-pressed="false">Receptionist</button>
+              <button type="button" data-i="2" aria-pressed="false">Content Writer</button>
+              <button type="button" data-i="3" aria-pressed="false">Open to work</button>
+            </div>
+            <p class="mute tower-hint" id="tower-hint">Scroll through each role; choose a floor to jump there. Drag the tower to rotate it.</p>
           </div>
-          <div class="faq-list" data-reveal>
-            <details class="faq-item" name="faq"><summary class="faq-q">What can you help with?</summary><div class="faq-a"><p>Writing and managing website content, content delivery workflows, WordPress and WooCommerce sites, and clean static pages. I can also help with layouts in Figma or Photoshop and the basics of SEO.</p></div></details>
-            <details class="faq-item" name="faq"><summary class="faq-q">Are you taking on new work?</summary><div class="faq-a"><p>Yes. I'm open to freelance projects and full-time roles in content writing, content handling, and static web design. The <a href="#contact">contact form</a> is the easiest way to start.</p></div></details>
-            <details class="faq-item" name="faq"><summary class="faq-q">Where are you based?</summary><div class="faq-a"><p>Lalitpur, Nepal (UTC+5:45). I work with clients remotely.</p></div></details>
-            <details class="faq-item" name="faq"><summary class="faq-q">What's in your toolkit?</summary><div class="faq-a"><p>Content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive design, and SEO basics. Figma and Photoshop for design; React is currently in progress.</p></div></details>
-            <details class="faq-item" name="faq"><summary class="faq-q">Can you build a site for my business?</summary><div class="faq-a"><p>Yes — especially if you need a clear static site, a content-focused WordPress site, or a well-structured landing page. For larger applications we can talk through the scope together.</p></div></details>
-            <details class="faq-item" name="faq"><summary class="faq-q">What have you worked on?</summary><div class="faq-a"><p>This portfolio, <a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a>, <a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a>, and <a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a> The <a href="#work">work section</a> has the details.</p></div></details>
+        </div>
+        <div class="tower-fallback" aria-label="Experience details">
+          <article class="tower-fallback-entry"><h3>Foundation</h3><p class="mute">Mega College · 2021 – present</p><ul><li>Higher Secondary (+2), 2021 – 2023.</li><li>Bachelor in Computer Applications, 2023 – present.</li></ul></article>
+          <article class="tower-fallback-entry"><h3>Receptionist</h3><p class="mute">Swornim Multipurpose Co-operative · Aug – Nov 2023</p><ul><li>Managed front-desk service and daily visitor communication.</li><li>Kept office operations running smoothly behind the scenes.</li></ul></article>
+          <article class="tower-fallback-entry"><h3>Content Writer</h3><p class="mute">Longtail E-Media · Aug 2024 – Present</p><ul><li>Write and manage website content, including copy for hotel brands.</li><li>Support CMS workflows and content delivery.</li><li>Assist with server-side and technical publishing tasks.</li></ul></article>
+          <article class="tower-fallback-entry"><h3>Open to work</h3><p class="mute">Freelance and full-time · Now</p><ul><li>Content writing and content handling.</li><li>Static web design and WordPress sites.</li></ul></article>
+        </div>
+      </section>
+
+      <!-- STUDY -->
+      <section id="study" class="section container" aria-labelledby="study-heading">
+        <div class="section-head" data-reveal><span class="section-index">03</span><div><h2 id="study-heading" class="section-title">Study</h2><p class="eyebrow section-kicker">The foundations and what’s next</p></div></div>
+        <div class="career-layout career-layout--study">
+          <figure class="career-art career-art--study" data-reveal aria-hidden="true">
+            <svg viewBox="0 0 420 340" focusable="false">
+              <g id="study-circle" class="study-circle-layer">
+                <circle class="career-art__halo study-circle" cx="210" cy="166" r="126" />
+                <circle class="career-art__halo study-circle study-circle--inner" cx="210" cy="166" r="103" />
+                <g class="study-orbit">
+                  <path class="career-art__orbit" d="M68 174c18-93 111-143 210-116 43 12 73 37 88 71" />
+                  <circle class="career-art__orbit-dot" cx="366" cy="129" r="5" />
+                </g>
+              </g>
+              <g class="study-decor study-decor--a"><path class="career-art__spark" d="M94 111v16m-8-8h16" /></g>
+              <g class="study-decor study-decor--b"><path class="career-art__spark career-art__spark--small" d="M319 207v12m-6-6h12" /></g>
+              <g class="study-decor study-decor--c"><circle class="career-art__spark career-art__spark--dot" cx="117" cy="162" r="3" /></g>
+              <g class="study-decor study-decor--d"><circle class="career-art__spark career-art__spark--dot" cx="302" cy="111" r="3" /></g>
+              <path class="career-art__desk" d="M77 259h266" />
+              <g class="study-person">
+                <g class="study-person__float">
+                  <g id="study-head" class="study-head">
+                    <path class="study-person__hair" d="M183 97c-9-29 8-49 30-49 25 0 39 21 31 50-5-11-12-18-21-22-11 12-24 18-40 21z" />
+                    <path class="study-person__hair-highlight" d="M192 73c7-13 22-18 35-9" />
+                    <circle class="study-person__skin" cx="209" cy="91" r="23" />
+                    <path class="study-person__fringe" d="M185 83c4-21 18-31 32-29 12 2 20 10 24 23-12-2-22-9-28-16-7 9-16 16-28 22z" />
+                    <path class="study-person__chin-shadow" d="M197 112c7 6 17 6 24 0" />
+                    <circle class="study-person__glasses" cx="200" cy="94" r="6" />
+                    <circle class="study-person__glasses" cx="217" cy="94" r="6" />
+                    <path class="study-person__glasses-bridge" d="M206 94h5" />
+                    <g id="study-eyes" class="study-eyes">
+                      <circle class="study-person__eye" cx="200" cy="94" r="1.5" />
+                      <circle class="study-person__eye" cx="217" cy="94" r="1.5" />
+                    </g>
+                    <path class="study-person__feature" d="m209 97-2 7 3 1m-5 4c3 2 6 2 9 0" />
+                    <path class="study-glint" d="m193 87 7-7" />
+                  </g>
+                  <path class="study-person__neck" d="M199 111h21v21h-21z" />
+                  <path class="study-person__shirt" d="M176 140c10-12 21-18 34-18s25 6 34 18l14 61h-96z" />
+                  <path class="study-person__shirt-shade" d="M210 122c12 0 22 6 30 18l14 61h-44z" />
+                  <path class="study-person__collar" d="m197 127 12 13 12-13" />
+                  <path class="study-person__pocket" d="M229 156v16h13v-16" />
+                  <g id="study-arms" class="study-arms">
+                    <path class="study-person__arm" d="M178 145c-17 11-20 29-9 44l15 20" />
+                    <path class="study-person__arm" d="M242 145c17 11 20 29 9 44l-15 20" />
+                  </g>
+                </g>
+              </g>
+              <path class="study-book__glow" d="M108 204c36-14 71-10 102 8 31-18 66-22 102-8v62c-36-14-71-10-102 8-31-18-66-22-102-8z" />
+              <g id="study-book" class="study-book">
+                <path class="study-book__page" d="M113 206c36-12 68-9 97 9v49c-31-18-64-21-97-9z" />
+                <g class="study-page-right-fan">
+                  <path id="study-page-right" class="study-book__page study-book__page--right" d="M307 206c-36-12-68-9-97 9v49c31-18 64-21 97-9z" />
+                </g>
+                <path class="study-book__line study-book__line--left" d="M130 221c23-6 44-4 63 5m-61 8c21-5 41-3 59 6" />
+                <path class="study-book__line study-book__line--right" d="M288 221c-22-6-43-4-62 5m60 8c-21-5-41-3-59 6" />
+                <path class="study-book__spine" d="M210 215v49" />
+              </g>
+              <g class="study-hands">
+                <path class="study-person__hand" d="M184 204c-7-2-13 0-14 5-1 5 4 8 12 10l10 2c4 1 8-1 7-5-1-4-7-9-15-12z" />
+                <path class="study-person__hand" d="M236 204c7-2 13 0 14 5 1 5-4 8-12 10l-10 2c-4 1-8-1-7-5 1-4 7-9 15-12z" />
+                <path class="study-person__hand-detail" d="m174 211 9 4m-7 2 8 4m62-10-9 4m7 2-8 4" />
+              </g>
+              <g id="study-props" class="study-props">
+                <g class="study-prop study-prop--cup">
+                  <path class="study-cup__steam" d="M83 221c-4-5 3-8 0-14" />
+                  <path class="study-cup__steam study-cup__steam--2" d="M92 219c-4-5 3-8 0-14" />
+                  <path class="study-cup__body" d="M71 230h29v18c0 7-5 12-12 12H83c-7 0-12-5-12-12z" />
+                  <path class="study-cup__handle" d="M100 235c8 0 10 10 2 13" />
+                  <path class="study-cup__rim" d="M71 230h29" />
+                </g>
+                <g class="study-prop study-prop--code">
+                  <g class="study-code-float">
+                    <circle class="study-code-badge" cx="335" cy="164" r="19" />
+                    <text class="study-code-icon" x="335" y="168" text-anchor="middle">&lt;/&gt;</text>
+                  </g>
+                </g>
+                <g class="study-prop study-prop--laptop">
+                  <path class="study-laptop__screen" d="M326 190h36v23h-36z" />
+                  <path class="study-laptop__mark" d="M337 201h14" />
+                  <path class="study-laptop__base" d="M321 213h46l4 6h-54z" />
+                </g>
+              </g>
+              <g class="study-focus-icons">
+                <path d="M98 190v12m-6-6h12" />
+                <circle cx="318" cy="187" r="3" />
+                <path d="M309 199v8m-4-4h8" />
+              </g>
+            </svg>
+          </figure>
+          <div class="career-list" data-reveal aria-label="Education">
+            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
+              <div class="career-entry-meta"><span class="career-entry-no">01</span><span class="career-entry-kind">Study</span><span class="career-entry-date">2021 — 2023</span></div>
+              <h3>Higher Secondary (+2)</h3>
+              <p class="career-entry-place">Mega College</p>
+              <ul><li>Completed higher secondary education.</li><li>Built a foundation in academics and essential computer skills.</li></ul>
+            </article>
+            <article class="career-entry" data-reveal data-reveal-direction="horizontal">
+              <div class="career-entry-meta"><span class="career-entry-no">02</span><span class="career-entry-kind">Study</span><span class="career-entry-date">2023 — Present</span></div>
+              <h3>Bachelor in Computer Applications</h3>
+              <p class="career-entry-place">Mega College</p>
+              <ul><li>Studying computer applications, programming, and web development.</li><li>Building real projects with frontend technologies.</li></ul>
+            </article>
           </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section container" aria-labelledby="skills-heading">
+        <div class="section-head" data-reveal><span class="section-index">04</span><div><h2 id="skills-heading" class="section-title">Skills &amp; tools</h2><p class="eyebrow section-kicker">The tools behind the work</p></div></div>
+        <p class="skills-intro" data-reveal>A small, practical toolkit — writing first, with code and design close behind.</p>
+        <div class="skills-grid">
+          <div class="skills-group" data-reveal>
+            <div class="skill-group-head"><span class="skill-group-index">01</span><h3>Languages</h3></div>
+            <p class="skill-group-note">The building blocks when a page needs more than words.</p>
+            <ul class="skill-list">
+              <li><div class="skill-name">HTML <span class="pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="70" style="--skill-scale: 0.7"></div></div></li>
+              <li><div class="skill-name">CSS <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="--skill-scale: 0.5"></div></div></li>
+              <li><div class="skill-name">JavaScript <span class="pct">40%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="40" style="--skill-scale: 0.4"></div></div></li>
+              <li><div class="skill-name">PHP <span class="pct">45%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="45" style="--skill-scale: 0.45"></div></div></li>
+            </ul>
+          </div>
+          <div class="skills-group" data-reveal>
+            <div class="skill-group-head"><span class="skill-group-index">02</span><h3>Platforms</h3></div>
+            <p class="skill-group-note">Where content gets published, organised, and kept live.</p>
+            <ul class="skill-list">
+              <li><div class="skill-name">WordPress / WooCommerce <span class="pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="65" style="--skill-scale: 0.65"></div></div></li>
+              <li><div class="skill-name">Responsive design <span class="pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="50" style="--skill-scale: 0.5"></div></div></li>
+              <li><div class="skill-name">SEO basics <span class="pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-percent="55" style="--skill-scale: 0.55"></div></div></li>
+            </ul>
+          </div>
+          <div class="skills-group" data-reveal>
+            <div class="skill-group-head"><span class="skill-group-index">03</span><h3>Studio</h3></div>
+            <p class="skill-group-note">The everyday workspace for layout and the small details.</p>
+            <div class="tool-chips"><span class="tool-chip">GitHub</span><span class="tool-chip">Figma</span><span class="tool-chip">Photoshop</span><span class="tool-chip">WordPress</span></div>
+          </div>
+        </div>
+        <div class="learning" data-reveal>
+          <span class="learning-label"><span class="learning-dot" aria-hidden="true"></span>Currently learning</span>
+          <span class="tool-chip chip-learning">React</span>
+          <span class="tool-chip chip-learning">Design systems</span>
+          <span class="tool-chip chip-learning">SEO writing</span>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section container projects-deck-section" aria-label="Featured projects">
+        <div class="projects-sticky">
+          <div id="projects-stage" class="projects-stage" aria-hidden="true"></div>
+          <div class="projects-panel">
+            <div class="projects-bar" aria-hidden="true"><i id="projects-bar-fill"></i></div>
+            <div class="projects-section-head"><span class="section-index">05</span><div><h2 id="projects-heading" class="section-title">Some things I’ve built</h2><p class="eyebrow section-kicker">Featured work</p></div></div>
+            <h3 id="projects-title">This portfolio</h3>
+            <p id="projects-meta" class="mute">HTML · CSS · JavaScript</p>
+            <ul id="projects-details" class="projects-details"></ul>
+            <div id="projects-links" class="project-links"></div>
+            <div class="projects-tabs" role="group" aria-label="Choose a project">
+              <button type="button" data-i="0" aria-pressed="true">Portfolio</button>
+              <button type="button" data-i="1" aria-pressed="false">Medical-IMS</button>
+              <button type="button" data-i="2" aria-pressed="false">MegaFoot</button>
+              <button type="button" data-i="3" aria-pressed="false">Daura &amp; Co.</button>
+            </div>
+            <p id="projects-hint" class="mute">Scroll to browse projects, or use the buttons to jump to one. Hover over the front card to lift it.</p>
+          </div>
+        </div>
+        <div class="section-head projects-fallback-head"><span class="section-index">05</span><div><h2 class="section-title">Some things I’ve built</h2><p class="eyebrow section-kicker">Featured work</p></div></div>
+        <div class="projects-fallback">
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">01</span><span class="project-featured">Featured project</span></div>
+            <h3>This portfolio</h3><p class="mute">HTML · CSS · JavaScript</p>
+            <p>A calm, editorial home for my content work — hand-built with light and dark themes, considered typography, and a working contact form.</p>
+            <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">02</span><span class="project-featured">Featured project</span></div>
+            <h3>Medical-IMS</h3><p class="mute">PHP · MySQL</p>
+            <p>A medical inventory system with a stock dashboard, product and category management, stock logs, and authenticated user accounts.</p>
+            <div class="project-links"><a class="btn small primary" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">03</span><span class="project-featured">Featured project</span></div>
+            <h3>MegaFoot</h3><p class="mute">PHP · MySQL · E-commerce</p>
+            <p>A browsable shoe-store demo with filters, cart and wishlist, order tracking, OTP accounts, an admin panel, and sandbox eSewa/Khalti checkout.</p>
+            <div class="project-links"><a class="btn small primary" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">Demo</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/shoe_store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+          <article class="projects-fallback-entry">
+            <div class="project-head"><span class="project-num">04</span><span class="project-featured">Featured project</span></div>
+            <h3>Daura &amp; Co.</h3><p class="mute">HTML · CSS · JS · Bootstrap 5</p>
+            <p>A mobile-first clothing storefront with product grids, category sections, and cart interactions, built with a clean, flexible layout.</p>
+            <div class="project-links"><a class="btn small primary" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Live</a><a class="btn small ghost" href="https://github.com/Sanskarpra07/clothes-store" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="section container" aria-labelledby="faq-heading">
+        <div class="section-head" data-reveal><span class="section-index">06</span><div><h2 id="faq-heading" class="section-title">Good questions</h2><p class="eyebrow section-kicker">A few quick answers</p></div></div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item"><summary class="faq-q">What can you help with?</summary><div class="faq-a"><p>Writing and managing website content, content delivery workflows, WordPress and WooCommerce sites, and clean static pages. I can also help with layouts in Figma or Photoshop and the basics of SEO.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">Are you taking on new work?</summary><div class="faq-a"><p>Yes. I'm open to freelance projects and full-time roles in content writing, content handling, and static web design. The <a href="#contact">contact form</a> is the easiest way to start.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">Where are you based?</summary><div class="faq-a"><p>Lalitpur, Nepal (UTC+5:45). I work with clients remotely.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">What's in your toolkit?</summary><div class="faq-a"><p>Content writing and management, WordPress and WooCommerce, HTML, CSS, JavaScript, PHP, MySQL, responsive design, and SEO basics. Figma and Photoshop for design; React is currently in progress.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">Can you build a site for my business?</summary><div class="faq-a"><p>Yes — especially if you need a clear static site, a content-focused WordPress site, or a well-structured landing page. For larger applications we can talk through the scope together.</p></div></details>
+          <details class="faq-item"><summary class="faq-q">What have you worked on?</summary><div class="faq-a"><p>This portfolio, <a href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">Medical-IMS</a>, <a href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer">MegaFoot</a>, and <a href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer">Daura &amp; Co.</a> The <a href="#projects">work section</a> has the details.</p></div></details>
         </div>
       </section>
 
       <!-- CONTACT -->
-      <section id="contact" class="section" aria-labelledby="contact-heading">
-        <div class="container contact-layout">
-          <div class="contact-lead" data-reveal>
-            <p class="eyebrow"><span class="line" aria-hidden="true"></span>Contact</p>
-            <h2 id="contact-heading" class="chapter__title">It starts with <em>a conversation.</em></h2>
-            <p class="chapter__intro">An idea for a website, content that needs shaping, or just a question — I read and answer every message myself.</p>
+      <section id="contact" class="section container" aria-labelledby="contact-heading">
+        <div class="section-head" data-reveal><span class="section-index">07</span><div><h2 id="contact-heading" class="section-title">Let's begin</h2><p class="eyebrow section-kicker">Tell me what you're working on</p></div></div>
+        <div class="contact-grid">
+          <div class="contact-info" data-reveal data-reveal-delay="0">
+            <p class="contact-intro">Have a project in mind? Tell me about it — I usually reply within a day.</p>
             <ul class="contact-list">
               <li><span class="contact-key">Email</span><a class="contact-val" href="mailto:pradhansanskar86&#64;gmail.com">pradhansanskar86@gmail.com</a></li>
               <li><span class="contact-key">Location</span><span class="contact-val">Lalitpur, Nepal · UTC+5:45</span></li>
               <li><span class="contact-key">Status</span><span class="contact-val">Open for select projects</span></li>
+              <li><span class="contact-key">Focus</span><span class="contact-val">Content · Static web design · WordPress</span></li>
+              <li><span class="contact-key">GitHub</span><a class="contact-val" href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">@Sanskarpra07</a></li>
+              <li><span class="contact-key">LinkedIn</span><a class="contact-val" href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">Sanskar Pradhan</a></li>
             </ul>
           </div>
           <form id="contact-form" class="contact-form" action="https://formspree.io/f/xvzedvlq" method="POST" novalidate data-reveal data-reveal-delay="120">
@@ -573,57 +635,51 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <a href="#home" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
-          <p class="footer-brand__text">Content writer, content handler, and static web designer based in Lalitpur, Nepal.</p>
-          <a class="footer-brand__mail link-arrow" href="mailto:pradhansanskar86&#64;gmail.com">pradhansanskar86@gmail.com <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="footer-nav">
-          <div class="footer-col">
-            <p class="footer-col__label">Pages</p>
-            <ul>
-              <li><a href="#work">Work</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#profile">Profile</a></li>
-              <li><a href="#contact">Contact</a></li>
-              <li><a href="blog/index.html">Journal</a></li>
-            </ul>
+    <footer class="site-footer site-footer--feature">
+      <span class="footer-watermark" aria-hidden="true">SMP</span>
+      <div class="container footer-feature">
+        <div class="footer-feature-top" data-reveal data-reveal-delay="0">
+          <div>
+            <p class="footer-kicker"><span class="line" aria-hidden="true"></span> Open for work</p>
+            <h2>Have something<br /><em>worth saying?</em></h2>
+            <p class="footer-lede">Freelance projects, full-time roles, or a quick question — I'm open to all three.</p>
           </div>
-          <div class="footer-col">
-            <p class="footer-col__label">Connect</p>
-            <ul>
-              <li><a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
-              <li><a href="https://www.facebook.com/sanskar.pradhan.5/" target="_blank" rel="me noopener noreferrer">Facebook</a></li>
-              <li><a href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="me noopener noreferrer">Instagram</a></li>
-            </ul>
-          </div>
+          <a class="footer-cta" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
         </div>
-      </div>
-      <div class="container footer-bottom">
-        <p>© <span id="year">2026</span> Sanskar Man Pradhan</p>
-        <p id="local-time"></p>
-        <a href="sitemap.xml">Sitemap</a>
+        <div class="footer-feature-links" data-reveal data-reveal-delay="120">
+          <a href="mailto:pradhansanskar86&#64;gmail.com">
+            <span class="footer-link-label">Email</span>
+            <span class="footer-link-text">pradhansanskar86&#64;gmail.com <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <a href="blog/index.html">
+            <span class="footer-link-label">Writing</span>
+            <span class="footer-link-text">Journal <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
+          </a>
+          <a href="sitemap.xml">
+            <span class="footer-link-label">Index</span>
+            <span class="footer-link-text">Sitemap <span class="footer-link-arrow" aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <div class="footer-feature-bottom" data-reveal data-reveal-delay="200">
+          <div class="footer-utility"><h3>Based in</h3><p>Lalitpur, Nepal</p></div>
+          <div class="footer-utility"><h3>Local time</h3><p id="local-time">--:-- NPT</p></div>
+          <nav class="footer-social" aria-label="Social media">
+            <a href="https://www.facebook.com/sanskar.pradhan.5/" target="_blank" rel="me noopener noreferrer">Facebook</a>
+            <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="me noopener noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+          </nav>
+          <div class="footer-meta">© <span id="year">2026</span> Sanskar Man Pradhan</div>
+        </div>
       </div>
     </footer>
-    <script>
-      (function () {
-        var el = document.getElementById('local-time');
-        if (!el) return;
-        try {
-          el.textContent = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Asia/Kathmandu', hour: '2-digit', minute: '2-digit', hour12: false
-          }).format(new Date()) + ' NPT';
-        } catch (e) {}
-      })();
-    </script>
 
     <button id="back-to-top" class="back-top" aria-label="Back to top">↑</button>
 
-    <script src="js/main.min.js?v=38" defer></script>
+    <script src="assets/vendor/three.min.js" defer></script>
+    <script src="js/experience-tower.js?v=1" defer></script>
+    <script src="js/projects-deck.js?v=1" defer></script>
+    <script src="js/main.min.js?v=40" defer></script>
     <script src="js/analytics.min.js?v=1" defer></script>
     <script data-goatcounter="https://sanskar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
