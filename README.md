@@ -1,6 +1,6 @@
 # Sanskar Man Pradhan — Portfolio
 
-My personal portfolio site. I'm a content writer, content handler, and static web
+My personal portfolio site. I'm a BCA student, content writer, content handler, and static web
 designer based in Lalitpur, Nepal. The site is built with plain HTML, CSS, and
 JavaScript — no frameworks, no build tools. Every file is served exactly as it
 is written.
