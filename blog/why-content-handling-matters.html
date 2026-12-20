@@ -1,10 +1,10 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Why Content Handling Matters for Your Website — Sanskar Man Pradhan</title>
-    <meta name="description" content="Why good content handling matters: keep web content accurate, consistent, and trustworthy as your site grows." />
+    <meta name="description" content="Good content isn't just written once — it's kept accurate, organised, and alive. Here's why content handling matters." />
     <link rel="canonical" href="https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=2" />
@@ -12,146 +12,55 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
-    <meta name="theme-color" content="#f7f4ed" />
-    <script>
-      // Honour a saved dark theme before first paint; light is the default.
-      try {
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
-        }
-      } catch (e) {}
-    </script>
-
-    <style>
-@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:optional;src:url('../assets/fonts/inter-latin.woff2') format('woff2')}
-@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.40%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 900;font-display:optional;src:url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New');size-adjust:100%;ascent-override:98%;descent-override:25%;line-gap-override:0%}
-:root{--bg:#f8f4ec;--surface:#fffdf8;--surface-2:#f0eadf;--border:#d8d0c1;--text:#1b1916;--text-bright:#1b1916;--text-dim:#45403a;--text-faint:#72695d;--accent:#a4492a;--accent-ink:#f8f4ec;--accent-dim:rgba(164,73,42,.12);--grid-line:rgba(27,25,22,.04);--dot-base:rgba(27,25,22,.05);--font-mono:'JetBrains Mono','JetBrains Mono Fallback',ui-monospace,Menlo,Consolas,monospace;--font-sans:Inter,'Inter Fallback',system-ui,-apple-system,sans-serif;--container:1100px;--radius:2px;--radius-sm:2px}html[data-theme=dark]{--bg:#171512;--surface:#1e1b17;--surface-2:#201d18;--border:#37322a;--text:#f3ecdf;--text-bright:#f3ecdf;--text-dim:#d0c7b7;--text-faint:#9d9384;--accent:#df8258;--accent-ink:#171512;--accent-dim:rgba(223,130,88,.16);--grid-line:rgba(243,236,223,.05);--dot-base:rgba(243,236,223,.06)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}ul{list-style:none}button{font-family:inherit;cursor:pointer}
-.container{max-width:var(--container);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
-.bg-layer{position:fixed;inset:0;pointer-events:none;z-index:0}.bg-grid{background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:96px 96px}.bg-dots-base{background-image:radial-gradient(circle,var(--dot-base) 1px,transparent 1.4px);background-size:24px 24px}.bg-vignette{background:radial-gradient(ellipse at top,transparent 0%,var(--bg) 78%);opacity:.8}
-#site-header{position:sticky;top:0;z-index:500;background:var(--bg);border-bottom:1px solid var(--border)}.navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;min-height:57px}.brand{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-weight:600}.brand-glyph,.accent{color:var(--accent)}
-main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:clamp(64px,10vw,110px) 0;border-top:1px solid var(--border)}.section-head{display:flex;gap:18px;margin-bottom:clamp(36px,6vw,56px);min-height:72px}.section-head h1,.section-head h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700;color:var(--text-bright)}
-.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:10px;top:10px;padding:10px 16px;background:var(--accent);color:var(--accent-ink);z-index:10000}
-@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
-.icon{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;display:inline-block;flex-shrink:0;overflow:visible}
-.section-id{font-family:var(--font-mono);font-size:.7rem;color:var(--text-faint);letter-spacing:.08em}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:.82rem;font-weight:600;border:1px solid transparent}.btn.ghost{border-color:var(--border);color:var(--text-dim)}.back-link{margin-bottom:24px}.post-article{max-width:760px;border:1px solid var(--border);border-radius:var(--radius);padding:32px;min-width:0;overflow:hidden}.post-header h1{font-size:1.7rem;line-height:1.25;margin:12px 0 8px;color:var(--text-bright)}.post-meta{font-family:var(--font-mono);font-size:.75rem;color:var(--text-faint);margin-bottom:24px}.post-body{color:var(--text-dim);font-size:1rem;line-height:1.8}.post-body p{margin-bottom:18px}.post-body h2{font-family:var(--font-mono);font-size:1.05rem;color:var(--accent);margin:28px 0 10px}.post-body ul{margin:0 0 18px;padding-left:20px}.post-body li{margin-bottom:8px}.post-body strong{color:var(--text-bright)}.tag{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:.66rem;padding:3px 9px;border:1px solid var(--border);border-radius:999px;color:var(--text-dim)}.post-nav{margin-top:34px;padding-top:24px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    </style>
-
+    <meta name="theme-color" content="#f7f7f4" />
+    <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').setAttribute('content','#111111');}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/home-editorial.min.css?v=20260520b" />
+    <link rel="stylesheet" href="/css/site-editorial.min.css?v=20260520b" />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Sanskar Man Pradhan — Portfolio" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Why Content Handling Matters for Your Website" />
-    <meta
-      property="og:description"
-      content="Why structured content handling matters for SEO, user trust, and long-term website success."
-    />
+    <meta property="og:title" content="Why Content Handling Matters for Your Website — Sanskar Man Pradhan" />
+    <meta property="og:description" content="Good content isn't just written once — it's kept accurate, organised, and alive." />
     <meta property="og:url" content="https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html" />
     <meta property="og:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=5" />
-    <meta property="og:image:alt" content="Sanskar Man Pradhan — content writer and content handler" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Why Content Handling Matters for Your Website" />
-    <meta name="twitter:description" content="Structured, maintained content keeps a website useful and findable." />
-    <meta name="twitter:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=5" />
-    <meta name="twitter:image:alt" content="Sanskar Man Pradhan" />
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "@id": "https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html#article",
-      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html" },
-      "breadcrumb": { "@id": "https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html#breadcrumb" },
-      "headline": "Why Content Handling Matters for Your Website",
-      "description": "Why structured content handling matters for SEO, user trust, and long-term website success — lessons from hands-on content work.",
-      "url": "https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html",
-      "datePublished": "2026-02-01",
-      "dateModified": "2026-11-18",
-      "inLanguage": "en",
-      "image": "https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=5",
-      "author": { "@id": "https://www.sanskarmanpradhan.com.np/#person" },
-      "publisher": { "@id": "https://www.sanskarmanpradhan.com.np/#person" }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "@id": "https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html#breadcrumb",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sanskarmanpradhan.com.np/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.sanskarmanpradhan.com.np/blog/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "Why Content Handling Matters for Your Website", "item": "https://www.sanskarmanpradhan.com.np/blog/why-content-handling-matters.html" }
-      ]
-    }
-    </script>
-
-    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../css/home-editorial.min.css?v=53" />
-    <link rel="stylesheet" href="../css/site-editorial.min.css?v=8" />
-    <noscript>
-      <style>
-        @media (max-width: 900px) {
-          .navbar { flex-wrap: wrap; }
-          .nav-links { display: flex !important; flex-wrap: wrap; gap: 0 4px; padding: 8px 0 12px; border-top: 1px solid var(--rule); }
-          .hamburger { display: none !important; }
-        }
-      </style>
-    </noscript>
   </head>
   <body>
-<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-solid-arrow-left" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol><symbol id="i-solid-layer-group" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol><symbol id="i-solid-moon" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-solid-paper-plane" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480l0-83.6c0-4 1.5-7.8 4.2-10.8L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol><symbol id="i-solid-pause" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M48 64C21.5 64 0 85.5 0 112L0 400c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48L48 64zm192 0c-26.5 0-48 21.5-48 48l0 288c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48l-32 0z"/></symbol><symbol id="i-solid-play" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol><symbol id="i-solid-repeat" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 224c0 17.7 14.3 32 32 32s32-14.3 32-32c0-53 43-96 96-96l160 0 0 32c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l64-64c12.5-12.5 12.5-32.8 0-45.3l-64-64c-9.2-9.2-22.9-11.9-34.9-6.9S320 19.1 320 32l0 32L160 64C71.6 64 0 135.6 0 224zm512 64c0-17.7-14.3-32-32-32s-32 14.3-32 32c0 53-43 96-96 96l-160 0 0-32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9l-64 64c-12.5 12.5-12.5 32.8 0 45.3l64 64c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6l0-32 160 0c88.4 0 160-71.6 160-160z"/></symbol><symbol id="i-solid-shuffle" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M403.8 34.4c12-5 25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-10.1 0-19.6 4.7-25.6 12.8L284 229.3 244 176l31.2-41.6C293.3 110.2 321.8 96 352 96l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6zM164 282.7L204 336l-31.2 41.6C154.7 401.8 126.2 416 96 416l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c10.1 0 19.6-4.7 25.6-12.8L164 282.7zm274.6 188c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-30.2 0-58.7-14.2-76.8-38.4L121.6 172.8c-6-8.1-15.5-12.8-25.6-12.8l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c30.2 0 58.7 14.2 76.8 38.4L326.4 339.2c6 8.1 15.5 12.8 25.6 12.8l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64z"/></symbol><symbol id="i-solid-spinner" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M304 48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 416a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM48 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm464-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM142.9 437A48 48 0 1 0 75 369.1 48 48 0 1 0 142.9 437zm0-294.2A48 48 0 1 0 75 75a48 48 0 1 0 67.9 67.9zM369.1 437A48 48 0 1 0 437 369.1 48 48 0 1 0 369.1 437z"/></symbol><symbol id="i-solid-sun" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-solid-volume-high" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"/></symbol><symbol id="i-solid-volume-low" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM412.6 181.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5z"/></symbol><symbol id="i-solid-volume-xmark" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol></svg>
-    <div class="bg-layer bg-grid" aria-hidden="true"></div>
-    <div class="bg-layer bg-dots-base" aria-hidden="true"></div>
-    <div class="bg-layer bg-dots-torch" aria-hidden="true"></div>
-    <div class="bg-layer bg-vignette" aria-hidden="true"></div>
-
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <header id="site-header" role="banner">
-      <nav class="navbar container" aria-label="Primary navigation">
-        <a href="../index.html#home" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
-        </button>
-<button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="../index.html#home">Home</a></li>
-          <li><a href="../index.html#about">About</a></li>
-          <li><a href="../index.html#experience">Experience</a></li>
-          <li><a href="../index.html#study">Study</a></li>
-          <li><a href="../index.html#skills">Skills</a></li>
-          <li><a href="../index.html#projects">Projects</a></li>
-          <li><a href="../index.html#faq">FAQ</a></li>
-          <li><a href="index.html">Journal</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
-        </ul>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header" id="site-header">
+      <nav class="nav container" aria-label="Primary">
+        <a class="brand" href="/" aria-label="Home"><span class="brand-dot" aria-hidden="true"></span><span class="brand-name">Sanskar</span></a>
+        <button class="menu-toggle" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+        <div class="nav-drawer" id="nav-links">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="/#work">Work</a></li>
+            <li><a class="nav-link" href="/#about">About</a></li>
+            <li><a class="nav-link" href="/#services">Services</a></li>
+            <li><a class="nav-link active" href="/blog/index.html">Journal</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle theme"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg></button>
+            <a class="nav-cta" href="/#contact">Let's talk</a>
+          </div>
+        </div>
       </nav>
     </header>
 
-    <main id="main" class="section container">
-      <a class="btn ghost back-link" href="index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-left"></use></svg> All posts</a>
-
-      <article class="post-article">
-        <header class="post-header" data-reveal>
-          <span class="section-id">Field notes</span>
-          <h1>Why Content Handling Matters for Your Website</h1>
-          <p class="post-meta">Sanskar Man Pradhan · Feb 2026 · <span class="tag">Content</span></p>
-        </header>
-
-        <div class="post-body">
-          <p>
+    <main id="main" class="page-main">
+      <div class="container">
+        <article class="article" data-reveal>
+          <header class="article-header">
+            <p class="eyebrow page-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Journal</p>
+            <div class="article-meta"><time class="post-date" datetime="2026-02-01">Feb 2026</time><span class="tag">Content</span><span>5 min read</span></div>
+            <h1 class="article-title">Why Content Handling Matters for Your Website</h1>
+            <p class="article-lede">Publishing content is only the beginning. What keeps a website useful is the care that comes after.</p>
+          </header>
+          <div class="article-body">
+<p>
             Most people treat their website like a finished product. They build
             it, publish it, and move on. But a website without ongoing content
-            management is like a shop that never restocks its shelves —
+            management is like a shop that never restocks its shelves â€”
             eventually, nobody walks in. Content handling is the work of
             keeping your content structured, current, and genuinely useful
             over time, and it's one of the most neglected parts of running a
@@ -159,7 +68,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           </p>
 
           <p>
-            I've spent the last couple of years doing content work — writing
+            I've spent the last couple of years doing content work â€” writing
             for hotel websites, managing CMS content workflows, and handling
             the small but critical tasks that keep a site alive. What I've
             learned is that the sites that actually rank and actually serve
@@ -175,30 +84,30 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           </p>
           <ul>
             <li>
-              <strong>Writing and editing</strong> — creating copy that is
+              <strong>Writing and editing</strong> â€” creating copy that is
               clear, useful, and structured for both humans and search engines.
               Not filler. Not fluff. Words that do work.
             </li>
             <li>
-              <strong>Structuring and formatting</strong> — using proper
+              <strong>Structuring and formatting</strong> â€” using proper
               heading hierarchies, paragraph lengths, lists, and internal
               links so that the page is scannable and easy to navigate. A
               wall of unformatted text loses readers in seconds.
             </li>
             <li>
-              <strong>Updating and pruning</strong> — going back to old pages,
+              <strong>Updating and pruning</strong> â€” going back to old pages,
               removing outdated information, fixing broken links, and
               refreshing content that still has value but needs current data.
               Stale content hurts trust and rankings.
             </li>
             <li>
-              <strong>Organizing and categorizing</strong> — making sure
+              <strong>Organizing and categorizing</strong> â€” making sure
               content lives in the right place, is tagged correctly, and
               connects to related pages through internal links. Structure
               helps both users and crawlers understand your site.
             </li>
             <li>
-              <strong>Optimizing for search</strong> — writing meta
+              <strong>Optimizing for search</strong> â€” writing meta
               descriptions that accurately summarize the page, using keywords
               naturally (not stuffed), and making sure every page has a clear
               purpose and a unique angle. SEO isn't a trick. It's good
@@ -210,7 +119,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <p>
             A website that doesn't get content attention starts to decay.
             Pages go stale. Information becomes wrong. Blog posts dry up.
-            Search engines notice this — crawl frequency drops, rankings
+            Search engines notice this â€” crawl frequency drops, rankings
             slip, and competitors who publish consistently pull ahead. But
             the bigger loss is user trust. A visitor who lands on a page
             with broken information or outdated pricing doesn't think "they
@@ -221,8 +130,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
 
           <p>
             In my experience working with hotel and business websites, even
-            small updates — correcting a phone number, rewriting a room
-            description, adding seasonal content — make a measurable
+            small updates â€” correcting a phone number, rewriting a room
+            description, adding seasonal content â€” make a measurable
             difference in how the site performs and how visitors interact
             with it.
           </p>
@@ -238,13 +147,13 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           </p>
           <ul>
             <li>
-              Every page gets a unique, accurate meta description — not a
+              Every page gets a unique, accurate meta description â€” not a
               copy-paste of the first paragraph. Google uses these in search
               results, and a good description increases click-through rates.
             </li>
             <li>
               Heading structure matters. H1 for the page title, H2 for major
-              sections, H3 for subsections. This isn't just convention —
+              sections, H3 for subsections. This isn't just convention â€”
               crawlers use it to understand page hierarchy and content
               relevance.
             </li>
@@ -298,7 +207,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
           <h2>What this looks like in practice</h2>
           <p>
             At Longtail E-Media, my work has involved writing and managing
-            website content for hotel businesses — creating descriptions that
+            website content for hotel businesses â€” creating descriptions that
             actually reflect what the property offers, structuring pages so
             guests can find information quickly, and keeping content updated
             as offerings change. The same principles apply whether you're
@@ -314,63 +223,27 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             campaigns can't save a website. With it, even a simple static
             page can rank, convert, and build real trust over time.
           </p>
-        </div>
 
-        <nav class="post-nav" aria-label="More articles">
-          <a class="post-nav-link" href="static-web-design-basics.html">
-            <span class="post-nav-label"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-left"></use></svg> previous article</span>
-            <span class="post-nav-title">Static Web Design Basics: When Simple Beats Complex</span>
-          </a>
-          <a class="post-nav-link next" href="index.html">
-            <span class="post-nav-label">blog index <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-layer-group"></use></svg></span>
-            <span class="post-nav-title">Journal index</span>
-          </a>
-        </nav>
-      </article>
+          </div>
+          <div class="article-footer">
+            <a class="back-link" href="/blog/index.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to Journal</a>
+            <a class="back-link" href="/blog/static-web-design-basics.html">Next article <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
     </main>
 
-        <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <a href="../index.html#home" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
-          <p class="footer-brand__text">Content writer, content handler, and static web designer based in Lalitpur, Nepal.</p>
-          <a class="footer-brand__mail link-arrow" href="mailto:pradhansanskar86&#64;gmail.com">pradhansanskar86@gmail.com <span aria-hidden="true">↗</span></a>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left"><span class="footer-brand">Sanskar Man Pradhan</span><span class="footer-copy">&copy; <span id="year">2026</span></span></div>
+        <div class="footer-right">
+          <a href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:pradhansanskar86@gmail.com">Email</a>
         </div>
-        <div class="footer-nav">
-          <div class="footer-col">
-            <p class="footer-col__label">Pages</p>
-            <ul>
-              <li><a href="../index.html#projects">Projects</a></li>
-              <li><a href="../index.html#experience">Experience</a></li>
-              <li><a href="../index.html#skills">Skills</a></li>
-              <li><a href="../index.html#about">About</a></li>
-              <li><a href="../index.html#faq">FAQ</a></li>
-              <li><a href="../index.html#contact">Contact</a></li>
-              <li><a href="../blog/index.html">Journal</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <p class="footer-col__label">Connect</p>
-            <ul>
-              <li><a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
-              <li><a href="https://www.facebook.com/sanskar.pradhan.5/" target="_blank" rel="me noopener noreferrer">Facebook</a></li>
-              <li><a href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="me noopener noreferrer">Instagram</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="container footer-bottom">
-        <p>© <span id="year">2026</span> Sanskar Man Pradhan</p>
-        <p id="local-time">--:-- NPT</p>
-        <a href="../sitemap.xml">Sitemap</a>
       </div>
     </footer>
-
-    <script src="../js/main.min.js?v=40" defer></script>
-    <script src="../js/analytics.min.js?v=1" defer></script>
-
-    <script data-goatcounter="https://sanskar.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script src="/js/analytics.min.js?v=20260511" defer></script>
+    <script src="/js/main.min.js?v=20260520b" defer></script>
   </body>
 </html>

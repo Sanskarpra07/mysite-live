@@ -347,10 +347,10 @@
     }
     if (ok) {
       copyBtn.classList.add('copied');
-      copyBtn.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-check"></use></svg>';
+      copyBtn.textContent = 'Copied';
       setTimeout(() => {
         copyBtn.classList.remove('copied');
-        copyBtn.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-copy"></use></svg>';
+        copyBtn.textContent = 'Copy';
       }, 1200);
     }
   };

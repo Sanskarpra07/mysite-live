@@ -1,5 +1,5 @@
 // =====================================================
-//  EDITORIAL MOTION — TUNABLE CONSTANTS
+//  EDITORIAL MOTION â€” TUNABLE CONSTANTS
 // =====================================================
 const EDITORIAL_MOTION = {
   FOCUS_BAND_RATIO: 0.42,
@@ -85,6 +85,12 @@ const applyTheme = (theme) => {
     if (use) {
       use.setAttribute('href', '#i-solid-' + (theme === 'light' ? 'sun' : 'moon'));
     }
+    else {
+      const sun = '<path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/>';
+      const moon = '<path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/>';
+      themeIcon.setAttribute('viewBox', theme === 'light' ? '0 0 512 512' : '0 0 384 512');
+      themeIcon.innerHTML = theme === 'light' ? sun : moon;
+    }
   }
   document.dispatchEvent(new CustomEvent('smp:theme-change', { detail: { theme } }));
 };
@@ -124,10 +130,11 @@ let mobileMenuOpen = false;
 const closeMenu = () => {
   mobileMenuOpen = false;
   if (hamburger) {
+    hamburger.classList.remove('active');
     hamburger.setAttribute('aria-expanded', 'false');
     hamburger.setAttribute('aria-label', 'Open menu');
   }
-  if (navLinks) { navLinks.classList.remove('nav-mobile-open'); navLinks.style.display = ''; }
+  if (navLinks) { navLinks.classList.remove('open','nav-mobile-open'); navLinks.style.display = ''; }
   document.querySelectorAll('.nav-drop.open').forEach(dd => {
     dd.classList.remove('open');
     const t = dd.querySelector('.nav-drop-toggle');
@@ -139,15 +146,10 @@ if (hamburger && navLinks) {
   if (navLinks.id) hamburger.setAttribute('aria-controls', navLinks.id);
   hamburger.addEventListener('click', () => {
     mobileMenuOpen = !mobileMenuOpen;
+    hamburger.classList.toggle('active', mobileMenuOpen);
+    navLinks.classList.toggle('open', mobileMenuOpen);
     hamburger.setAttribute('aria-expanded', String(mobileMenuOpen));
     hamburger.setAttribute('aria-label', mobileMenuOpen ? 'Close menu' : 'Open menu');
-    if (mobileMenuOpen) {
-      navLinks.classList.add('nav-mobile-open');
-      navLinks.style.display = 'flex';
-    } else {
-      navLinks.classList.remove('nav-mobile-open');
-      navLinks.style.display = '';
-    }
   });
 
   navLinks.querySelectorAll('a').forEach(link => {
@@ -167,7 +169,7 @@ window.addEventListener('resize', () => {
 });
 
 // =====================================================
-//  NAV DROPDOWN SUBMENUS ("Projects ▾")
+//  NAV DROPDOWN SUBMENUS ("Projects â–¾")
 // =====================================================
 document.querySelectorAll('.nav-drop').forEach((drop, i) => {
   const toggle = drop.querySelector('.nav-drop-toggle');
@@ -270,6 +272,7 @@ sections.forEach(s => navObserver.observe(s));
     if (heroPlayed) return;
     heroPlayed = true;
     document.querySelectorAll('[data-hero-anim]').forEach((el, i) => {
+      if (el.closest('.hero-visual') || el.classList.contains('hero-visual')) { el.style.opacity='1'; el.style.transform='none'; el.style.animation='none'; return; }
       if (el.classList.contains('hero-title__line')) {
         el.animate(
           [
@@ -349,7 +352,7 @@ sections.forEach(s => navObserver.observe(s));
 })();
 
 // =====================================================
-//  AMBIENT LOOPS — PAUSE OFF-SCREEN OR WHEN THE TAB IS HIDDEN
+//  AMBIENT LOOPS â€” PAUSE OFF-SCREEN OR WHEN THE TAB IS HIDDEN
 // =====================================================
 (() => {
   const hero = document.getElementById('home');
@@ -576,7 +579,7 @@ sections.forEach(s => navObserver.observe(s));
 })();
 
 // =====================================================
-//  INTERSECTION OBSERVER — COUNTERS + SKILL BARS
+//  INTERSECTION OBSERVER â€” COUNTERS + SKILL BARS
 // =====================================================
 // The HTML already contains the final numbers and bar scales, so visitors
 // without JS (or with reduced motion) see the right values immediately.
@@ -668,14 +671,14 @@ if (form) {
       }, 5000);
     };
     const setErr = (msg) => {
-      status.textContent = '✗ ' + msg;
+      status.textContent = 'âœ— ' + msg;
       status.style.color = '#ff6b6b';
     };
 
     const trap = form.querySelector('input[name="_gotcha"]');
     const trap2 = form.querySelector('input[name="website"]');
     if ((trap && trap.value) || (trap2 && trap2.value)) {
-      showSuccess('✓ message sent! thank you.');
+      showSuccess('âœ“ message sent! thank you.');
       return;
     }
 
@@ -710,18 +713,18 @@ if (form) {
     })
       .then(response => {
         if (response.ok) {
-          showSuccess('✓ message sent! thank you, ' + name + '.');
+          showSuccess('âœ“ message sent! thank you, ' + name + '.');
           form.reset();
         } else {
           return response.json().then(data => {
             const msg = (data && data.errors)
               ? data.errors.map(x => x.message).join(', ')
-              : 'something went wrong — try again.';
+              : 'something went wrong â€” try again.';
             setErr(msg);
           });
         }
       })
-      .catch(() => setErr('network error — check your connection and try again.'))
+      .catch(() => setErr('network error â€” check your connection and try again.'))
       .finally(() => {
         if (btn) {
           btn.disabled = false;
@@ -737,7 +740,7 @@ if (form) {
 (() => {
   const header = document.getElementById('site-header');
   if (!header) return;
-  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 60);
+  const update = () => { header.classList.toggle('is-scrolled', window.scrollY > 60); header.classList.toggle('scrolled', window.scrollY > 60); };
   update();
   window.addEventListener('scroll', update, { passive: true });
 })();
@@ -755,13 +758,13 @@ if (backBtn) {
     const show = window.scrollY > BACK_TOP_SHOW_AT;
     if (show === backTopVisible) return;
     backTopVisible = show;
-    backBtn.classList.toggle('is-visible', show);
+    backBtn.classList.toggle('visible', show);
     // Keep the hidden control out of the tab order and off screen readers.
     backBtn.setAttribute('aria-hidden', String(!show));
     backBtn.tabIndex = show ? 0 : -1;
   };
 
-  backBtn.classList.remove('is-visible');
+  backBtn.classList.remove('visible');
   backBtn.setAttribute('aria-hidden', 'true');
   backBtn.tabIndex = -1;
 
@@ -815,7 +818,7 @@ if (localTimeEl) {
 }
 
 // =====================================================
-//  ON THE DESK — small rotating note
+//  ON THE DESK â€” small rotating note
 // =====================================================
 (() => {
   const card = document.getElementById('now-card');
@@ -1038,7 +1041,7 @@ const musicTracks = Array.isArray(window.MUSIC_TRACKS) ? window.MUSIC_TRACKS : [
     durationEl.textContent = dur ? fmt(dur) : '--:--';
     if (dur) setRowDuration(i, dur);
     list.querySelectorAll('.music-row').forEach((row, idx) => row.classList.toggle('active', idx === i));
-    if (autoplay) audio.play().catch(() => setStatus('// play blocked — click play to start'));
+    if (autoplay) audio.play().catch(() => setStatus('// play blocked â€” click play to start'));
     try { localStorage.setItem('music-track', String(i)); } catch (e) {}
   };
 
@@ -1175,7 +1178,7 @@ const musicTracks = Array.isArray(window.MUSIC_TRACKS) ? window.MUSIC_TRACKS : [
     if (nxt === -1) {
       setPlaying(false);
       audio.currentTime = 0;
-      setStatus('// end of playlist — press play or repeat to loop');
+      setStatus('// end of playlist â€” press play or repeat to loop');
       return;
     }
     select(nxt, true);
@@ -1190,7 +1193,7 @@ const musicTracks = Array.isArray(window.MUSIC_TRACKS) ? window.MUSIC_TRACKS : [
 
   audio.addEventListener('error', () => {
     const name = current >= 0 ? musicTracks[current].title : 'this track';
-    setStatus('// could not load "' + name + '" — skipping');
+    setStatus('// could not load "' + name + '" â€” skipping');
     const nxt = pickIndex(1);
     if (nxt !== -1 && nxt !== current) setTimeout(() => select(nxt, true), 500);
     else setPlaying(false);
@@ -1269,3 +1272,5 @@ document.addEventListener('focusin', e => { if (!usingMouse) e.target.classList.
 document.addEventListener('focusout', e => e.target.classList.remove('focus-visible'));
 
 // end of file
+
+

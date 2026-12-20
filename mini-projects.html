@@ -4,10 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Mini Projects — Sanskar Man Pradhan</title>
-    <meta
-      name="description"
-      content="Small experiments by Sanskar Man Pradhan — pomodoro timer, to-do list, calculator, password generator, MD5 cracker, dice roller, and word counter."
-    />
+    <meta name="description" content="Small web experiments by Sanskar Man Pradhan — built for practice, curiosity, and fun." />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=2" />
@@ -15,543 +12,44 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
-    <meta name="theme-color" content="#f7f4ed" />
-    <script>
-      // Honour a saved dark theme before first paint; light is the default.
-      try {
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
-        }
-      } catch (e) {}
-    </script>
-
-    <style>
-@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:optional;src:url('assets/fonts/inter-latin.woff2') format('woff2')}
-@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.40%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 900;font-display:optional;src:url('assets/fonts/jetbrains-mono-latin.woff2') format('woff2')}
-@font-face{font-family:'JetBrains Mono Fallback';src:local('Courier New');size-adjust:100%;ascent-override:98%;descent-override:25%;line-gap-override:0%}
-:root{--bg:#f8f4ec;--surface:#fffdf8;--surface-2:#f0eadf;--border:#d8d0c1;--text:#1b1916;--text-bright:#1b1916;--text-dim:#45403a;--text-faint:#72695d;--accent:#a4492a;--accent-ink:#f8f4ec;--accent-dim:rgba(164,73,42,.12);--grid-line:rgba(27,25,22,.04);--dot-base:rgba(27,25,22,.05);--font-mono:'JetBrains Mono','JetBrains Mono Fallback',ui-monospace,Menlo,Consolas,monospace;--font-sans:Inter,'Inter Fallback',system-ui,-apple-system,sans-serif;--container:1100px;--radius:2px;--radius-sm:2px}html[data-theme=dark]{--bg:#171512;--surface:#1e1b17;--surface-2:#201d18;--border:#37322a;--text:#f3ecdf;--text-bright:#f3ecdf;--text-dim:#d0c7b7;--text-faint:#9d9384;--accent:#df8258;--accent-ink:#171512;--accent-dim:rgba(223,130,88,.16);--grid-line:rgba(243,236,223,.05);--dot-base:rgba(243,236,223,.06)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}ul{list-style:none}button{font-family:inherit;cursor:pointer}
-.container{max-width:var(--container);margin:0 auto;padding:0 clamp(18px,4vw,32px)}
-.bg-layer{position:fixed;inset:0;pointer-events:none;z-index:0}.bg-grid{background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:96px 96px}.bg-dots-base{background-image:radial-gradient(circle,var(--dot-base) 1px,transparent 1.4px);background-size:24px 24px}.bg-vignette{background:radial-gradient(ellipse at top,transparent 0%,var(--bg) 78%);opacity:.8}
-#site-header{position:sticky;top:0;z-index:500;background:var(--bg);border-bottom:1px solid var(--border)}.navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;min-height:57px}.brand{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-weight:600}.brand-glyph,.accent{color:var(--accent)}
-main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:clamp(64px,10vw,110px) 0;border-top:1px solid var(--border)}.section-head{display:flex;gap:18px;margin-bottom:clamp(36px,6vw,56px);min-height:72px;align-items:flex-start}.section-head h1,.section-head h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700;color:var(--text-bright)}.section-id{font-family:var(--font-mono);font-size:.7rem;color:var(--text-faint);letter-spacing:.08em}
-.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:10px;top:10px;padding:10px 16px;background:var(--accent);color:var(--accent-ink);z-index:10000}
-@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
-/* Reserve one em for icon glyphs so late Font Awesome font loads do not reflow the page. */
-.icon{width:1em;height:1em;vertical-align:-.125em;fill:currentColor;display:inline-block;flex-shrink:0;overflow:visible}
-/* Reserve the mini-project card grid layout before the editorial stylesheets
-   load, so the cards do not jump on first paint. */
-.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:20px}.mp-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}.mp-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--text-dim)}.mp-dots{display:inline-flex;gap:5px}.mp-dots i{width:8px;height:8px;border-radius:50%;background:var(--border)}.mp-dots i:last-child{background:var(--accent)}.mp-file{font-weight:600;white-space:nowrap}.mp-body{display:flex;flex-direction:column;gap:14px;flex:1;padding:20px}.mp-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mp-title h3{font-size:1.05rem;font-weight:600;color:var(--text-bright)}.mp-lang{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;color:var(--text-faint);text-transform:uppercase;white-space:nowrap}.demo{border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);padding:16px}.demo button{font-family:var(--font-mono);font-size:.75rem;padding:8px 14px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);color:var(--text-dim)}.mp-desc{color:var(--text-dim);font-size:.85rem;line-height:1.7}.mp-tags{display:flex;flex-wrap:wrap;gap:6px}.mp-src{font-family:var(--font-mono);font-size:.78rem;color:var(--text-dim);display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
-@media(max-width:560px){.mp-body{padding:16px}.demo{padding:12px}}
-
-/* mini-projects.css inlined for CLS stability */
-/* =====================================================
-   MINI PROJECTS PAGE
-   ===================================================== */
-
-.mp-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
-  gap: 20px;
-}
-.mp-card {
-  display: flex; flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.mp-card:hover { border-color: var(--accent); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
-
-.mp-bar {
-  display: flex; align-items: center; gap: 8px;
-  padding: 10px 16px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);
-}
-.mp-dots { display: inline-flex; gap: 5px; }
-.mp-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border, #2e2e2e); }
-.mp-dots i:last-child { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
-.mp-file { font-weight: 600; white-space: nowrap; }
-
-.mp-body {
-  display: flex; flex-direction: column; gap: 14px; flex: 1;
-  padding: 20px;
-}
-.mp-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.mp-title h3 { font-size: 1.05rem; font-weight: 600; color: var(--text-bright); }
-.mp-lang {
-  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em;
-  color: var(--text-faint); text-transform: uppercase; white-space: nowrap;
-}
-
-/* Demo area */
-.demo {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  padding: 16px;
-}
-.demo button {
-  font-family: var(--font-mono); font-size: 0.75rem;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface-2);
-  color: var(--text-dim);
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-.demo button:hover { border-color: var(--accent); color: var(--accent); }
-
-.mp-desc { color: var(--text-dim); font-size: 0.85rem; line-height: 1.7; }
-.mp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.mp-src {
-  font-family: var(--font-mono); font-size: 0.78rem;
-  color: var(--text-dim); display: inline-flex; align-items: center; gap: 8px;
-  margin-top: auto; padding-top: 4px;
-  transition: color 0.2s;
-}
-.mp-src:hover { color: var(--accent); }
-.mp-src i { color: var(--accent); font-size: 0.9rem; }
-
-/* =====================================================
-   POMODORO
-   ===================================================== */
-.pt-session {
-  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--text-faint); text-align: center;
-}
-.pt-time {
-  font-family: var(--font-mono); font-size: 2.5rem; font-weight: 700;
-  text-align: center; color: var(--text-bright); letter-spacing: -0.02em;
-  line-height: 1.15; margin: 2px 0 12px;
-  transition: color 0.3s;
-}
-.pt-running .pt-time { color: var(--accent); }
-.pt-modes { display: flex; justify-content: center; gap: 6px; }
-.pt-mode { background: transparent !important; }
-.pt-mode.active { border-color: var(--accent) !important; color: var(--accent) !important; }
-.pt-actions { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-.pt-start { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink) !important; font-weight: 600; }
-.pt-start:hover { box-shadow: 0 6px 20px var(--accent-glow); }
-.pt-reset:hover { border-color: var(--accent); color: var(--accent); }
-
-/* =====================================================
-   TO-DO
-   ===================================================== */
-.td-form { display: flex; gap: 8px; }
-.td-input {
-  flex: 1; min-width: 0;
-  font-family: var(--font-mono); font-size: 0.82rem;
-  color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px; padding: 8px 12px;
-  outline: none; transition: border-color 0.2s;
-}
-.td-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-.td-input::placeholder { color: var(--text-faint); }
-.td-add { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink) !important; font-weight: 600; }
-.td-add:hover { box-shadow: 0 6px 20px var(--accent-glow); }
-
-.td-list {
-  display: flex; flex-direction: column; gap: 8px;
-  margin-top: 12px; max-height: 170px; overflow-y: auto;
-}
-.td-list::-webkit-scrollbar { width: 5px; }
-.td-list::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 6px; }
-.td-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface-2);
-  font-size: 0.84rem; color: var(--text);
-}
-.td-item input[type="checkbox"] { accent-color: var(--accent); flex-shrink: 0; width: 15px; height: 15px; cursor: pointer; }
-.td-item span { flex: 1; min-width: 0; word-break: break-word; }
-.td-item.done span { text-decoration: line-through; color: var(--text-faint); }
-.td-del {
-  margin-left: auto; background: transparent !important; border: 0 !important;
-  padding: 2px 6px !important; color: var(--text-faint) !important; font-size: 0.8rem !important;
-}
-.td-del:hover { color: #ff6b6b !important; }
-.td-foot {
-  display: flex; justify-content: space-between; gap: 10px;
-  font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint);
-  margin-top: 12px;
-}
-.td-count { color: var(--accent); }
-.td-note { text-align: right; }
-
-/* =====================================================
-   CALCULATOR
-   ===================================================== */
-.calc-display {
-  font-family: var(--font-mono); font-size: 1.55rem;
-  text-align: right; color: var(--text-bright);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px; padding: 12px 14px;
-  margin-bottom: 10px; min-height: 3.2rem;
-  white-space: nowrap; overflow-x: auto;
-}
-.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.calc-grid button { padding: 12px 0; }
-.calc-grid button[data-c="op"] { color: var(--text-bright); }
-.calc-grid button[data-c="cls"] { color: #ff6b6b; }
-.calc-grid button[data-c="eq"] {
-  background: var(--accent) !important; border-color: var(--accent) !important;
-  color: var(--accent-ink) !important; font-weight: 600;
-}
-.calc-grid button.calc-wide { grid-column: span 2; }
-
-/* =====================================================
-   PASSWORD GENERATOR
-   ===================================================== */
-.pg-out-wrap { display: flex; gap: 8px; }
-.pg-out {
-  flex: 1; min-width: 0;
-  font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-bright);
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: 6px; padding: 10px 12px; outline: none;
-}
-.pg-copy { flex-shrink: 0; }
-.pg-copy:hover { color: var(--accent); border-color: var(--accent); }
-.pg-copy.copied { color: var(--accent); border-color: var(--accent); }
-
-.pg-row {
-  display: flex; flex-direction: column; gap: 6px;
-  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);
-  margin-top: 14px;
-}
-.pg-row .pg-len-val { color: var(--accent); }
-.pg-len { accent-color: var(--accent); width: 100%; cursor: pointer; }
-
-.pg-checks {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim);
-  margin-top: 14px;
-}
-.pg-checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.pg-checks input { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
-
-.pg-strength {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint);
-  margin-top: 14px;
-}
-.pg-strength-bar {
-  flex: 1; height: 4px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 999px; overflow: hidden;
-}
-.pg-strength-bar i {
-  display: block; height: 100%; width: 100%;
-  background: var(--accent);
-  transform: scaleX(0); transform-origin: left center;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-.pg-strength-bar.weak i { opacity: 0.55; }
-.pg-strength-bar.medium i { opacity: 0.8; }
-.pg-strength-bar.strong i { opacity: 1; }
-
-.pg-actions { margin-top: 14px; }
-.pg-gen {
-  width: 100%; background: var(--accent) !important;
-  border-color: var(--accent) !important; color: var(--accent-ink) !important;
-  font-weight: 600;
-}
-.pg-gen:hover { box-shadow: 0 6px 20px var(--accent-glow); }
-
-/* =====================================================
-   DICE ROLLER
-   ===================================================== */
-.dc-dice { display: flex; justify-content: center; gap: 24px; padding: 4px 0 8px; }
-.dc-die {
-  font-size: 3.4rem; line-height: 1; color: var(--text-bright);
-  transition: transform 0.1s;
-}
-.dc-die.rolling { animation: diceShake 0.4s ease; }
-@keyframes diceShake {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(-12deg) translateY(-4px); }
-  50% { transform: rotate(12deg); }
-  75% { transform: rotate(-8deg); }
-  100% { transform: rotate(0deg); }
-}
-.dc-total {
-  text-align: center; font-family: var(--font-mono); font-size: 0.78rem;
-  color: var(--text-dim); margin-bottom: 12px;
-}
-.dc-actions { display: flex; justify-content: center; gap: 8px; }
-.dc-roll { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-ink) !important; font-weight: 600; }
-.dc-roll:hover { box-shadow: 0 6px 20px var(--accent-glow); }
-.dc-history {
-  display: flex; flex-direction: column; gap: 4px;
-  margin-top: 14px; padding-top: 10px;
-  border-top: 1px dashed var(--border);
-  max-height: 120px; overflow-y: auto;
-}
-.dc-history li { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); }
-
-/* =====================================================
-   WORD COUNTER
-   ===================================================== */
-.wc-input {
-  width: 100%;
-  font-family: var(--font-mono); font-size: 0.85rem; color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px; padding: 12px;
-  resize: vertical; outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.wc-input::placeholder { color: var(--text-faint); }
-.wc-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-.wc-stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-  margin-top: 12px;
-}
-.wc-stat {
-  display: flex; flex-direction: column; gap: 2px; align-items: center;
-  text-align: center;
-  padding: 10px 6px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-faint);
-}
-.wc-num { font-size: 1.25rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
-
-/* =====================================================
-   MD5 CRACKER
-   ===================================================== */
-.md5-form { display: flex; gap: 8px; }
-.md5-in {
-  flex: 1; min-width: 0;
-  font-family: var(--font-mono); font-size: 0.8rem; color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px; padding: 8px 12px;
-  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
-}
-.md5-in::placeholder { color: var(--text-faint); }
-.md5-in:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-.md5-btn {
-  flex-shrink: 0;
-  background: var(--accent) !important; border-color: var(--accent) !important;
-  color: var(--accent-ink) !important; font-weight: 600;
-}
-.md5-btn:hover { box-shadow: 0 6px 20px var(--accent-glow); }
-.md5-btn:disabled { opacity: 0.6; cursor: progress; box-shadow: none; }
-
-.md5-result {
-  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-  margin-top: 12px; padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface-2);
-}
-.md5-label {
-  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-faint);
-}
-.md5-out {
-  font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-dim);
-  word-break: break-all;
-}
-.md5-out.found { color: var(--accent); font-weight: 700; }
-
-.md5-foot {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-  font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-faint);
-}
-.md5-status { min-width: 0; }
-.md5-try {
-  flex-shrink: 0;
-  background: transparent !important; border: 0 !important;
-  padding: 0 !important;
-  font-family: var(--font-mono) !important; font-size: 0.68rem !important;
-  color: var(--accent) !important;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-}
-
-.md5-list {
-  margin-top: 12px; padding-top: 10px;
-  border-top: 1px dashed var(--border);
-}
-.md5-list > summary {
-  display: flex; align-items: center; gap: 8px;
-  list-style: none; cursor: pointer; user-select: none;
-  font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim);
-}
-.md5-list > summary::-webkit-details-marker { display: none; }
-.md5-list > summary > span:first-child::before {
-  content: "+"; margin-right: 6px; color: var(--accent);
-}
-.md5-list[open] > summary > span:first-child::before { content: "−"; }
-.md5-list-count { margin-left: auto; color: var(--text-faint); }
-
-.md5-list-body { margin-top: 10px; }
-.md5-words {
-  width: 100%; min-height: 84px;
-  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px; padding: 10px 12px;
-  outline: none; resize: vertical;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.md5-words::placeholder { color: var(--text-faint); }
-.md5-words:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-
-.md5-list-foot {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  flex-wrap: wrap; margin-top: 8px;
-  font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-faint);
-}
-.md5-file-label {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 10px;
-  border: 1px solid var(--border); border-radius: 6px;
-  background: var(--surface-2); color: var(--text-dim);
-  cursor: pointer; transition: color 0.2s, border-color 0.2s;
-}
-.md5-file-label:hover { border-color: var(--accent); color: var(--accent); }
-.md5-file-label i { color: var(--accent); }
-.md5-file { display: none; }
-
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
-@media (max-width: 560px) {
-  .wc-stats { grid-template-columns: repeat(2, 1fr); }
-  .pg-checks { grid-template-columns: 1fr; }
-  .mp-body { padding: 16px; }
-  .demo { padding: 12px; }
-  .pt-time { font-size: 2.1rem; }
-}
-    </style>
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sanskar Man Pradhan — Portfolio" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Mini Projects — Sanskar Man Pradhan" />
-    <meta
-      property="og:description"
-      content="Small experiments — pomodoro timer, to-do list, calculator, password generator, MD5 cracker, dice roller, and word counter."
-    />
-    <meta property="og:url" content="https://www.sanskarmanpradhan.com.np/mini-projects.html" />
-    <meta property="og:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=3" />
-    <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1260" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mini Projects — Sanskar Man Pradhan" />
-    <meta
-      name="twitter:description"
-      content="Small experiments by Sanskar Man Pradhan, hand-built with vanilla JavaScript."
-    />
-    <meta name="twitter:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=3" />
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": "https://www.sanskarmanpradhan.com.np/mini-projects.html#webpage",
-      "url": "https://www.sanskarmanpradhan.com.np/mini-projects.html",
-      "name": "Mini Projects — Sanskar Man Pradhan",
-      "description": "Small experiments by Sanskar Man Pradhan — pomodoro timer, to-do list, calculator, password generator, MD5 cracker, dice roller, and word counter.",
-      "inLanguage": "en",
-      "isPartOf": { "@id": "https://www.sanskarmanpradhan.com.np/#website" },
-      "about": { "@id": "https://www.sanskarmanpradhan.com.np/#person" },
-      "breadcrumb": { "@id": "https://www.sanskarmanpradhan.com.np/mini-projects.html#breadcrumb" }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "@id": "https://www.sanskarmanpradhan.com.np/mini-projects.html#breadcrumb",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sanskarmanpradhan.com.np/" },
-        { "@type": "ListItem", "position": 2, "name": "Mini Projects", "item": "https://www.sanskarmanpradhan.com.np/mini-projects.html" }
-      ]
-    }
-    </script>
-
-    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/home-editorial.min.css?v=53" />
-    <link rel="stylesheet" href="css/site-editorial.min.css?v=8" />
-    <noscript>
-      <style>
-        @media (max-width: 900px) {
-          .navbar { flex-wrap: wrap; }
-          .nav-links { display: flex !important; flex-wrap: wrap; gap: 0 4px; padding: 8px 0 12px; border-top: 1px solid var(--rule); }
-          .hamburger { display: none !important; }
-        }
-      </style>
-    </noscript>
+    <meta name="theme-color" content="#f7f7f4" />
+    <script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name="theme-color"]').setAttribute('content','#111111');}}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/home-editorial.min.css?v=20260520b" />
+    <link rel="stylesheet" href="/css/site-editorial.min.css?v=20260520b" />
   </head>
   <body>
-<svg id="icon-sprite" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="i-brands-facebook-f" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></symbol><symbol id="i-brands-github" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol><symbol id="i-brands-instagram" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol><symbol id="i-brands-linkedin-in" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></symbol><symbol id="i-solid-arrow-left" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol><symbol id="i-solid-arrow-up" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-solid-check" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol><symbol id="i-solid-copy" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M208 0L332.1 0c12.7 0 24.9 5.1 33.9 14.1l67.9 67.9c9 9 14.1 21.2 14.1 33.9L448 336c0 26.5-21.5 48-48 48l-192 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48zM48 128l80 0 0 64-64 0 0 256 192 0 0-32 64 0 0 48c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 176c0-26.5 21.5-48 48-48z"/></symbol><symbol id="i-solid-file-arrow-up" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM216 408c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-102.1-31 31c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l72-72c9.4-9.4 24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-31-31L216 408z"/></symbol><symbol id="i-solid-moon" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol><symbol id="i-solid-paper-plane" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M498.1 5.6c10.1 7 15.4 19.1 13.5 31.2l-64 416c-1.5 9.7-7.4 18.2-16 23s-18.9 5.4-28 1.6L284 427.7l-68.5 74.1c-8.9 9.7-22.9 12.9-35.2 8.1S160 493.2 160 480l0-83.6c0-4 1.5-7.8 4.2-10.8L331.8 202.8c5.8-6.3 5.6-16-.4-22s-15.7-6.4-22-.7L106 360.8 17.7 316.6C7.1 311.3 .3 300.7 0 288.9s5.9-22.8 16.1-28.7l448-256c10.7-6.1 23.9-5.5 34 1.4z"/></symbol><symbol id="i-solid-pause" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M48 64C21.5 64 0 85.5 0 112L0 400c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48L48 64zm192 0c-26.5 0-48 21.5-48 48l0 288c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48l-32 0z"/></symbol><symbol id="i-solid-play" viewBox="0 0 384 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol><symbol id="i-solid-repeat" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M0 224c0 17.7 14.3 32 32 32s32-14.3 32-32c0-53 43-96 96-96l160 0 0 32c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l64-64c12.5-12.5 12.5-32.8 0-45.3l-64-64c-9.2-9.2-22.9-11.9-34.9-6.9S320 19.1 320 32l0 32L160 64C71.6 64 0 135.6 0 224zm512 64c0-17.7-14.3-32-32-32s-32 14.3-32 32c0 53-43 96-96 96l-160 0 0-32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9l-64 64c-12.5 12.5-12.5 32.8 0 45.3l64 64c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6l0-32 160 0c88.4 0 160-71.6 160-160z"/></symbol><symbol id="i-solid-shuffle" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M403.8 34.4c12-5 25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-10.1 0-19.6 4.7-25.6 12.8L284 229.3 244 176l31.2-41.6C293.3 110.2 321.8 96 352 96l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6zM164 282.7L204 336l-31.2 41.6C154.7 401.8 126.2 416 96 416l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c10.1 0 19.6-4.7 25.6-12.8L164 282.7zm274.6 188c-9.2 9.2-22.9 11.9-34.9 6.9s-19.8-16.6-19.8-29.6l0-32-32 0c-30.2 0-58.7-14.2-76.8-38.4L121.6 172.8c-6-8.1-15.5-12.8-25.6-12.8l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l64 0c30.2 0 58.7 14.2 76.8 38.4L326.4 339.2c6 8.1 15.5 12.8 25.6 12.8l32 0 0-32c0-12.9 7.8-24.6 19.8-29.6s25.7-2.2 34.9 6.9l64 64c6 6 9.4 14.1 9.4 22.6s-3.4 16.6-9.4 22.6l-64 64z"/></symbol><symbol id="i-solid-spinner" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M304 48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 416a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM48 304a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm464-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zM142.9 437A48 48 0 1 0 75 369.1 48 48 0 1 0 142.9 437zm0-294.2A48 48 0 1 0 75 75a48 48 0 1 0 67.9 67.9zM369.1 437A48 48 0 1 0 437 369.1 48 48 0 1 0 369.1 437z"/></symbol><symbol id="i-solid-sun" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-solid-volume-high" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"/></symbol><symbol id="i-solid-volume-low" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM412.6 181.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5z"/></symbol><symbol id="i-solid-volume-xmark" viewBox="0 0 576 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M301.1 34.8C312.6 40 320 51.4 320 64l0 384c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352 64 352c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l67.8 0L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3zM425 167l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z"/></symbol></svg>
-    <div class="bg-layer bg-grid" aria-hidden="true"></div>
-    <div class="bg-layer bg-dots-base" aria-hidden="true"></div>
-    <div class="bg-layer bg-dots-torch" aria-hidden="true"></div>
-    <div class="bg-layer bg-vignette" aria-hidden="true"></div>
-
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <header id="site-header" role="banner">
-      <nav class="navbar container" aria-label="Primary navigation">
-        <a href="index.html#home" class="brand" aria-label="Homepage"><span class="brand-mark">SMP</span><span class="brand-name">Sanskar Man Pradhan</span></a>
-        <button id="theme-toggle" class="nav-btn" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle colour theme">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-moon"></use></svg>
-        </button>
-<button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-
-        <ul class="nav-links" id="nav-links">
-          <li><a href="index.html#home">Home</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="index.html#experience">Experience</a></li>
-          <li><a href="index.html#study">Study</a></li>
-          <li><a href="index.html#skills">Skills</a></li>
-          <li><a href="index.html#projects">Projects</a></li>
-          <li><a href="index.html#faq">FAQ</a></li>
-          <li><a href="blog/index.html">Journal</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
-        </ul>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header" id="site-header">
+      <nav class="nav container" aria-label="Primary">
+        <a class="brand" href="/" aria-label="Home"><span class="brand-dot" aria-hidden="true"></span><span class="brand-name">Sanskar</span></a>
+        <button class="menu-toggle" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+        <div class="nav-drawer" id="nav-links">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="/#work">Work</a></li>
+            <li><a class="nav-link" href="/#about">About</a></li>
+            <li><a class="nav-link" href="/#services">Services</a></li>
+            <li><a class="nav-link" href="/blog/index.html">Journal</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle theme"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg></button>
+            <a class="nav-cta" href="/#contact">Let's talk</a>
+          </div>
+        </div>
       </nav>
     </header>
 
-    <main id="main" class="section container">
-      <div class="section-head" data-reveal>
-        <span class="section-id">mp</span>
-        <div>
-          <h1 id="mini-heading">Mini Projects</h1>
-          <p class="section-path">Experiments in vanilla JavaScript</p>
+    <main id="main" class="page-main">
+      <div class="container">
+        <div class="mp-hero" data-reveal>
+          <p class="eyebrow page-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Playground</p>
+          <h1 class="page-title">Mini projects.</h1>
+          <p class="page-lead">Small experiments built for practice, curiosity, and fun.</p>
         </div>
-      </div>
-
-      <p class="blog-intro" data-reveal>
-        Small, self-contained experiments I build to practise JavaScript and
-        design — no frameworks, just vanilla code. Tinker with each one below.
-      </p>
-
-      <h2 class="sr-only">Available projects</h2>
-
-      <div class="mp-grid">
+<div class="mp-grid">
 
         <!-- ============ POMODORO ============ -->
         <article class="mp-card" id="pomodoro" data-reveal data-reveal-delay="0">
@@ -576,7 +74,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             </div>
             <p class="mp-desc">A focused work timer with short and long break modes, built on a drift-free countdown.</p>
             <div class="mp-tags"><span class="tag">timer</span><span class="tag">js</span></div>
-            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</a>
+            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
@@ -590,15 +88,15 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             </div>
             <div class="demo" data-demo="todo">
               <form class="td-form">
-                <input class="td-input" type="text" autocomplete="off" placeholder="add a task…" aria-label="New task" />
+                <input class="td-input" type="text" autocomplete="off" placeholder="add a taskâ€¦" aria-label="New task" />
                 <button type="submit" class="td-add">add</button>
               </form>
               <ul class="td-list"></ul>
               <div class="td-foot"><span class="td-count">0 open</span><span class="td-note">saved locally</span></div>
             </div>
-            <p class="mp-desc">Add, complete, and delete tasks — persisted with localStorage so it survives a refresh.</p>
+            <p class="mp-desc">Add, complete, and delete tasks â€” persisted with localStorage so it survives a refresh.</p>
             <div class="mp-tags"><span class="tag">storage</span><span class="tag">js</span></div>
-            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</a>
+            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
@@ -616,15 +114,15 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
                 <button type="button" data-k="C" data-c="cls">C</button>
                 <button type="button" data-k="("> (</button>
                 <button type="button" data-k=")"> )</button>
-                <button type="button" data-k="/" data-c="op">÷</button>
+                <button type="button" data-k="/" data-c="op">Ã·</button>
                 <button type="button" data-k="7">7</button>
                 <button type="button" data-k="8">8</button>
                 <button type="button" data-k="9">9</button>
-                <button type="button" data-k="*" data-c="op">×</button>
+                <button type="button" data-k="*" data-c="op">Ã—</button>
                 <button type="button" data-k="4">4</button>
                 <button type="button" data-k="5">5</button>
                 <button type="button" data-k="6">6</button>
-                <button type="button" data-k="-" data-c="op">−</button>
+                <button type="button" data-k="-" data-c="op">âˆ’</button>
                 <button type="button" data-k="1">1</button>
                 <button type="button" data-k="2">2</button>
                 <button type="button" data-k="3">3</button>
@@ -634,9 +132,9 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
                 <button type="button" data-k="=" data-c="eq">=</button>
               </div>
             </div>
-            <p class="mp-desc">A small four-function calculator with a hand-written expression parser — no eval.</p>
+            <p class="mp-desc">A small four-function calculator with a hand-written expression parser â€” no eval.</p>
             <div class="mp-tags"><span class="tag">math</span><span class="tag">parser</span></div>
-            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</a>
+            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
@@ -651,16 +149,16 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             <div class="demo" data-demo="password">
               <div class="pg-out-wrap">
                 <input class="pg-out" type="text" readonly autocomplete="off" aria-label="Generated password" />
-                <button type="button" class="pg-copy" aria-label="Copy password"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-copy"></use></svg></button>
+                <button type="button" class="pg-copy" aria-label="Copy password">Copy</button>
               </div>
               <div class="pg-row">
                 <label for="pg-len">length: <span class="pg-len-val">16</span></label>
                 <input class="pg-len" id="pg-len" type="range" min="8" max="32" value="16" />
               </div>
               <div class="pg-checks">
-                <label><input type="checkbox" data-set="upper" checked /> A–Z</label>
-                <label><input type="checkbox" data-set="lower" checked /> a–z</label>
-                <label><input type="checkbox" data-set="numbers" checked /> 0–9</label>
+                <label><input type="checkbox" data-set="upper" checked /> Aâ€“Z</label>
+                <label><input type="checkbox" data-set="lower" checked /> aâ€“z</label>
+                <label><input type="checkbox" data-set="numbers" checked /> 0â€“9</label>
                 <label><input type="checkbox" data-set="symbols" /> !@#</label>
               </div>
               <div class="pg-strength"><span class="pg-strength-label">strength</span><span class="pg-strength-bar"><i></i></span><span class="pg-strength-txt">medium</span></div>
@@ -670,7 +168,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             </div>
             <p class="mp-desc">Random secure passwords with selectable character sets and a live strength meter.</p>
             <div class="mp-tags"><span class="tag">crypto</span><span class="tag">js</span></div>
-            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</a>
+            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
@@ -684,34 +182,34 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             </div>
             <div class="demo" data-demo="md5">
               <form class="md5-form">
-                <input class="md5-in" type="text" autocomplete="off" spellcheck="false" placeholder="paste a 32-char md5 hash…" aria-label="MD5 hash" />
+                <input class="md5-in" type="text" autocomplete="off" spellcheck="false" placeholder="paste a 32-char md5 hashâ€¦" aria-label="MD5 hash" />
                 <button type="submit" class="md5-btn">crack</button>
               </form>
               <div class="md5-result" aria-live="polite">
                 <span class="md5-label">plaintext</span>
-                <span class="md5-out">—</span>
+                <span class="md5-out">â€”</span>
               </div>
               <div class="md5-foot">
-                <span class="md5-status">ready · dictionary + numeric PINs</span>
+                <span class="md5-status">ready Â· dictionary + numeric PINs</span>
                 <button type="button" class="md5-try">try sample</button>
               </div>
               <details class="md5-list">
                 <summary><span>custom wordlist</span><span class="md5-list-count">0 words</span></summary>
                 <div class="md5-list-body">
-                  <textarea class="md5-words" rows="4" spellcheck="false" autocomplete="off" placeholder="paste candidates, one per line…" aria-label="Custom wordlist"></textarea>
+                  <textarea class="md5-words" rows="4" spellcheck="false" autocomplete="off" placeholder="paste candidates, one per lineâ€¦" aria-label="Custom wordlist"></textarea>
                   <div class="md5-list-foot">
                     <label class="md5-file-label">
-                      <svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-file-arrow-up"></use></svg> load .txt
+                      Load .txt
                       <input class="md5-file" type="file" accept=".txt,text/plain" />
                     </label>
-                    <span class="md5-list-hint">max 5 MB · 500k words</span>
+                    <span class="md5-list-hint">max 5 MB Â· 500k words</span>
                   </div>
                 </div>
               </details>
             </div>
-            <p class="mp-desc">Recover weak MD5 passwords with a built-in dictionary, your own wordlist, and numeric brute force — everything runs client-side.</p>
+            <p class="mp-desc">Recover weak MD5 passwords with a built-in dictionary, your own wordlist, and numeric brute force â€” everything runs client-side.</p>
             <div class="mp-tags"><span class="tag">hashing</span><span class="tag">js</span></div>
-            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</a>
+            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
@@ -725,8 +223,8 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             </div>
             <div class="demo" data-demo="dice">
               <div class="dc-dice">
-                <span class="dc-die" aria-label="Die 1">⚀</span>
-                <span class="dc-die" aria-label="Die 2">⚀</span>
+                <span class="dc-die" aria-label="Die 1">âš€</span>
+                <span class="dc-die" aria-label="Die 2">âš€</span>
               </div>
               <div class="dc-total">total: 2</div>
               <div class="dc-actions">
@@ -737,7 +235,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
             </div>
             <p class="mp-desc">Roll two dice with a quick shake animation and a history of recent rolls.</p>
             <div class="mp-tags"><span class="tag">random</span><span class="tag">js</span></div>
-            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</a>
+            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
@@ -750,7 +248,7 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
               <span class="mp-lang">js</span>
             </div>
             <div class="demo" data-demo="counter">
-              <textarea class="wc-input" rows="4" autocomplete="off" placeholder="Paste or type your text here…" aria-label="Text to analyze"></textarea>
+              <textarea class="wc-input" rows="4" autocomplete="off" placeholder="Paste or type your text hereâ€¦" aria-label="Text to analyze"></textarea>
               <div class="wc-stats">
                 <div class="wc-stat"><span class="wc-num" data-kind="words">0</span><span>words</span></div>
                 <div class="wc-stat"><span class="wc-num" data-kind="chars">0</span><span>chars</span></div>
@@ -758,46 +256,28 @@ main{position:relative;z-index:1}.section{position:relative;z-index:1;padding:cl
                 <div class="wc-stat"><span class="wc-num" data-kind="mins">0</span><span>min read</span></div>
               </div>
             </div>
-            <p class="mp-desc">Live word, character, sentence, and reading-time counts as you type — handy for writers.</p>
+            <p class="mp-desc">Live word, character, sentence, and reading-time counts as you type â€” handy for writers.</p>
             <div class="mp-tags"><span class="tag">writing</span><span class="tag">js</span></div>
-            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg> GitHub</a>
+            <a class="mp-src" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </article>
 
-      </div>
-
-      <div class="back-home" data-reveal>
-        <a class="btn ghost" href="index.html"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-left"></use></svg> back to home</a>
+      </div><p class="mp-foot"><a class="back-link" href="/#work"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to home</a></p>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true">SMP</span>
-          <span>Sanskar Man Pradhan</span>
-        </div>
-        <nav class="footer-social" aria-label="Social media">
-          <a href="https://www.facebook.com/sanskar.pradhan.5/" target="_blank" rel="me noopener noreferrer" aria-label="Facebook profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-facebook-f"></use></svg></a>
-          <a href="https://github.com/Sanskarpra07" target="_blank" rel="me noopener noreferrer" aria-label="GitHub profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-github"></use></svg></a>
-          <a href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="me noopener noreferrer" aria-label="Instagram profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-instagram"></use></svg></a>
-          <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-brands-linkedin-in"></use></svg></a>
-        </nav>
-        <div class="footer-meta">
-          <span>© <span id="year">2026</span></span>
-          <span class="separator">/</span>
-          <span>content &amp; static web design · self-hosted</span>
+        <div class="footer-left"><span class="footer-brand">Sanskar Man Pradhan</span><span class="footer-copy">&copy; <span id="year">2026</span></span></div>
+        <div class="footer-right">
+          <a href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:pradhansanskar86@gmail.com">Email</a>
         </div>
       </div>
     </footer>
-
-    <button id="back-to-top" class="back-top" aria-label="Back to top"><svg class="icon"  aria-hidden="true" focusable="false"><use href="#i-solid-arrow-up"></use></svg></button>
-
-    <script src="js/main.min.js?v=40" defer></script>
-    <script src="js/mini-projects.min.js?v=8" defer></script>
-    <script src="js/analytics.min.js?v=1" defer></script>
-
-    <script data-goatcounter="https://sanskar.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+    <script src="/js/analytics.min.js?v=20260511" defer></script>
+    <script src="/js/main.min.js?v=20260520b" defer></script>
+    <script src="/js/mini-projects.js?v=20260512" defer></script>
   </body>
 </html>
