@@ -154,13 +154,31 @@
   let justEvaluated = false;
 
   const parse = (() => {
-    const tokenize = s => s.match(/\d+(?:\.\d+)?|[()+\-*/]/g) || [];
+    const tokenize = s => {
+      const tokens = [];
+      const pattern = /\d+(?:\.\d*)?|\.\d+|[()+\-*/]/g;
+      let match;
+      let end = 0;
+      while ((match = pattern.exec(s))) {
+        if (match.index !== end) throw new Error('parse');
+        tokens.push(match[0]);
+        end = pattern.lastIndex;
+      }
+      if (end !== s.length) throw new Error('parse');
+      return tokens;
+    };
     let toks, pos;
     const peek = () => toks[pos];
     const eat = () => toks[pos++];
     const num = () => {
       const t = peek();
-      if (t === '(') { eat(); const v = exprFn(); if (peek() === ')') eat(); return v; }
+      if (t === '(') {
+        eat();
+        const value = exprFn();
+        if (peek() !== ')') throw new Error('parse');
+        eat();
+        return value;
+      }
       if (t === '-') { eat(); return -num(); }
       if (t === '+') { eat(); return num(); }
       if (t === undefined) throw new Error('incomplete');
