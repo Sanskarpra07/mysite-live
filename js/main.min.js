@@ -79,7 +79,7 @@ const motionValue = (name, fallback) => {
 const applyTheme = (theme) => {
   root.setAttribute('data-theme', theme);
   if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#111111' : '#f7f7f4');
-  if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+  if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
   if (themeIcon) {
     const use = themeIcon.querySelector('use');
     if (use) {
