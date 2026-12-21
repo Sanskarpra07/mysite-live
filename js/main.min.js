@@ -78,7 +78,7 @@ const motionValue = (name, fallback) => {
 
 const applyTheme = (theme) => {
   root.setAttribute('data-theme', theme);
-  if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#171613' : '#f7f4ed');
+  if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#111111' : '#f7f7f4');
   if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
   if (themeIcon) {
     const use = themeIcon.querySelector('use');
@@ -678,7 +678,7 @@ if (form) {
     const trap = form.querySelector('input[name="_gotcha"]');
     const trap2 = form.querySelector('input[name="website"]');
     if ((trap && trap.value) || (trap2 && trap2.value)) {
-      showSuccess('âœ“ message sent! thank you.');
+      showSuccess('Message sent! Thank you.');
       return;
     }
 
@@ -702,7 +702,8 @@ if (form) {
     const btn = form.querySelector('button[type="submit"]');
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<svg class="icon icon-spin" aria-hidden="true" focusable="false"><use href="#i-solid-spinner"></use></svg> sending...';
+      btn.dataset.originalHtml = btn.innerHTML;
+      btn.innerHTML = '<span>Sending...</span>';
     }
 
     const formData = new FormData(form);
@@ -713,7 +714,7 @@ if (form) {
     })
       .then(response => {
         if (response.ok) {
-          showSuccess('âœ“ message sent! thank you, ' + name + '.');
+          showSuccess('Message sent! Thank you, ' + name + '.');
           form.reset();
         } else {
           return response.json().then(data => {
@@ -728,7 +729,7 @@ if (form) {
       .finally(() => {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-solid-paper-plane"></use></svg> send message';
+          btn.innerHTML = btn.dataset.originalHtml || '<span>Send message</span>';
         }
       });
   });
@@ -1041,7 +1042,7 @@ const musicTracks = Array.isArray(window.MUSIC_TRACKS) ? window.MUSIC_TRACKS : [
     durationEl.textContent = dur ? fmt(dur) : '--:--';
     if (dur) setRowDuration(i, dur);
     list.querySelectorAll('.music-row').forEach((row, idx) => row.classList.toggle('active', idx === i));
-    if (autoplay) audio.play().catch(() => setStatus('// play blocked â€” click play to start'));
+    if (autoplay) audio.play().catch(() => setStatus('// play blocked - click play to start'));
     try { localStorage.setItem('music-track', String(i)); } catch (e) {}
   };
 
