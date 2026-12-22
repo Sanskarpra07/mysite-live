@@ -20,7 +20,7 @@
       try {
         if (localStorage.getItem('theme') === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111110');
         }
       } catch (e) {}
     </script>
@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" href="assets/sanskar-man-pradhan-hero-912.webp" as="image" type="image/webp" fetchpriority="high" />
-    <link rel="stylesheet" href="css/home-editorial.min.css?v=20260520b" />
-    <link rel="stylesheet" href="css/site-editorial.min.css?v=20260520b" />
+    <link rel="stylesheet" href="css/home-editorial.min.css?v=20261221b" />
+    <link rel="stylesheet" href="css/site-editorial.min.css?v=20261221b" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sanskar Man Pradhan" />
     <meta property="og:title" content="Sanskar Man Pradhan — Content, Web & Digital Presence" />
@@ -116,10 +116,12 @@
             </div>
           </div>
         </div>
-        <a class="scroll-hint" href="#work" aria-label="Scroll to work">
-          <span>Scroll</span>
-          <span class="scroll-hint-line" aria-hidden="true"></span>
-        </a>
+        <div class="container hero-scroll-bar">
+          <a class="scroll-hint" href="#work" aria-label="Scroll to selected work">
+            <span class="scroll-hint-line" aria-hidden="true"></span>
+            <span>Scroll to explore</span>
+          </a>
+        </div>
       </section>
 
       <div class="marquee" aria-hidden="true">
@@ -153,8 +155,22 @@
             <article class="work-card" data-reveal>
               <a class="work-card-media" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer" aria-label="View Portfolio Website">
                 <div class="work-visual work-visual-portfolio">
-                  <span class="work-visual-label">Portfolio</span>
-                  <span class="work-visual-type">Personal / Web</span>
+                  <div class="work-visual-head">
+                    <span class="work-visual-label">Portfolio</span>
+                    <span class="work-visual-type">Personal / Web</span>
+                  </div>
+                  <div class="mock-browser" aria-hidden="true">
+                    <div class="mock-dots"><i></i><i></i><i></i></div>
+                    <div class="mock-portfolio-grid">
+                      <div>
+                        <div class="mock-kicker"></div>
+                        <div class="mock-title">Digital work<br />with clarity.</div>
+                        <div class="mock-line"></div>
+                        <div class="mock-line short"></div>
+                      </div>
+                      <img class="mock-thumb" src="assets/sanskar-man-pradhan-180.webp" alt="" width="180" height="180" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
                 </div>
               </a>
               <div class="work-card-body">
@@ -166,7 +182,7 @@
                 <p class="work-desc">A personal site designed to present my work, writing, and identity with a calm, deliberate feel.</p>
                 <div class="work-footer">
                   <div class="work-tags"><span>Design</span><span>Frontend</span></div>
-                  <a class="work-arrow" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer" aria-label="Open project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                  <a class="work-arrow" href="https://www.sanskarmanpradhan.com.np/" target="_blank" rel="noopener noreferrer" aria-label="Open Portfolio Website"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
                 </div>
               </div>
             </article>
@@ -174,8 +190,12 @@
             <article class="work-card" data-reveal>
               <a class="work-card-media" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer" aria-label="View MegaFoot Shoe Store">
                 <div class="work-visual work-visual-shoe">
-                  <span class="work-visual-label">MegaFoot</span>
-                  <span class="work-visual-type">E‑commerce</span>
+                  <div class="work-visual-head">
+                    <span class="work-visual-label">MegaFoot</span>
+                    <span class="work-visual-type">E&#8209;commerce</span>
+                  </div>
+                  <span class="mock-shoe-price" aria-hidden="true">Storefront demo &rarr;</span>
+                  <img class="mock-shoe-img" src="shoe-store/assets/img/nike_air_force_1.jpg" alt="" width="600" height="480" loading="lazy" decoding="async" />
                 </div>
               </a>
               <div class="work-card-body">
@@ -187,7 +207,7 @@
                 <p class="work-desc">A concept shoe store with a clean shopping flow, product focus, and responsive storefront UI.</p>
                 <div class="work-footer">
                   <div class="work-tags"><span>UI</span><span>JavaScript</span></div>
-                  <a class="work-arrow" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer" aria-label="Open project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                  <a class="work-arrow" href="https://www.sanskarmanpradhan.com.np/shoe-store/" target="_blank" rel="noopener noreferrer" aria-label="Open MegaFoot Store"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
                 </div>
               </div>
             </article>
@@ -195,8 +215,24 @@
             <article class="work-card" data-reveal>
               <a class="work-card-media" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer" aria-label="View Medical IMS">
                 <div class="work-visual work-visual-medical">
-                  <span class="work-visual-label">MediCore</span>
-                  <span class="work-visual-type">System</span>
+                  <div class="work-visual-head">
+                    <span class="work-visual-label">MediCore</span>
+                    <span class="work-visual-type">System</span>
+                  </div>
+                  <div class="mock-dash" aria-hidden="true">
+                    <div class="mock-stat"><b>1,248</b><span>In stock</span></div>
+                    <div class="mock-stat"><b>14</b><span>Low alerts</span></div>
+                    <div class="mock-stat"><b>98%</b><span>Fulfilled</span></div>
+                    <div class="mock-bars">
+                      <i style="height:42%"></i>
+                      <i style="height:68%"></i>
+                      <i style="height:54%"></i>
+                      <i class="hi" style="height:92%"></i>
+                      <i style="height:62%"></i>
+                      <i style="height:78%"></i>
+                      <i class="hi" style="height:86%"></i>
+                    </div>
+                  </div>
                 </div>
               </a>
               <div class="work-card-body">
@@ -208,16 +244,22 @@
                 <p class="work-desc">An inventory management system for medical supplies — built to make tracking and operations simpler.</p>
                 <div class="work-footer">
                   <div class="work-tags"><span>PHP</span><span>MySQL</span></div>
-                  <a class="work-arrow" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer" aria-label="Open project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                  <a class="work-arrow" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer" aria-label="Open Medical IMS on GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
                 </div>
               </div>
             </article>
 
             <article class="work-card" data-reveal>
-              <a class="work-card-media" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="View Daura & Co.">
+              <a class="work-card-media" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="View Daura &amp; Co.">
                 <div class="work-visual work-visual-daura">
-                  <span class="work-visual-label">Daura &amp; Co.</span>
-                  <span class="work-visual-type">Brand site</span>
+                  <div class="work-visual-head">
+                    <span class="work-visual-label">Daura &amp; Co.</span>
+                    <span class="work-visual-type">Brand site</span>
+                  </div>
+                  <div class="mock-lookbook" aria-hidden="true">
+                    <span class="mock-monogram">D &amp; C</span>
+                    <span class="mock-sub">Nepali Menswear &middot; Est. 2025</span>
+                  </div>
                 </div>
               </a>
               <div class="work-card-body">
@@ -229,7 +271,7 @@
                 <p class="work-desc">A refined brand presence for a Nepali menswear label, balancing tradition with a modern web feel.</p>
                 <div class="work-footer">
                   <div class="work-tags"><span>Brand</span><span>Web</span></div>
-                  <a class="work-arrow" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                  <a class="work-arrow" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Daura &amp; Co."><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
                 </div>
               </div>
             </article>
@@ -248,26 +290,32 @@
 
           <div class="services-grid">
             <article class="service-card" data-reveal>
-              <div class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+              <div class="service-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+                </div>
+                <p class="service-num">01</p>
               </div>
-              <p class="service-num">01</p>
               <h3 class="service-title">Content Writing</h3>
               <p class="service-desc">Clear, structured writing for websites and brands — shaped around message, tone, and readability.</p>
             </article>
             <article class="service-card" data-reveal>
-              <div class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>
+              <div class="service-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg>
+                </div>
+                <p class="service-num">02</p>
               </div>
-              <p class="service-num">02</p>
               <h3 class="service-title">Web Design</h3>
               <p class="service-desc">Lightweight static websites that look considered, load fast, and work beautifully on every screen.</p>
             </article>
             <article class="service-card" data-reveal>
-              <div class="service-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/></svg>
+              <div class="service-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/></svg>
+                </div>
+                <p class="service-num">03</p>
               </div>
-              <p class="service-num">03</p>
               <h3 class="service-title">Content Handling</h3>
               <p class="service-desc">Organising, updating, and maintaining content so a website stays accurate, relevant, and alive.</p>
             </article>
@@ -282,7 +330,8 @@
               <img src="assets/sanskar-man-pradhan-profile-640.webp" alt="Sanskar Man Pradhan" width="640" height="800" loading="lazy" decoding="async" />
             </div>
             <div class="about-note">
-              <span class="about-note-big">Based in<br />Lalitpur.</span>
+              <span class="about-note-big">Based in Lalitpur.</span>
+              <span class="about-note-coords">27.66&deg; N, 85.32&deg; E</span>
             </div>
           </div>
           <div class="about-content" data-reveal>
@@ -305,7 +354,7 @@
                 <span class="meta-value">Content & Web</span>
               </div>
             </div>
-            <a class="btn btn-ghost" href="assets/Sanskar-Man-Pradhan-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="btn btn-outline" href="assets/Sanskar-Man-Pradhan-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
         </div>
       </section>
@@ -317,6 +366,7 @@
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>How I work</p>
               <h2 class="section-title">A calm, clear<br />process.</h2>
             </div>
+            <p class="section-lead">Three focused stages from initial brief to launch — without unnecessary complexity or guesswork.</p>
           </div>
           <div class="process-grid">
             <div class="process-step" data-reveal>
@@ -398,9 +448,10 @@
       <div class="container footer-inner">
         <div class="footer-left">
           <span class="footer-brand">Sanskar Man Pradhan</span>
-          <span class="footer-copy">&copy; <span id="year">2026</span></span>
+          <span class="footer-copy">&copy; <span id="year">2026</span> &middot; Lalitpur, Nepal</span>
         </div>
         <div class="footer-right">
+          <a href="blog/index.html">Journal</a>
           <a href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="mailto:pradhansanskar86@gmail.com">Email</a>
@@ -413,6 +464,6 @@
     </button>
 
     <script src="js/analytics.min.js?v=20260511" defer></script>
-    <script src="js/main.min.js?v=20261221a" defer></script>
+    <script src="js/main.min.js?v=20261221b" defer></script>
   </body>
 </html>
