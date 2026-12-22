@@ -240,14 +240,24 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 const sections = document.querySelectorAll('section[id]');
 const navItems = document.querySelectorAll('.nav-links > li > a');
 
+const visibleSections = new Set();
 const navObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const id = entry.target.id;
-      navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
-    }
+    if (entry.isIntersecting) visibleSections.add(entry.target);
+    else visibleSections.delete(entry.target);
   });
-}, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  let currentId = '';
+  let bestDist = Infinity;
+  const targetY = window.innerHeight * 0.35;
+  visibleSections.forEach(sec => {
+    const r = sec.getBoundingClientRect();
+    const dist = Math.abs(r.top - targetY);
+    if (dist < bestDist) { bestDist = dist; currentId = sec.id; }
+  });
+  if (currentId) {
+    navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
+  }
+}, { rootMargin: '-18% 0px -50% 0px', threshold: 0 });
 
 sections.forEach(s => navObserver.observe(s));
 
@@ -305,9 +315,9 @@ sections.forEach(s => navObserver.observe(s));
   if (introActive) {
     document.addEventListener('smp:intro-done', playHero, { once: true });
     window.setTimeout(playHero, 3500);
-  } else {
-    playHero();
   }
+  // When no load intro is active, CSS @keyframes heroIn handles the entrance cleanly
+  // without double-animating [data-hero-anim] elements.
 
   const reveal = (el) => {
     el.classList.add('in-view');

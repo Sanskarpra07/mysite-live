@@ -5,6 +5,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -14,7 +15,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-size: 16px;
   min-height: 100svh;
   display: flex;
@@ -91,6 +92,7 @@ html[data-theme="dark"] {
 
 .container { width: min(calc(100% - 48px), var(--container)); margin-inline: auto; }
 .section { padding: clamp(72px, 8.5vw, 124px) 0; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 .section-soft {
   background: var(--bg-soft);
   border-top: 1px solid var(--line);
@@ -130,6 +132,7 @@ html[data-theme="dark"] .site-header.is-scrolled {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-height: 40px;
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: -0.025em;
@@ -495,6 +498,7 @@ html[data-theme="dark"] .hero-badge {
 .work-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -528,24 +532,29 @@ html[data-theme="dark"] .hero-badge {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   position: relative;
   z-index: 2;
+  min-width: 0;
 }
 .work-visual-label {
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
+  min-width: 0;
 }
 .work-visual-type {
   font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.09em;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid currentColor;
   opacity: 0.72;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Rich CSS project previews */
@@ -652,6 +661,7 @@ html[data-theme="dark"] .mock-dash {
   border-color: rgba(214, 230, 240, 0.14);
 }
 .mock-stat {
+  min-width: 0;
   background: rgba(22, 42, 55, 0.045);
   border: 1px solid rgba(22, 42, 55, 0.08);
   border-radius: 5px;
@@ -662,7 +672,7 @@ html[data-theme="dark"] .mock-stat {
   border-color: rgba(214, 230, 240, 0.1);
 }
 .mock-stat b { display: block; font-size: 0.92rem; line-height: 1.2; font-weight: 700; }
-.mock-stat span { font-family: var(--mono); font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.65; }
+.mock-stat span { display: block; font-family: var(--mono); font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mock-bars {
   grid-column: 1 / -1;
   display: flex;
@@ -763,6 +773,7 @@ html[data-theme="dark"] .mock-lookbook { border-color: rgba(236, 228, 216, 0.22)
 /* SERVICES */
 .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .service-card {
+  min-width: 0;
   padding: 32px 28px;
   background: var(--bg-card);
   border: 1px solid var(--line);
@@ -865,7 +876,7 @@ html[data-theme="dark"] .mock-lookbook { border-color: rgba(236, 228, 216, 0.22)
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
-.process-step { padding: 34px 30px; position: relative; transition: background .25s ease; }
+.process-step { min-width: 0; padding: 34px 30px; position: relative; transition: background .25s ease; }
 .process-step:hover { background: var(--accent-soft); }
 .process-step + .process-step { border-left: 1px solid var(--line); }
 .process-num {
@@ -929,6 +940,7 @@ a.contact-channel:hover .contact-channel-value { color: var(--accent); }
   transform: translateY(-2px);
 }
 .contact-form-wrap {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -1037,13 +1049,14 @@ a.contact-channel:hover .contact-channel-value { color: var(--accent); }
 @media (max-width: 980px) {
   .hero { min-height: auto; }
   .hero-inner { grid-template-columns: 1fr; gap: 36px; }
-  .hero-visual { max-width: 520px; width: 100%; }
-  .hero-image-wrap { aspect-ratio: 4 / 4.2; max-height: 460px; }
+  .hero-visual { width: 100%; max-width: 100%; }
+  .hero-image-wrap { aspect-ratio: 16 / 10.5; max-height: 460px; }
+  .hero-image-wrap img { object-position: center 24%; }
   .hero-scroll-bar { display: none; }
   .section-top { grid-template-columns: 1fr; gap: 14px; }
   .section-lead { justify-self: start; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-  .about-photo-wrap { max-width: 420px; }
+  .about-photo-wrap { max-width: 480px; width: 100%; }
 }
 @media (max-width: 860px) {
   .menu-toggle { display: inline-flex; }
@@ -1055,16 +1068,18 @@ a.contact-channel:hover .contact-channel-value { color: var(--accent); }
     background: var(--bg-card);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 20px;
+    padding: 16px 20px 20px;
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
+    gap: 12px;
     box-shadow: var(--shadow-md);
     display: none;
   }
   .nav-drawer.open { display: flex; }
-  .nav-links { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .nav-actions { justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line); }
+  .nav-links { flex-direction: column; align-items: stretch; gap: 2px; }
+  .nav-link { display: block; padding: 10px 0; font-size: 0.96rem; }
+  .nav-link::after { bottom: 6px; width: 28px; }
+  .nav-actions { justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); }
   .work-grid { grid-template-columns: 1fr; }
   .services-grid { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: 1fr; }
@@ -1073,19 +1088,40 @@ a.contact-channel:hover .contact-channel-value { color: var(--accent); }
   .form-row { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 560px) {
-  .container { width: min(calc(100% - 36px), var(--container)); }
+  .container { width: min(calc(100% - 32px), var(--container)); }
   .hero { padding-top: calc(var(--header-h) + 22px); padding-bottom: 36px; }
   .eyebrow { margin-bottom: 16px; }
-  .hero-title { font-size: clamp(2.4rem, 11vw, 3.4rem); margin-bottom: 16px; }
+  .hero-title { font-size: clamp(2.35rem, 11vw, 3.4rem); margin-bottom: 16px; }
   .hero-lede { margin-bottom: 24px; font-size: 0.98rem; }
   .hero-cta { gap: 12px; margin-bottom: 26px; }
-  .hero-meta { gap: 28px; padding-top: 18px; }
-  .hero-image-wrap { aspect-ratio: 4 / 3.8; max-height: 340px; }
+  .hero-meta { gap: 24px; padding-top: 18px; flex-wrap: wrap; }
+  .hero-image-wrap { aspect-ratio: 4 / 3.9; max-height: 360px; }
   .hero-image-wrap img { object-position: center 22%; }
   .about-details { grid-template-columns: 1fr; gap: 16px; }
   .contact-form-wrap { padding: 20px; }
   .btn-submit { width: 100%; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .back-to-top { right: 14px; bottom: 14px; width: 40px; height: 40px; }
+}
+@media (max-width: 420px) {
+  .container { width: min(calc(100% - 28px), var(--container)); }
+  .btn { padding: 13px 20px; font-size: 0.88rem; }
+  .work-card { padding: 10px 10px 18px; }
+  .work-visual { aspect-ratio: 4 / 3.2; padding: 14px; }
+  .work-visual-head { gap: 8px; }
+  .work-visual-type { font-size: 0.56rem; padding: 3px 6px; letter-spacing: 0.05em; }
+  .mock-browser { padding: 10px 10px 14px; margin-top: 10px; margin-bottom: -14px; }
+  .mock-portfolio-grid { gap: 10px; }
+  .mock-title { font-size: 0.86rem; }
+  .mock-shoe-img { width: 68%; right: -8px; bottom: -16px; }
+  .mock-dash { padding: 9px; gap: 5px; margin-top: 10px; margin-bottom: -14px; }
+  .mock-stat { padding: 6px 5px; }
+  .mock-stat b { font-size: 0.78rem; }
+  .mock-stat span { font-size: 0.5rem; }
+  .mock-bars { height: 40px; gap: 4px; }
+  .mock-lookbook { padding: 12px; }
+  .work-card-body { padding: 16px 6px 0; }
+  .service-card, .process-step { padding: 24px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
