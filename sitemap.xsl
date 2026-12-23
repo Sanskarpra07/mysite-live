@@ -6,7 +6,7 @@
   <xsl:output method="html" encoding="UTF-8" indent="yes" doctype-system="about:legacy-compat" />
 
   <xsl:template match="/">
-    <html lang="en" data-theme="light">
+    <html lang="en">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,8 +15,7 @@
         <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=3" />
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png?v=2" />
         <title>Sitemap — Sanskar Man Pradhan</title>
-        <script><![CDATA[try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#111110');}}catch(e){}]]></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
         <style><![CDATA[
@@ -38,21 +37,7 @@
             --header-h: 72px;
             --mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
           }
-          html[data-theme="dark"] {
-            --bg: #111110;
-            --bg-soft: #171715;
-            --bg-card: #1b1b19;
-            --text: #f2f2ee;
-            --text-muted: #aba9a2;
-            --text-faint: #84827b;
-            --line: #292926;
-            --line-strong: #3b3b36;
-            --accent: #8ec1b3;
-            --accent-ink: #111110;
-            --accent-soft: #1b2824;
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-          }
-          html {
+html {
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
@@ -81,8 +66,7 @@
             -webkit-backdrop-filter: blur(16px) saturate(140%);
             border-bottom: 1px solid var(--line);
           }
-          html[data-theme="dark"] .site-header { background: rgba(17, 17, 16, 0.84); }
-          .nav {
+.nav {
             min-height: var(--header-h);
             display: flex;
             align-items: center;
@@ -128,22 +112,7 @@
             height: 1.5px;
             background: var(--accent);
           }
-          .theme-toggle {
-            width: 40px;
-            height: 40px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            background: var(--bg-card);
-            color: var(--text-muted);
-            transition: color 0.2s ease, border-color 0.2s ease;
-          }
-          .theme-toggle:hover { color: var(--text); border-color: var(--line-strong); }
-          .theme-toggle svg { width: 18px; height: 18px; }
-
-          main { flex: 1 0 auto; padding: clamp(40px, 6vw, 76px) 0 clamp(56px, 7vw, 88px); }
+main { flex: 1 0 auto; padding: clamp(40px, 6vw, 76px) 0 clamp(56px, 7vw, 88px); }
           .eyebrow {
             display: inline-flex;
             align-items: center;
@@ -304,13 +273,7 @@
                 <a href="/blog/index.html">Journal</a>
                 <a class="active" href="/sitemap.xml">Sitemap</a>
               </nav>
-              <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle colour theme" aria-pressed="false" title="Toggle theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77" />
-                </svg>
-              </button>
-            </div>
+</div>
           </div>
         </header>
 
@@ -376,30 +339,7 @@
             </div>
           </div>
         </footer>
-
-        <script><![CDATA[
-          (function(){
-            var btn = document.getElementById('theme-toggle');
-            var root = document.documentElement;
-            var meta = document.querySelector('meta[name="theme-color"]');
-            var svg = btn ? btn.querySelector('svg') : null;
-            var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/>';
-            var moon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-            function apply(t){
-              root.setAttribute('data-theme', t);
-              if (meta) meta.setAttribute('content', t === 'dark' ? '#111110' : '#f7f7f4');
-              if (btn) btn.setAttribute('aria-pressed', String(t === 'dark'));
-              if (svg) svg.innerHTML = t === 'dark' ? moon : sun;
-            }
-            apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-            if (btn) btn.addEventListener('click', function(){
-              var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-              apply(next);
-              try { localStorage.setItem('theme', next); } catch (e) {}
-            });
-          })();
-        ]]></script>
-      </body>
+</body>
     </html>
   </xsl:template>
 </xsl:stylesheet>

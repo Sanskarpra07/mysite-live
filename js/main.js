@@ -63,11 +63,8 @@ const EDITORIAL_MOTION = {
 };
 
 // =====================================================
-//  THEME TOGGLE (data-theme on <html>)
+//  MOTION / UTILITIES
 // =====================================================
-const themeToggle = document.getElementById('theme-toggle');
-const themeIcon = themeToggle ? themeToggle.querySelector('.icon, i') : null;
-const themeMeta = document.querySelector('meta[name="theme-color"]');
 const root = document.documentElement;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const scrollBehavior = () => (prefersReducedMotion.matches ? 'auto' : 'smooth');
@@ -76,55 +73,12 @@ const motionValue = (name, fallback) => {
   return Number.isFinite(value) ? value : fallback;
 };
 
-const applyTheme = (theme) => {
-  root.setAttribute('data-theme', theme);
-  if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#111110' : '#f7f7f4');
-  if (themeToggle) {
-    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-    themeToggle.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  }
-  if (themeIcon) {
-    const use = themeIcon.querySelector('use');
-    if (use) {
-      use.setAttribute('href', '#i-solid-' + (theme === 'light' ? 'sun' : 'moon'));
-    } else {
-      const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/>';
-      const moon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-      themeIcon.setAttribute('viewBox', '0 0 24 24');
-      themeIcon.setAttribute('fill', 'none');
-      themeIcon.setAttribute('stroke', 'currentColor');
-      themeIcon.setAttribute('stroke-width', '1.8');
-      themeIcon.setAttribute('stroke-linecap', 'round');
-      themeIcon.setAttribute('stroke-linejoin', 'round');
-      themeIcon.innerHTML = theme === 'light' ? sun : moon;
-    }
-  }
-  document.dispatchEvent(new CustomEvent('smp:theme-change', { detail: { theme } }));
-};
-
 const readStoredValue = (key) => {
   try { return localStorage.getItem(key); } catch (e) { return null; }
 };
 const writeStoredValue = (key, value) => {
   try { localStorage.setItem(key, value); } catch (e) { /* storage may be unavailable */ }
 };
-
-const savedTheme = readStoredValue('theme');
-const initialTheme = savedTheme === 'dark' || (savedTheme !== 'light' && root.getAttribute('data-theme') === 'dark')
-  ? 'dark'
-  : 'light';
-applyTheme(initialTheme);
-
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    writeStoredValue('theme', next);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    root.classList.add('theme-fading');
-    setTimeout(() => root.classList.remove('theme-fading'), 350);
-  });
-}
 
 // =====================================================
 //  HAMBURGER MOBILE MENU
@@ -768,6 +722,33 @@ if (form) {
   window.addEventListener('scroll', update, { passive: true });
 })();
 
+// =====================================================
+//  CAPABILITIES TICKER (seamless JS loop)
+// =====================================================
+(() => {
+  const ticker = document.querySelector('[data-ticker]');
+  if (!ticker) return;
+  const track = ticker.querySelector('.ticker-track');
+  const groups = Array.from(track ? track.querySelectorAll('.ticker-group') : []);
+  if (!track || groups.length < 2) return;
+  let x = 0, w = 0, raf = 0, last = 0;
+  const measure = () => { w = groups[0].getBoundingClientRect().width; };
+  const render = (now) => {
+    if (!last) last = now;
+    const dt = now - last; last = now;
+    if (!prefersReducedMotion.matches && w > 0 && !ticker.matches(':hover')) {
+      x -= dt * 0.036;
+      if (x <= -w) x += w;
+      track.style.transform = 	ranslate3d(px,0,0);
+    }
+    raf = requestAnimationFrame(render);
+  };
+  const start = () => { cancelAnimationFrame(raf); last = 0; measure(); if (prefersReducedMotion.matches) { track.style.transform = 'none'; return; } raf = requestAnimationFrame(render); };
+  start();
+  window.addEventListener('resize', () => { measure(); if (w > 0 && Math.abs(x) >= w) x = -(Math.abs(x) % w); }, { passive: true });
+  window.addEventListener('load', measure, { once: true });
+  prefersReducedMotion.addEventListener('change', start);
+})();
 // =====================================================
 //  BACK TO TOP + SCROLL PROGRESS
 // =====================================================

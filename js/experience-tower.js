@@ -165,7 +165,6 @@
     lineMaterial.color.set(css('--rule'));
     textures.forEach((draw) => draw());
   };
-  document.addEventListener('smp:theme-change', applyTheme);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyTheme);
 
   const edged = (geometry, value) => {
