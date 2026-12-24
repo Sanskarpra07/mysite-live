@@ -6,7 +6,7 @@ export const PROFILE = {
   email: 'pradhansanskar86@gmail.com',
   github: 'https://github.com/Sanskarpra07',
   linkedin: 'https://www.linkedin.com/in/sanskar-pradhan-246622282/',
-  instagram: 'https://www.instagram.com/sanska.r09/',
+  instagram: 'https://www.instagram.com/theofficial_sanskar/',
   cvUrl: 'assets/Sanskar-Man-Pradhan-CV.pdf',
   avatarUrl: 'assets/sanskar-man-pradhan-profile-640.webp',
   formspree: 'https://formspree.io/f/mykgabpy',
