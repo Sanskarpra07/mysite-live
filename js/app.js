@@ -3,6 +3,7 @@ import {
   STATIONS,
   PROJECTS,
   FACTSHEET_PIPELINE,
+  PRELAUNCH_CHECKLIST,
   EXPERIENCE,
   SKILLS,
   RESUME_HIGHLIGHTS,
@@ -34,6 +35,12 @@ const drawerKicker = $('#drawer-kicker');
 const drawerTitle = $('#drawer-title');
 const drawerBody = $('#drawer-body');
 const drawerClock = $('#drawer-foot-clock');
+const hudClockText = $('#hud-clock-text');
+const cmdBackdrop = $('#cmd-backdrop');
+const cmdModal = $('#cmd-modal');
+const cmdInput = $('#cmd-input');
+const cmdList = $('#cmd-list');
+const cmdOutput = $('#cmd-output');
 const toggleQuality = $('#toggle-quality');
 const toggleSound = $('#toggle-sound');
 const btnSoundIcon = $('#btn-sound-icon');
@@ -49,8 +56,12 @@ let scene = null;
 let activeId = null;
 const visited = new Set();
 const activeSkills = new Set(SKILLS.map((s) => s.id));
+const checkedLaunch = new Set(['domain', 'ssl']);
 let toastTimer = null;
 let pipelineStep = 0;
+let cmdOpen = false;
+let cmdIndex = 0;
+let cmdFiltered = [];
 
 // =========================================================
 //  BOOT INTRO
@@ -98,7 +109,6 @@ const finishBoot = () => {
 //  LIVE LALITPUR CLOCK (UTC+5:45)
 // =========================================================
 const updateClock = () => {
-  if (!drawerClock) return;
   try {
     const fmt = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Kathmandu',
@@ -106,9 +116,11 @@ const updateClock = () => {
       minute: '2-digit',
       hour12: false,
     }).format(new Date());
-    drawerClock.textContent = `LALITPUR · ${fmt} NPT`;
+    if (drawerClock) drawerClock.textContent = `LALITPUR · ${fmt} NPT`;
+    if (hudClockText) hudClockText.textContent = `NPT ${fmt}`;
   } catch {
-    drawerClock.textContent = 'LALITPUR · UTC+5:45';
+    if (drawerClock) drawerClock.textContent = 'LALITPUR · UTC+5:45';
+    if (hudClockText) hudClockText.textContent = 'UTC+5:45';
   }
 };
 updateClock();
@@ -151,8 +163,59 @@ const escapeHtml = (str) =>
     "'": '&#39;',
   }[ch]));
 
+const copyEmail = async () => {
+  try {
+    await navigator.clipboard.writeText(PROFILE.email);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = PROFILE.email;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch { /* ignore */ }
+    ta.remove();
+  }
+  sound.copy();
+  showToast('COPIED TO CLIPBOARD', PROFILE.email);
+};
+
+const renderProjectPreview = (kind) => {
+  if (kind === 'circuit') {
+    return `
+      <div class="d-preview d-preview--circuit" aria-hidden="true">
+        <span class="pv-ring"></span>
+        <span class="pv-core"></span>
+        <span class="pv-label">3D · WEBGL HUB</span>
+      </div>`;
+  }
+  if (kind === 'shoe') {
+    return `
+      <div class="d-preview d-preview--shoe" aria-hidden="true">
+        <span class="pv-pill">STOREFRONT · LIVE</span>
+        <span class="pv-mono">MEGAFOOT</span>
+      </div>`;
+  }
+  if (kind === 'medical') {
+    return `
+      <div class="d-preview d-preview--medical" aria-hidden="true">
+        <div class="pv-bars">
+          <i style="height:40%"></i><i style="height:68%"></i><i style="height:52%"></i>
+          <i class="hi" style="height:90%"></i><i style="height:60%"></i><i class="hi" style="height:82%"></i>
+        </div>
+        <span class="pv-pill">INVENTORY · PHP</span>
+      </div>`;
+  }
+  return `
+    <div class="d-preview d-preview--daura" aria-hidden="true">
+      <span class="pv-serif">D &amp; C</span>
+      <span class="pv-label">NEPALI MENSWEAR</span>
+    </div>`;
+};
+
 const renderDomains = () => {
   const stage = FACTSHEET_PIPELINE[pipelineStep];
+  const pct = Math.round((checkedLaunch.size / PRELAUNCH_CHECKLIST.length) * 100);
   return `
     <p class="d-lead">I help websites get online and stay accessible by assisting with website launches, DNS configuration, business email setup, backups, and technical troubleshooting.</p>
     <p class="d-text">When a website is ready to go live, I assist with the technical steps required to connect its domain, including configuring the necessary DNS records and checking that everything is working correctly.</p>
@@ -178,6 +241,32 @@ const renderDomains = () => {
       </div>
     </div>
 
+    <div>
+      <div class="checklist-head">
+        <p class="d-section-label" style="margin-bottom:0;">INTERACTIVE · PRE-LAUNCH CHECKLIST</p>
+        <div class="skill-actions">
+          <button type="button" class="mini-btn" id="launch-check-all">${checkedLaunch.size === PRELAUNCH_CHECKLIST.length ? 'Uncheck all' : 'Check all'}</button>
+        </div>
+      </div>
+      <div class="checklist-box">
+        <div class="checklist-progress-row">
+          <span id="launch-pct-label">${checkedLaunch.size} / ${PRELAUNCH_CHECKLIST.length} READY (${pct}%)</span>
+          <div class="checklist-track"><span class="checklist-fill" id="launch-fill" style="width:${pct}%"></span></div>
+        </div>
+        <div class="checklist-items">
+          ${PRELAUNCH_CHECKLIST.map((item) => {
+            const on = checkedLaunch.has(item.id);
+            return `
+              <button type="button" class="check-row ${on ? 'is-on' : ''}" data-launch="${item.id}" aria-pressed="${on}">
+                <span class="check-mark" aria-hidden="true">${on ? '✓' : ''}</span>
+                <span>${escapeHtml(item.label)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
     <div class="meta-grid">
       <div class="meta-tile"><span class="meta-k">Launch &amp; Email</span><span class="meta-v">Domain connection, DNS &amp; Outlook / webmail</span></div>
       <div class="meta-tile"><span class="meta-k">Technical Support</span><span class="meta-v">Backups, fixes &amp; hosting support coordination</span></div>
@@ -190,6 +279,7 @@ const renderWorks = () => `
   <div class="d-card-list">
     ${PROJECTS.map((p) => `
       <article class="d-card">
+        ${renderProjectPreview(p.preview)}
         <div class="d-card-top">
           <span class="d-card-index">PROJECT ${p.index}</span>
           <span class="d-card-year">${p.year}</span>
@@ -284,12 +374,13 @@ const renderAbout = () => `
 `;
 
 const renderContact = () => `
-  <p class="d-text">Have a website management, content structuring, or static web project in mind? Send a direct message below.</p>
+  <p class="d-text">Need help with a website launch, DNS or business email setup, content updates, or a static web project? Send a direct message below.</p>
   <div class="meta-grid">
-    <a class="meta-tile" href="mailto:${PROFILE.email}">
+    <div class="meta-tile">
       <span class="meta-k">Direct Email</span>
-      <span class="meta-v" style="font-size:0.78rem;word-break:break-all;">${escapeHtml(PROFILE.email)}</span>
-    </a>
+      <a class="meta-v" href="mailto:${PROFILE.email}" style="font-size:0.78rem;word-break:break-all;display:block;margin-bottom:8px;">${escapeHtml(PROFILE.email)}</a>
+      <button type="button" class="mini-btn" id="drawer-copy-email">Copy email</button>
+    </div>
     <div class="meta-tile">
       <span class="meta-k">Location</span>
       <span class="meta-v" style="font-size:0.86rem;">${escapeHtml(PROFILE.location)}</span>
@@ -310,7 +401,7 @@ const renderContact = () => `
     </div>
     <label class="c-field">
       <span class="c-label">Subject</span>
-      <input class="c-input" name="subject" type="text" placeholder="Website management / project / role" />
+      <input class="c-input" name="subject" type="text" placeholder="Website support / launch / content" />
     </label>
     <label class="c-field">
       <span class="c-label">Message</span>
@@ -340,6 +431,49 @@ const bindDrawerInteractions = (id) => {
         drawerBody.innerHTML = renderDomains();
         bindDrawerInteractions('domains');
       });
+    });
+
+    const refreshChecklist = () => {
+      const allChecked = checkedLaunch.size === PRELAUNCH_CHECKLIST.length;
+      const pct = Math.round((checkedLaunch.size / PRELAUNCH_CHECKLIST.length) * 100);
+      const label = $('#launch-pct-label');
+      const fill = $('#launch-fill');
+      const toggleBtn = $('#launch-check-all');
+      if (label) label.textContent = `${checkedLaunch.size} / ${PRELAUNCH_CHECKLIST.length} READY (${pct}%)`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (toggleBtn) toggleBtn.textContent = allChecked ? 'Uncheck all' : 'Check all';
+      if (allChecked) {
+        sound.achievement();
+        showToast('CHECKLIST COMPLETE', 'READY TO GO LIVE · 6/6');
+      }
+    };
+
+    drawerBody.querySelectorAll('[data-launch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lid = btn.dataset.launch;
+        if (checkedLaunch.has(lid)) checkedLaunch.delete(lid);
+        else checkedLaunch.add(lid);
+        const on = checkedLaunch.has(lid);
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', String(on));
+        const mark = btn.querySelector('.check-mark');
+        if (mark) mark.textContent = on ? '✓' : '';
+        sound.toggle();
+        refreshChecklist();
+      });
+    });
+    $('#launch-check-all')?.addEventListener('click', () => {
+      const allChecked = checkedLaunch.size === PRELAUNCH_CHECKLIST.length;
+      if (allChecked) {
+        checkedLaunch.clear();
+        sound.toggle();
+      } else {
+        PRELAUNCH_CHECKLIST.forEach((item) => checkedLaunch.add(item.id));
+        sound.achievement();
+        showToast('CHECKLIST COMPLETE', 'READY TO GO LIVE · 6/6');
+      }
+      drawerBody.innerHTML = renderDomains();
+      bindDrawerInteractions('domains');
     });
   }
 
@@ -378,6 +512,7 @@ const bindDrawerInteractions = (id) => {
   }
 
   if (id === 'contact') {
+    $('#drawer-copy-email')?.addEventListener('click', copyEmail);
     const form = $('#contact-form');
     const status = $('#c-status');
     form?.addEventListener('submit', (e) => {
@@ -400,16 +535,25 @@ const bindDrawerInteractions = (id) => {
         body: new FormData(form),
         headers: { Accept: 'application/json' },
       })
-        .then((res) => {
+        .then(async (res) => {
           if (res.ok) {
             sound.achievement();
             status.className = 'c-status ok';
             status.textContent = '✓ Transmission sent! I will reply soon.';
             form.reset();
-          } else {
-            status.className = 'c-status err';
-            status.textContent = '✗ Could not send — please email directly.';
+            return;
           }
+          let detail = 'Could not send — please email directly.';
+          try {
+            const data = await res.json();
+            if (data?.error === 'Form not found') {
+              detail = 'Form endpoint unavailable (404). Please email directly.';
+            } else if (Array.isArray(data?.errors) && data.errors.length) {
+              detail = data.errors.map((err) => err.message).join(', ');
+            }
+          } catch { /* ignore JSON parse failure */ }
+          status.className = 'c-status err';
+          status.textContent = `✗ ${detail}`;
         })
         .catch(() => {
           status.className = 'c-status err';
@@ -436,7 +580,7 @@ const openStation = (id) => {
   if (!station) return;
   activeId = id;
   hudHint?.classList.add('is-hidden');
-  sound.open();
+  sound.open(id);
 
   drawerKicker.textContent = station.kicker;
   drawerTitle.textContent = station.label;
@@ -531,9 +675,136 @@ const applyTheme = (theme) => {
   toggleTheme?.classList.toggle('is-on', light);
   toggleTheme?.setAttribute('aria-pressed', String(light));
   if (themeLabel) themeLabel.textContent = light ? 'DARK MODE' : 'LIGHT MODE';
-  if (metaThemeColor) metaThemeColor.setAttribute('content', light ? '#eef2f5' : '#080b0f');
+  if (metaThemeColor) metaThemeColor.setAttribute('content', light ? '#eef2f5' : '#070a0e');
   scene?.setTheme(light ? 'light' : 'dark');
 };
+
+// =========================================================
+//  INTERACTIVE TERMINAL COMMAND PALETTE (Cmd+K / /)
+// =========================================================
+const CMD_ITEMS = [
+  ...STATIONS.map((s) => ({
+    cmd: s.label.toLowerCase(),
+    hint: `Open station ${s.key}`,
+    keys: `${s.key} ${s.id} ${s.label} ${s.kicker}`.toLowerCase(),
+    run: () => openStation(s.id),
+  })),
+  { cmd: 'copy email', hint: PROFILE.email, keys: 'email mail copy address', run: () => copyEmail() },
+  { cmd: 'toggle theme', hint: 'Switch Dark / Light mode', keys: 'theme dark light mode', run: () => toggleTheme?.click() },
+  { cmd: 'toggle sound', hint: 'Mute / unmute audio & ambient hum', keys: 'sound audio mute ambient', run: () => toggleAudio() },
+  { cmd: 'toggle quality', hint: 'Switch High / Performance rendering', keys: 'quality fps particles performance', run: () => toggleQuality?.click() },
+  { cmd: 'reset view', hint: 'Return camera to isometric home', keys: 'reset camera home orbit', run: () => { closeDrawer(); scene?.resetView(); sound.click(); } },
+  {
+    cmd: 'whoami',
+    hint: 'Print quick system profile',
+    keys: 'whoami bio info about sanskar',
+    keepOpen: true,
+    run: () => `${PROFILE.name} — ${PROFILE.role} · ${PROFILE.location} (${PROFILE.coords})`,
+  },
+  {
+    cmd: 'help',
+    hint: 'Show keyboard shortcuts',
+    keys: 'help shortcuts keys ?',
+    keepOpen: true,
+    run: () => 'Keys: 1–7 jump stations · ←/→ cycle · R reset camera · Esc close · ⌘K or / terminal',
+  },
+];
+
+const renderCmdList = () => {
+  if (!cmdList) return;
+  if (!cmdFiltered.length) {
+    cmdList.innerHTML = `<div class="cmd-empty">No matching command. Try "help", "support", or "copy email".</div>`;
+    return;
+  }
+  cmdList.innerHTML = cmdFiltered.map((item, idx) => `
+    <button type="button" class="cmd-item ${idx === cmdIndex ? 'is-selected' : ''}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === cmdIndex}">
+      <span class="cmd-item-name">${escapeHtml(item.cmd)}</span>
+      <span class="cmd-item-hint">${escapeHtml(item.hint)}</span>
+    </button>
+  `).join('');
+  cmdList.querySelectorAll('[data-cmd-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => executeCmd(cmdFiltered[Number(btn.dataset.cmdIdx)]));
+  });
+};
+
+const filterCmds = (q) => {
+  const needle = q.trim().toLowerCase();
+  cmdFiltered = needle
+    ? CMD_ITEMS.filter((i) => i.cmd.includes(needle) || i.keys.includes(needle))
+    : CMD_ITEMS;
+  cmdIndex = 0;
+  if (cmdOutput) cmdOutput.hidden = true;
+  renderCmdList();
+};
+
+const openCmd = () => {
+  if (!cmdModal || !cmdBackdrop) return;
+  cmdOpen = true;
+  sound.terminal();
+  hudHint?.classList.add('is-hidden');
+  cmdModal.hidden = false;
+  cmdBackdrop.hidden = false;
+  if (cmdInput) cmdInput.value = '';
+  filterCmds('');
+  requestAnimationFrame(() => {
+    cmdModal.classList.add('is-open');
+    cmdBackdrop.classList.add('is-open');
+    cmdInput?.focus();
+  });
+};
+
+const closeCmd = () => {
+  if (!cmdOpen) return;
+  cmdOpen = false;
+  cmdModal?.classList.remove('is-open');
+  cmdBackdrop?.classList.remove('is-open');
+  setTimeout(() => {
+    if (!cmdOpen) {
+      if (cmdModal) cmdModal.hidden = true;
+      if (cmdBackdrop) cmdBackdrop.hidden = true;
+    }
+  }, 220);
+};
+
+const executeCmd = (item) => {
+  if (!item) return;
+  const result = item.run();
+  if (item.keepOpen && typeof result === 'string' && cmdOutput) {
+    sound.click();
+    cmdOutput.textContent = result;
+    cmdOutput.hidden = false;
+    return;
+  }
+  closeCmd();
+};
+
+$('#btn-open-cmd')?.addEventListener('click', openCmd);
+$('#cmd-close')?.addEventListener('click', closeCmd);
+cmdBackdrop?.addEventListener('click', closeCmd);
+$('#btn-copy-email-hud')?.addEventListener('click', copyEmail);
+
+cmdInput?.addEventListener('input', () => filterCmds(cmdInput.value));
+cmdInput?.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (cmdFiltered.length) {
+      cmdIndex = (cmdIndex + 1) % cmdFiltered.length;
+      renderCmdList();
+    }
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (cmdFiltered.length) {
+      cmdIndex = (cmdIndex - 1 + cmdFiltered.length) % cmdFiltered.length;
+      renderCmdList();
+    }
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    executeCmd(cmdFiltered[cmdIndex]);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeCmd();
+  }
+});
 
 toggleTheme?.addEventListener('click', () => {
   const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -554,13 +825,29 @@ $('#drawer-next')?.addEventListener('click', () => cycleStation(1));
 
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
-  const tag = document.activeElement?.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA') {
-    if (e.key === 'Escape') closeDrawer();
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (cmdOpen) closeCmd();
+    else openCmd();
     return;
   }
-  if (e.key === 'Escape') closeDrawer();
-  else if (e.key === 'r' || e.key === 'R') {
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') {
+    if (e.key === 'Escape') {
+      if (cmdOpen) closeCmd();
+      else closeDrawer();
+    }
+    return;
+  }
+  if (e.key === '/') {
+    e.preventDefault();
+    openCmd();
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (cmdOpen) closeCmd();
+    else closeDrawer();
+  } else if (e.key === 'r' || e.key === 'R') {
     closeDrawer();
     scene?.resetView();
   } else if (e.key === 'ArrowRight' && activeId) cycleStation(1);
@@ -597,7 +884,7 @@ const startScene = () => {
       canvas,
       labelsLayer,
       onSelect: (id) => openStation(id),
-      onHover: () => sound.hover(),
+      onHover: (id) => sound.hover(id),
       onFps: (fps) => {
         if (fpsValue) fpsValue.textContent = String(fps);
       },

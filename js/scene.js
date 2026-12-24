@@ -198,6 +198,7 @@ export class HubScene {
     this.buildFloor(t);
     this.buildCoreProcessor();
     this.buildStations();
+    this.buildHoverSpotlight(t);
     this.buildParticles(t);
     this.bindEvents();
 
@@ -581,6 +582,43 @@ export class HubScene {
     group.add(chair);
   }
 
+  buildHoverSpotlight(t) {
+    this.spotlightGroup = new THREE.Group();
+    this.spotlightRingMat = new THREE.MeshBasicMaterial({
+      color: t.accent,
+      transparent: true,
+      opacity: 0,
+    });
+    this.spotlightRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.05, 0.045, 10, 48),
+      this.spotlightRingMat
+    );
+    this.spotlightRing.rotation.x = Math.PI / 2;
+    this.spotlightRing.position.y = 0.09;
+    this.spotlightGroup.add(this.spotlightRing);
+
+    this.spotlightBeamMat = new THREE.MeshBasicMaterial({
+      color: t.accent,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    this.spotlightBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.9, 1.9, 3.6, 32, 1, true),
+      this.spotlightBeamMat
+    );
+    this.spotlightBeam.position.y = 1.82;
+    this.spotlightGroup.add(this.spotlightBeam);
+
+    this.spotlightLight = new THREE.PointLight(t.accent, 0, 10, 1.6);
+    this.spotlightLight.position.set(0, 2.5, 0);
+    this.spotlightGroup.add(this.spotlightLight);
+
+    this.spotlightOpacity = 0;
+    this.scene.add(this.spotlightGroup);
+  }
+
   buildParticles(t) {
     const count = 160;
     const positions = new Float32Array(count * 3);
@@ -716,6 +754,9 @@ export class HubScene {
     this.glowMaterials.forEach((m) => m.color.setHex(t.accent));
     this.particleMat.color.setHex(t.accent);
     this.particleMat.opacity = t.particleOpacity;
+    if (this.spotlightRingMat) this.spotlightRingMat.color.setHex(t.accent);
+    if (this.spotlightBeamMat) this.spotlightBeamMat.color.setHex(t.accent);
+    if (this.spotlightLight) this.spotlightLight.color.setHex(t.accent);
 
     if (this.floorTex) this.floorTex.dispose();
     this.floorTex = makeGridTexture(t);
@@ -843,6 +884,24 @@ export class HubScene {
       const hot = id === this.hoveredId || id === this.activeId;
       mat.color.setHex(hot ? t.traceActive : t.traceBase);
     });
+
+    // Smooth hover / focus spotlight beam + floor ring
+    if (this.spotlightGroup) {
+      const focusId = this.activeId || this.hoveredId;
+      const focusEntry = focusId ? this.stationMeshes.get(focusId) : null;
+      const targetOpacity = focusEntry ? (this.activeId ? 1.0 : 0.78) : 0;
+      this.spotlightOpacity += (targetOpacity - this.spotlightOpacity) * Math.min(1, dt * 8.5);
+      if (focusEntry) {
+        const fp = focusEntry.station.pos;
+        this.spotlightGroup.position.x += (fp[0] - this.spotlightGroup.position.x) * Math.min(1, dt * 11);
+        this.spotlightGroup.position.z += (fp[2] - this.spotlightGroup.position.z) * Math.min(1, dt * 11);
+      }
+      const pulse = this.reducedMotion ? 1 : 1 + Math.sin(elapsed * 4.2) * 0.04;
+      this.spotlightRing.scale.setScalar(pulse);
+      this.spotlightRingMat.opacity = this.spotlightOpacity * 0.85;
+      this.spotlightBeamMat.opacity = this.spotlightOpacity * (this.themeName === 'light' ? 0.065 : 0.09);
+      this.spotlightLight.intensity = this.spotlightOpacity * 1.9;
+    }
 
     this.raycastStations();
     this.renderer.render(this.scene, this.camera);

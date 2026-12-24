@@ -9,7 +9,7 @@ export const PROFILE = {
   instagram: 'https://www.instagram.com/theofficial_sanskar/',
   cvUrl: 'assets/Sanskar-Man-Pradhan-CV.pdf',
   avatarUrl: 'assets/sanskar-man-pradhan-profile-640.webp',
-  formspree: 'https://formspree.io/f/mykgabpy',
+  formspree: 'https://formspree.io/f/xvzedvlq',
   bioLead:
     'I help websites get online, stay accessible, and keep their content clear and up to date.',
   bioParagraphs: [
@@ -126,6 +126,7 @@ export const PROJECTS = [
     index: '01',
     year: '2026',
     title: 'Interactive Circuit Portfolio',
+    preview: 'circuit',
     desc: 'This very site — a WebGL isometric circuit hub built with vanilla Three.js, synthesized Web Audio cues, and zero build step for instant GitHub Pages deployment.',
     tags: ['Three.js', 'WebGL', 'Web Audio', 'ES Modules'],
     links: [
@@ -136,6 +137,7 @@ export const PROJECTS = [
     index: '02',
     year: '2025',
     title: 'MegaFoot Shoe Store',
+    preview: 'shoe',
     desc: 'A concept shoe storefront featuring filters, cart and wishlist interactions, order tracking, accounts, an admin panel, and responsive e-commerce UI.',
     tags: ['PHP', 'MySQL', 'JavaScript', 'UI'],
     links: [
@@ -147,6 +149,7 @@ export const PROJECTS = [
     index: '03',
     year: '2025',
     title: 'Medical IMS',
+    preview: 'medical',
     desc: 'A medical inventory management system with a stock dashboard, product and category management, stock logs, and authenticated user accounts.',
     tags: ['PHP', 'MySQL', 'Dashboard'],
     links: [
@@ -157,6 +160,7 @@ export const PROJECTS = [
     index: '04',
     year: '2025',
     title: 'Daura & Co.',
+    preview: 'daura',
     desc: 'A mobile-first clothing storefront for a Nepali menswear label, balancing traditional identity with modern category layouts and cart flows.',
     tags: ['HTML', 'CSS', 'JS', 'Bootstrap'],
     links: [
@@ -239,6 +243,15 @@ export const SKILLS = [
   { id: 'react', name: 'React (Learning)', cat: 'WEB', level: 55 },
   { id: 'wp', name: 'WordPress', cat: 'CMS', level: 84 },
   { id: 'figma', name: 'Figma & Photoshop', cat: 'DESIGN', level: 78 },
+];
+
+export const PRELAUNCH_CHECKLIST = [
+  { id: 'domain', label: 'Domain connected & registrar pointed' },
+  { id: 'dns', label: 'DNS A / CNAME / MX records verified' },
+  { id: 'ssl', label: 'HTTPS / SSL certificate active' },
+  { id: 'email', label: 'Outlook & webmail send/receive tested' },
+  { id: 'backup', label: 'Website backup saved before changes' },
+  { id: 'qa', label: 'Live accessibility & mobile check passed' },
 ];
 
 export const RESUME_HIGHLIGHTS = [
