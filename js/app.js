@@ -154,11 +154,13 @@ const escapeHtml = (str) =>
 const renderDomains = () => {
   const stage = FACTSHEET_PIPELINE[pipelineStep];
   return `
-    <p class="d-lead">${escapeHtml(PROFILE.bioLead)}</p>
-    ${PROFILE.bioParagraphs.map((p) => `<p class="d-text">${escapeHtml(p)}</p>`).join('')}
+    <p class="d-lead">I help websites get online and stay accessible by assisting with website launches, DNS configuration, business email setup, backups, and technical troubleshooting.</p>
+    <p class="d-text">When a website is ready to go live, I assist with the technical steps required to connect its domain, including configuring the necessary DNS records and checking that everything is working correctly.</p>
+    <p class="d-text">I also help configure Microsoft Outlook and webmail accounts, troubleshoot email-related problems, and resolve common issues with sending, receiving, and accessing emails.</p>
+    <p class="d-text">For existing websites, I provide basic troubleshooting and fixes, create website backups when needed, and assist with technical issues. When problems are related to hosting or server infrastructure, I coordinate with the hosting provider&#39;s support team to help find a resolution. I also use AI tools when useful to research problems and support troubleshooting.</p>
 
     <div>
-      <p class="d-section-label">INTERACTIVE · FACTSHEET TO LIVE SITE PIPELINE</p>
+      <p class="d-section-label">INTERACTIVE · SUPPORT SERVICES</p>
       <div class="pipeline">
         <div class="pipeline-tabs" role="tablist">
           ${FACTSHEET_PIPELINE.map((s, idx) => `
@@ -177,8 +179,8 @@ const renderDomains = () => {
     </div>
 
     <div class="meta-grid">
-      <div class="meta-tile"><span class="meta-k">Operations</span><span class="meta-v">Domains, DNS &amp; Hosting</span></div>
-      <div class="meta-tile"><span class="meta-k">Publishing</span><span class="meta-v">Custom CMS &amp; Content</span></div>
+      <div class="meta-tile"><span class="meta-k">Launch &amp; Email</span><span class="meta-v">Domain connection, DNS &amp; Outlook / webmail</span></div>
+      <div class="meta-tile"><span class="meta-k">Technical Support</span><span class="meta-v">Backups, fixes &amp; hosting support coordination</span></div>
     </div>
   `;
 };

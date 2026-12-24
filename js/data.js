@@ -24,8 +24,8 @@ export const STATIONS = [
   {
     id: 'domains',
     key: '1',
-    label: 'OPS & HOSTING',
-    kicker: '01 · DOMAIN, HOSTING & CMS',
+    label: 'WEBSITE SUPPORT',
+    kicker: '01 · WEBSITE LAUNCH & TECHNICAL SUPPORT',
     pos: [-8.2, 0, -4.6],
     labelOffset: [1.3, 0.25, 2.55],
     route: [
@@ -170,35 +170,32 @@ export const PROJECTS = [
 export const FACTSHEET_PIPELINE = [
   {
     id: 'raw',
-    tab: '01 · Factsheet',
-    title: 'INPUT · HOTEL-PROVIDED FACTSHEET',
+    tab: '01 · Website Go-Live',
+    title: 'WEBSITE GO-LIVE · LAUNCH ASSISTANCE',
     rows: [
-      ['Property Source', 'Raw PDF / DOC / Spreadsheet'],
-      ['Contents', 'Room types, dining, amenities, policies'],
-      ['Challenge', 'Unstructured copy & inconsistent formatting'],
-      ['Goal', 'Preserve exact facts while preparing for web'],
+      ['Focus', 'Website launch assistance'],
+      ['Tasks', 'Domain connection, DNS record configuration, launch checks, and basic website accessibility checks'],
+      ['Goal', 'Help websites become accessible online'],
     ],
   },
   {
     id: 'cms',
-    tab: '02 · Custom CMS',
-    title: 'PROCESS · STRUCTURE & ADMIN',
+    tab: '02 · Email Configuration',
+    title: 'EMAIL CONFIGURATION · OUTLOOK & WEBMAIL',
     rows: [
-      ['Domain & Hosting', 'DNS routing, SSL & hosting config checks'],
-      ['Content Mapping', 'Clean hierarchy into custom CMS fields'],
-      ['Media Alignment', 'Images, captions & alt text matched to slots'],
-      ['Accuracy Audit', 'Cross-checking rates, hours & contact details'],
+      ['Focus', 'Microsoft Outlook & Webmail'],
+      ['Tasks', 'Email account setup, Outlook configuration, incoming and outgoing mail settings, and email troubleshooting'],
+      ['Goal', 'Ensure business email accounts work correctly'],
     ],
   },
   {
     id: 'live',
-    tab: '03 · Published',
-    title: 'OUTPUT · ALIGNED LIVE WEBSITE',
+    tab: '03 · Backup & Support',
+    title: 'BACKUP & TECHNICAL SUPPORT · MAINTENANCE ASSISTANCE',
     rows: [
-      ['Layout Fit', 'Typography & spacing aligned with site design'],
-      ['Readability', 'Scannable sections for real guests & teams'],
-      ['Maintenance', 'Ongoing updates kept accurate & live'],
-      ['Result', 'Consistent, trustworthy digital presentation'],
+      ['Focus', 'Website maintenance assistance'],
+      ['Tasks', 'Website backups, basic troubleshooting, fixing common website issues, coordinating with hosting provider support, and AI-assisted technical research'],
+      ['Goal', 'Help keep websites functional and assist with resolving technical problems'],
     ],
   },
 ];
