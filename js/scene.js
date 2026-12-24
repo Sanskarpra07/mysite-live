@@ -1,5 +1,5 @@
 // Interactive isometric 3D circuit-board hub built with classic Three.js APIs.
-import { STATIONS } from './data.js?v=20261224f';
+import { STATIONS } from './data.js?v=20261224g';
 
 const THEMES = {
   dark: {
