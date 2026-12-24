@@ -7,17 +7,13 @@ import {
   EXPERIENCE,
   SKILLS,
   RESUME_HIGHLIGHTS,
-} from './data.js';
-import { SoundEngine } from './sound.js';
-import { HubScene } from './scene.js';
+} from './data.js?v=20261224f';
+import { SoundEngine } from './sound.js?v=20261224f';
+import { HubScene } from './scene.js?v=20261224f';
 
 const sound = new SoundEngine();
 
 const $ = (sel) => document.querySelector(sel);
-const bootOverlay = $('#boot-overlay');
-const bootBarFill = $('#boot-bar-fill');
-const bootMeta = $('#boot-meta');
-const bootSkip = $('#boot-skip');
 const canvas = $('#hub-canvas');
 const labelsLayer = $('#labels-layer');
 const fallback = $('#webgl-fallback');
@@ -62,48 +58,6 @@ let pipelineStep = 0;
 let cmdOpen = false;
 let cmdIndex = 0;
 let cmdFiltered = [];
-
-// =========================================================
-//  BOOT INTRO
-// =========================================================
-let bootDone = false;
-const finishBoot = () => {
-  if (bootDone) return;
-  bootDone = true;
-  if (bootBarFill) bootBarFill.style.width = '100%';
-  if (bootMeta) bootMeta.textContent = 'SYSTEM ONLINE · 100%';
-  setTimeout(() => {
-    bootOverlay?.classList.add('is-done');
-  }, 220);
-};
-
-(() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    finishBoot();
-    return;
-  }
-  const steps = [
-    [24, 'MOUNTING CIRCUIT NODES'],
-    [56, 'CALIBRATING ISOMETRIC RIG'],
-    [82, 'LINKING STATION DOSSIERS'],
-    [100, 'SYSTEM ONLINE'],
-  ];
-  let idx = 0;
-  const tick = () => {
-    if (bootDone) return;
-    if (idx >= steps.length) {
-      finishBoot();
-      return;
-    }
-    const [pct, msg] = steps[idx++];
-    if (bootBarFill) bootBarFill.style.width = `${pct}%`;
-    if (bootMeta) bootMeta.textContent = `${msg} · ${pct}%`;
-    setTimeout(tick, idx === steps.length ? 220 : 280);
-  };
-  setTimeout(tick, 140);
-  bootSkip?.addEventListener('click', finishBoot);
-})();
 
 // =========================================================
 //  LIVE LALITPUR CLOCK (UTC+5:45)
@@ -895,4 +849,8 @@ const startScene = () => {
   }
 };
 
-window.addEventListener('DOMContentLoaded', startScene);
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', startScene);
+} else {
+  startScene();
+}
