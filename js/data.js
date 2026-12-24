@@ -204,15 +204,15 @@ export const EXPERIENCE = [
     index: '01',
     period: 'CURRENT',
     title: 'Longtail e-Media',
-    role: 'Domain, Hosting & Website Content Management',
-    desc: 'Managing domain and hosting configurations, administering websites through custom CMS platforms, handling updates, and structuring hotel-provided factsheets into clean, design-aligned web pages.',
-    tags: ['Domains & DNS', 'Hosting', 'Custom CMS', 'Hotel Factsheets'],
+    role: 'Website Support & Content Management',
+    desc: 'Assisting with website launches, connecting domains and configuring DNS records, setting up Microsoft Outlook and webmail accounts, handling content updates and backups, and coordinating with hosting provider support to resolve technical issues.',
+    tags: ['Website Launches', 'DNS & Email Setup', 'Content Updates', 'Technical Support'],
   },
   {
     index: '02',
     period: 'ONGOING',
     title: 'Mega College · BCA',
-    role: 'Bachelor in Computer Applications',
+    role: 'Bachelor of Computer Applications',
     desc: 'Building strong foundations across web development, databases, software systems, and modern frontend practices while applying classroom theory to live client and personal sites.',
     tags: ['Web Systems', 'Databases', 'PHP / MySQL', 'React (Learning)'],
   },
@@ -227,10 +227,10 @@ export const EXPERIENCE = [
 ];
 
 export const SKILLS = [
-  { id: 'dns', name: 'Domain & DNS', cat: 'OPS', level: 90 },
-  { id: 'hosting', name: 'Web Hosting', cat: 'OPS', level: 88 },
-  { id: 'cms', name: 'Custom CMS Admin', cat: 'OPS', level: 92 },
-  { id: 'factsheets', name: 'Hotel Factsheets', cat: 'CONTENT', level: 95 },
+  { id: 'dns', name: 'DNS & Domain Connection', cat: 'SUPPORT', level: 80 },
+  { id: 'hosting', name: 'Hosting Support Coordination', cat: 'SUPPORT', level: 78 },
+  { id: 'cms', name: 'Website Content Updates', cat: 'CONTENT', level: 88 },
+  { id: 'factsheets', name: 'Outlook & Webmail Setup', cat: 'SUPPORT', level: 82 },
   { id: 'writing', name: 'Content Writing', cat: 'CONTENT', level: 92 },
   { id: 'seo', name: 'SEO Structuring', cat: 'CONTENT', level: 80 },
   { id: 'htmlcss', name: 'HTML & CSS', cat: 'WEB', level: 90 },
@@ -242,10 +242,10 @@ export const SKILLS = [
 ];
 
 export const RESUME_HIGHLIGHTS = [
-  ['Role Focus', 'Domain, Hosting & Website Management'],
+  ['Role Focus', 'Website Support & Content Management'],
   ['Current Workplace', 'Longtail e-Media'],
-  ['Specialization', 'Custom CMS & Hotel Factsheet Publishing'],
+  ['Specialization', 'Website Launches, DNS & Business Email Setup'],
   ['Education', 'BCA — Mega College'],
   ['Base', 'Lalitpur, Nepal (UTC+5:45)'],
-  ['Core Stack', 'HTML, CSS, JS, PHP, MySQL, WordPress, CMS'],
+  ['Core Stack', 'HTML, CSS, JS, DNS & Domain Connection, Outlook / Webmail'],
 ];

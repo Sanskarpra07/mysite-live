@@ -250,7 +250,7 @@ const renderSkills = () => `
 `;
 
 const renderResume = () => `
-  <p class="d-lead">Domain, Hosting &amp; Website Management — focused on clean administration, custom CMS workflows, and structured digital content.</p>
+  <p class="d-lead">Website Support &amp; Content Management — assisting with website launches, DNS and business email setup, content updates, backups, and technical troubleshooting.</p>
   <div class="meta-grid">
     ${RESUME_HIGHLIGHTS.map(([k, v]) => `
       <div class="meta-tile">

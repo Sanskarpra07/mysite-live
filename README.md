@@ -5,8 +5,8 @@ Live at [www.sanskarmanpradhan.com.np](https://www.sanskarmanpradhan.com.np/).
 An interactive isometric 3D circuit-board portfolio built with vanilla **Three.js**, **ES Modules**, and synthesized **Web Audio API** sound cues — zero build step required for instant GitHub Pages deployment.
 
 ## Stations
-1. **Ops & Hosting** — Domain, Hosting & Website Management + interactive Hotel Factsheet → Custom CMS → Live Website pipeline.
-2. **Works** — Selected projects including MegaFoot Store, Medical IMS, and Daura & Co.
+1. **Website Support** — Website launch & technical support + interactive Website Go-Live, Email Configuration, and Backup & Technical Support tabs.
+2. **Works** — Selected projects including MegaFoot Shoe Store, Medical IMS, and Daura & Co.
 3. **Contact** — Direct channels and validated Formspree contact form.
 4. **Experience** — Longtail e-Media, Mega College (BCA), and independent web work.
 5. **Skills** — Interactive toggleable capabilities loadout.
