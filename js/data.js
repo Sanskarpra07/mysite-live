@@ -1,6 +1,6 @@
 export const PROFILE = {
   name: 'Sanskar Man Pradhan',
-  role: 'Domain, Hosting & Website Management',
+  role: 'Website Support & Content Management',
   location: 'Lalitpur, Nepal',
   coords: '27.66° N, 85.32° E',
   email: 'pradhansanskar86@gmail.com',
@@ -11,11 +11,10 @@ export const PROFILE = {
   avatarUrl: 'assets/sanskar-man-pradhan-profile-640.webp',
   formspree: 'https://formspree.io/f/mykgabpy',
   bioLead:
-    'I work across domain and hosting management, website administration, and digital content management.',
+    'I help websites get online, stay accessible, and keep their content clear and up to date.',
   bioParagraphs: [
-    'My responsibilities include managing domain and hosting configurations, maintaining websites through custom CMS platforms, and handling website content updates.',
-    'I also work with hotel-provided factsheets to organize and publish information across websites, ensuring content is structured, properly presented, and aligned with each website’s layout and design.',
-    'My work combines technical website management with content organization and digital presentation.',
+    'I assist with website launches by connecting domains, configuring DNS records, and checking that everything works correctly. I also set up Microsoft Outlook and webmail accounts and help resolve common email issues.',
+    'For existing websites, I handle content updates, create backups when needed, and provide basic troubleshooting. When issues involve hosting or server infrastructure, I coordinate with the hosting provider’s support team and use AI tools to research problems and support troubleshooting.',
   ],
 };
 
