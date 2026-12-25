@@ -100,7 +100,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.min.css?v=20261225g" />
+    <link rel="stylesheet" href="styles.min.css?v=20261225j" />
   </head>
   <body>
     <a class="skip-link" href="#mobile-nav">Skip to navigation</a>
@@ -140,7 +140,7 @@
           <span class="status-text">Available for work</span>
           <span class="status-time" id="local-time">NPT --:--</span>
         </div>
-        <a class="topbar-cta" href="#contact" id="btn-top-contact">Let's talk</a>
+        <a class="topbar-cta" href="#contact" id="btn-top-contact" title="Email or send a message">Let's talk</a>
       </div>
     </header>
 
@@ -148,10 +148,10 @@
     <section class="intro" id="intro" aria-label="Introduction">
       <p class="eyebrow">Lalitpur, Nepal · Website Support</p>
       <h1 class="intro-title">I help websites get <span class="ink">online</span> and stay <span class="ink">healthy</span>.</h1>
-      <p class="intro-lead">From domain &amp; DNS setup to business email, content updates, and reliable fixes — practical support that keeps your site working.</p>
+      <p class="intro-lead">From domain &amp; DNS setup to business email, content updates, and reliable fixes — practical support for hotels and local businesses.</p>
       <div class="intro-actions">
         <button type="button" class="btn-primary" id="btn-explore">Explore how I can help</button>
-        <a class="btn-secondary" href="mailto:pradhansanskar86@gmail.com" id="btn-hero-email">Email me</a>
+        <button type="button" class="btn-secondary" id="btn-hero-work">See my work</button>
       </div>
     </section>
 
@@ -161,7 +161,7 @@
       <div class="scene-labels" id="scene-labels"></div>
 
       <div class="scene-hint" id="scene-hint" aria-hidden="true">
-        <span class="hint-desktop">Click an object to learn more · Drag to look around</span>
+        <span class="hint-desktop">Click an object to explore · Drag to look around</span>
         <span class="hint-touch">Tap an object to learn more · Drag to look around</span>
       </div>
 
@@ -222,6 +222,16 @@
     </aside>
 
     <script src="assets/vendor/three.min.js" defer></script>
-    <script src="js/bundle.min.js?v=20261225g" defer></script>
+    <script src="js/bundle.min.js?v=20261225j" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var workBtn = document.getElementById('btn-hero-work');
+        if (workBtn) {
+          workBtn.addEventListener('click', function () {
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: '4', code: 'Digit4', bubbles: true }));
+          });
+        }
+      });
+    </script>
   </body>
 </html>
