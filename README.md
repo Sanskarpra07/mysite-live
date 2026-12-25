@@ -1,30 +1,26 @@
-# Sanskar Man Pradhan — Interactive 3D Portfolio
+# Sanskar Man Pradhan — Website Support & Content Management
 
 Live at [www.sanskarmanpradhan.com.np](https://www.sanskarmanpradhan.com.np/).
 
-An interactive isometric 3D circuit-board portfolio built with vanilla **Three.js**, **ES Modules**, and synthesized **Web Audio API** sound cues — zero build step required for instant GitHub Pages deployment.
+An interactive 3D **Website Support Desk** portfolio built with vanilla **Three.js** and compiled into minified, obfuscated production assets for GitHub Pages.
 
 ## Stations
-1. **Website Support** — Website launch & technical support + interactive Website Go-Live, Email Configuration, and Backup & Technical Support tabs.
-2. **Works** — Selected projects including MegaFoot Shoe Store, Medical IMS, and Daura & Co.
-3. **Contact** — Direct channels and validated Formspree contact form.
-4. **Experience** — Longtail e-Media, Mega College (BCA), and independent web work.
-5. **Skills** — Interactive toggleable capabilities loadout.
-6. **Resume** — Highlights and direct CV PDF download.
-7. **About Me** — Profile, coordinates, and live Lalitpur clock (UTC+5:45).
+1. **Website Launch** — Domain connection, DNS configuration, launch checks, and an interactive go-live checklist.
+2. **Email Setup** — Microsoft Outlook & webmail setup, mail DNS records, and email troubleshooting.
+3. **Content & Care** — Content updates, backups, fixes, and hosting support coordination.
+4. **Projects** — Selected work including this 3D Support Hub, MegaFoot Shoe Store, Medical IMS, and Daura & Co.
+5. **About & Resume** — Background, Longtail e-Media & Mega College (BCA) timeline, skills, and CV PDF download.
+6. **Contact** — Quick-copy email, direct links, and Formspree inquiry form with topic pre-selection.
 
 ## Controls
-- **Click** any 3D monument or corner-bracket label to inspect its dossier.
-- **Drag** to orbit · **Scroll** to zoom.
-- **Keys** `1–7` jump to stations · `←`/`→` cycle · `Esc` close · `R` reset camera.
-- Toggle **High Quality**, **Sound Effects**, and **Light / Dark Mode** from the HUD.
+- **Click / Tap** any 3D desk object or numbered pill (`01`–`06`) to open its detail panel.
+- **Drag** to orbit · **Scroll** to zoom · **Reset view** to return to the resting diorama.
+- **Keys** `1–6` jump to stations · `←` / `→` cycle panels · `Esc` close.
 
-## Structure
-- `index.html` — Shell, HUD, boot intro, drawer dialog, and fallback view
-- `styles.css` — Dark/light theme tokens, corner-bracket labels, and responsive layout
-- `js/scene.js` — Three.js isometric circuit board, 7 monuments, traces, and pulses
-- `js/app.js` — Dossier rendering, exploration tracker, controls, and form handling
-- `js/data.js` — Portfolio content and station definitions
-- `js/sound.js` — Synthesized Web Audio API interface cues
-- `assets/vendor/three.min.js` — Self-hosted Three.js library
+## Production Structure
+- `index.html` & `404.html` — Entry shell, metadata, and responsive layout
+- `styles.min.css` — Minified stylesheet
+- `js/bundle.min.js` — Bundled and obfuscated application & Three.js scene
+- `assets/` — Icons (`S`-monogram favicons), profile portrait, OG cover, CV PDF, and self-hosted Three.js
 - `shoe-store/` — Live MegaFoot storefront demo
+- *(Local `src/` source & `src/build.sh` are gitignored so readable source stays private.)*

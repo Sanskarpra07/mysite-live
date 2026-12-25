@@ -1,6 +1,7 @@
 # Local-only private content (kept on machine, not in repo)
 music.html
 assets/audio/
+src/
 
 # OS/editor noise
 .DS_Store
