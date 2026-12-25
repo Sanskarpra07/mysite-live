@@ -14,6 +14,56 @@ import { HubScene } from './scene.js?v=20261224g';
 const sound = new SoundEngine();
 
 const $ = (sel) => document.querySelector(sel);
+
+const trackEvent = (name, params = {}) => {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+};
+
+// Track outbound/contact/conversion clicks (covers HUD footer, drawer links, and project links).
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+
+  if (href.startsWith('mailto:')) {
+    trackEvent('generate_lead', {
+      event_category: 'contact',
+      event_label: a.dataset.trackLabel || 'mailto_click',
+      method: 'mailto',
+      value: 1,
+      link_url: href,
+    });
+    return;
+  }
+
+  if (a.classList.contains('js-track-cv') || href.endsWith('.pdf')) {
+    trackEvent('file_download', {
+      event_category: 'engagement',
+      event_label: a.dataset.trackLabel || 'cv_download',
+      file_name: href.split('/').pop() || 'download',
+      link_url: href,
+    });
+    return;
+  }
+
+  if (a.target === '_blank' && /^https?:/i.test(href)) {
+    try {
+      const host = new URL(href, window.location.href).hostname;
+      if (host === window.location.hostname) return;
+    } catch {
+      // ignore URL parse errors
+    }
+    trackEvent('click', {
+      event_category: 'outbound',
+      event_label: a.dataset.trackLabel || href,
+      link_url: href,
+      link_text: (a.textContent || '').trim().slice(0, 80),
+      outbound: true,
+    });
+  }
+});
 const bootOverlay = $('#boot-overlay');
 const bootBarFill = $('#boot-bar-fill');
 const bootMeta = $('#boot-meta');
@@ -175,6 +225,11 @@ const copyEmail = async () => {
     try { document.execCommand('copy'); } catch { /* ignore */ }
     ta.remove();
   }
+  trackEvent('copy_email', {
+    event_category: 'contact',
+    event_label: PROFILE.email,
+    page_location: window.location.href,
+  });
   sound.copy();
   showToast('COPIED TO CLIPBOARD', PROFILE.email);
 };
@@ -349,8 +404,8 @@ const renderResume = () => `
     `).join('')}
   </div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
-    <a class="btn-cyber" href="${PROFILE.cvUrl}" target="_blank" rel="noopener noreferrer">Download CV (PDF) &nearr;</a>
-    <a class="btn-ghost-cyber" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
+    <a class="btn-cyber js-track-cv" href="${PROFILE.cvUrl}" target="_blank" rel="noopener noreferrer" data-track-label="cv_download">Download CV (PDF) &nearr;</a>
+    <a class="btn-ghost-cyber js-track-outbound" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer" data-track-label="linkedin_resume">View LinkedIn</a>
   </div>
 `;
 
@@ -366,9 +421,9 @@ const renderAbout = () => `
   <p class="d-lead">${escapeHtml(PROFILE.bioLead)}</p>
   ${PROFILE.bioParagraphs.map((p) => `<p class="d-text">${escapeHtml(p)}</p>`).join('')}
   <div style="display:flex;gap:10px;flex-wrap:wrap;">
-    <a class="btn-ghost-cyber" href="${PROFILE.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a class="btn-ghost-cyber" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a class="btn-ghost-cyber" href="${PROFILE.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="btn-ghost-cyber js-track-outbound" href="${PROFILE.github}" target="_blank" rel="noopener noreferrer" data-track-label="github_about">GitHub</a>
+    <a class="btn-ghost-cyber js-track-outbound" href="${PROFILE.linkedin}" target="_blank" rel="noopener noreferrer" data-track-label="linkedin_about">LinkedIn</a>
+    <a class="btn-ghost-cyber js-track-outbound" href="${PROFILE.instagram}" target="_blank" rel="noopener noreferrer" data-track-label="instagram_about">Instagram</a>
   </div>
 `;
 
@@ -377,7 +432,7 @@ const renderContact = () => `
   <div class="meta-grid">
     <div class="meta-tile">
       <span class="meta-k">Direct Email</span>
-      <a class="meta-v" href="mailto:${PROFILE.email}" style="font-size:0.78rem;word-break:break-all;display:block;margin-bottom:8px;">${escapeHtml(PROFILE.email)}</a>
+      <a class="meta-v js-track-email" href="mailto:${PROFILE.email}" data-track-label="contact_email" style="font-size:0.78rem;word-break:break-all;display:block;margin-bottom:8px;">${escapeHtml(PROFILE.email)}</a>
       <button type="button" class="mini-btn" id="drawer-copy-email">Copy email</button>
     </div>
     <div class="meta-tile">
@@ -536,6 +591,12 @@ const bindDrawerInteractions = (id) => {
       })
         .then(async (res) => {
           if (res.ok) {
+            trackEvent('generate_lead', {
+              event_category: 'contact',
+              event_label: 'contact_form',
+              method: 'formspree',
+              value: 1,
+            });
             sound.achievement();
             status.className = 'c-status ok';
             status.textContent = '✓ Transmission sent! I will reply soon.';
@@ -553,10 +614,18 @@ const bindDrawerInteractions = (id) => {
           } catch { /* ignore JSON parse failure */ }
           status.className = 'c-status err';
           status.textContent = `✗ ${detail}`;
+          trackEvent('contact_form_error', {
+            event_category: 'contact',
+            event_label: detail,
+          });
         })
         .catch(() => {
           status.className = 'c-status err';
           status.textContent = '✗ Network error — please try again.';
+          trackEvent('contact_form_error', {
+            event_category: 'contact',
+            event_label: 'network_error',
+          });
         })
         .finally(() => {
           if (btn) btn.disabled = false;

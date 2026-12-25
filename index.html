@@ -14,6 +14,38 @@
     <link rel="icon" href="assets/icons/favicon.ico?v=5" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=5" />
     <link rel="manifest" href="site.webmanifest" />
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1VE7BB62MY', { send_page_view: true });
+
+      // Tag traffic arriving from AI assistants so it is easy to segment in GA4.
+      (function () {
+        var ref = document.referrer || '';
+        var aiSources = [
+          { name: 'ChatGPT', pattern: /chatgpt\.com|chat\.openai\.com/i },
+          { name: 'Perplexity', pattern: /perplexity\.ai/i },
+          { name: 'Microsoft Copilot', pattern: /copilot\.microsoft\.com|bing\.com\/chat/i },
+          { name: 'Google Gemini', pattern: /gemini\.google\.com|bard\.google\.com/i },
+          { name: 'Claude', pattern: /claude\.ai/i },
+          { name: 'Poe', pattern: /poe\.com/i },
+          { name: 'You.com', pattern: /you\.com/i }
+        ];
+        for (var i = 0; i < aiSources.length; i++) {
+          if (aiSources[i].pattern.test(ref)) {
+            gtag('event', 'ai_referral', {
+              ai_source: aiSources[i].name,
+              referrer: ref,
+              page_location: window.location.href
+            });
+            break;
+          }
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -27,6 +59,82 @@
     <meta name="twitter:title" content="Sanskar Man Pradhan — Interactive Portfolio" />
     <meta name="twitter:description" content="Website Support & Content Management — interactive 3D circuit portfolio." />
     <meta name="twitter:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=5" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sanskarmanpradhan.com.np/#website",
+            "url": "https://www.sanskarmanpradhan.com.np/",
+            "name": "Sanskar Man Pradhan",
+            "description": "Interactive portfolio of Sanskar Man Pradhan — website support, content management, and web projects.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.sanskarmanpradhan.com.np/#webpage",
+            "url": "https://www.sanskarmanpradhan.com.np/",
+            "name": "Sanskar Man Pradhan — Website Support & Content Management",
+            "isPartOf": {
+              "@id": "https://www.sanskarmanpradhan.com.np/#website"
+            },
+            "about": {
+              "@id": "https://www.sanskarmanpradhan.com.np/#person"
+            },
+            "mainEntity": {
+              "@id": "https://www.sanskarmanpradhan.com.np/#person"
+            },
+            "description": "Interactive 3D portfolio of Sanskar Man Pradhan — website launches, DNS configuration, business email setup, content updates, backups, and technical support in Lalitpur, Nepal.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.sanskarmanpradhan.com.np/#person",
+            "name": "Sanskar Man Pradhan",
+            "url": "https://www.sanskarmanpradhan.com.np/",
+            "image": "https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan-profile-640.webp",
+            "jobTitle": "Website Support & Content Management",
+            "description": "Helps websites get online, stay accessible, and keep their content clear and up to date. Assists with website launches, DNS configuration, business email setup, content updates, backups, and technical support.",
+            "email": "mailto:pradhansanskar86@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Lalitpur",
+              "addressCountry": "NP"
+            },
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Lalitpur, Nepal"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Longtail e-Media"
+            },
+            "knowsAbout": [
+              "Website support",
+              "Content management",
+              "Website launches",
+              "DNS configuration",
+              "Domain connection",
+              "Business email setup",
+              "Microsoft Outlook configuration",
+              "Webmail setup",
+              "Website backups",
+              "Technical troubleshooting",
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "WordPress"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/sanskar-pradhan-246622282/",
+              "https://github.com/Sanskarpra07",
+              "https://www.instagram.com/theofficial_sanskar/"
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="styles.css?v=20261224g" />
   </head>
   <body>
@@ -102,10 +210,12 @@
         <span class="toggle-box" aria-hidden="true"></span>
         <span>SOUND EFFECTS</span>
       </button>
+      <!-- Light mode toggle commented out for now.
       <button type="button" class="hud-toggle" id="toggle-theme" aria-pressed="false">
         <span class="toggle-box" aria-hidden="true"></span>
         <span id="theme-label">LIGHT MODE</span>
       </button>
+      -->
     </aside>
 
     <footer class="hud hud-bottom-center">
