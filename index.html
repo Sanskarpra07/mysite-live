@@ -100,7 +100,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.min.css?v=20261225j" />
+    <link rel="stylesheet" href="styles.min.css?v=20261225l" />
   </head>
   <body>
     <a class="skip-link" href="#mobile-nav">Skip to navigation</a>
@@ -221,8 +221,22 @@
       <div class="panel-body" id="panel-body"></div>
     </aside>
 
+    <!-- Launch sequence checklist toast -->
+    <div class="launch-seq" id="launch-seq" role="status" aria-live="polite" hidden>
+      <div class="launch-seq-head"><span>Pre-flight check</span><span id="launch-seq-count">0/5</span></div>
+      <ul class="launch-seq-list" id="launch-seq-list">
+        <li class="launch-seq-item"><span class="launch-seq-dot" aria-hidden="true"></span><span>Domain</span></li>
+        <li class="launch-seq-item"><span class="launch-seq-dot" aria-hidden="true"></span><span>DNS</span></li>
+        <li class="launch-seq-item"><span class="launch-seq-dot" aria-hidden="true"></span><span>SSL</span></li>
+        <li class="launch-seq-item"><span class="launch-seq-dot" aria-hidden="true"></span><span>Email</span></li>
+        <li class="launch-seq-item"><span class="launch-seq-dot" aria-hidden="true"></span><span>Live</span></li>
+      </ul>
+      <p class="launch-seq-status" id="launch-seq-status"></p>
+    </div>
+
     <script src="assets/vendor/three.min.js" defer></script>
-    <script src="js/bundle.min.js?v=20261225j" defer></script>
+    <script src="js/bundle.min.js?v=20261225l" defer></script>
+    <script src="js/interactive.js?v=20261225l" defer></script>
     <script>
       document.addEventListener('DOMContentLoaded', function () {
         var workBtn = document.getElementById('btn-hero-work');
@@ -230,6 +244,48 @@
           workBtn.addEventListener('click', function () {
             document.dispatchEvent(new KeyboardEvent('keydown', { key: '4', code: 'Digit4', bubbles: true }));
           });
+        }
+        var seqEl = document.getElementById('launch-seq');
+        var seqRunning = false;
+        var seqTimers = [];
+        function runLaunchSeq() {
+          if (!seqEl || seqRunning) return;
+          seqRunning = true;
+          seqTimers.forEach(clearTimeout); seqTimers = [];
+          var items = seqEl.querySelectorAll('.launch-seq-item');
+          var countEl = document.getElementById('launch-seq-count');
+          var statusEl = document.getElementById('launch-seq-status');
+          items.forEach(function (li) { li.classList.remove('is-done'); li.querySelector('.launch-seq-dot').textContent = ''; });
+          if (countEl) countEl.textContent = '0/' + items.length;
+          if (statusEl) statusEl.textContent = 'Checking launch readiness\u2026';
+          seqEl.hidden = false;
+          requestAnimationFrame(function () { seqEl.classList.add('is-show'); });
+          items.forEach(function (li, i) {
+            seqTimers.push(setTimeout(function () {
+              li.classList.add('is-done');
+              li.querySelector('.launch-seq-dot').textContent = '\u2713';
+              if (countEl) countEl.textContent = (i + 1) + '/' + items.length;
+              if (i === items.length - 1) {
+                if (statusEl) statusEl.textContent = 'All clear — liftoff!';
+                if (typeof window.__launchRocketSequence === 'function') window.__launchRocketSequence();
+                seqTimers.push(setTimeout(function () {
+                  seqEl.classList.remove('is-show');
+                  seqTimers.push(setTimeout(function () { seqEl.hidden = true; seqRunning = false; }, 320));
+                }, 1700));
+              }
+            }, 380 * (i + 1)));
+          });
+        }
+        window.__runLaunchChecklist = runLaunchSeq;
+        var panel = document.getElementById('panel');
+        var pTitle = document.getElementById('panel-title');
+        var wasLaunchOpen = false;
+        if (panel && pTitle) {
+          new MutationObserver(function () {
+            var isLaunch = panel.classList.contains('is-open') && pTitle.textContent.trim() === 'Website Launch';
+            if (isLaunch && !wasLaunchOpen) runLaunchSeq();
+            wasLaunchOpen = isLaunch;
+          }).observe(panel, { attributes: true, attributeFilter: ['class'] });
         }
       });
     </script>
