@@ -9,11 +9,11 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#fffaf5" id="meta-theme-color" />
     <link rel="canonical" href="https://www.sanskarmanpradhan.com.np/" />
-    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=6" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png?v=6" />
-    <link rel="icon" href="assets/icons/favicon.ico?v=6" sizes="48x48" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=6" />
-    <link rel="manifest" href="site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=7" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png?v=7" />
+    <link rel="icon" href="assets/icons/favicon.ico?v=7" sizes="48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=7" />
+    <link rel="manifest" href="site.webmanifest?v=7" />
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
     <script>
@@ -54,11 +54,16 @@
     <meta property="og:title" content="Sanskar Man Pradhan — Website Support & Content Management" />
     <meta property="og:description" content="Website launches, DNS/domain connection, business email setup, content updates, backups, and technical support." />
     <meta property="og:url" content="https://www.sanskarmanpradhan.com.np/" />
-    <meta property="og:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=5" />
+    <meta property="og:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=7" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sanskar Man Pradhan — Interactive 3D Website Support Desk portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sanskar Man Pradhan — Website Support & Content Management" />
     <meta name="twitter:description" content="Website launches, DNS/domain connection, business email setup, content updates, backups, and technical support." />
-    <meta name="twitter:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=5" />
+    <meta name="twitter:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=7" />
+    <meta name="twitter:image:alt" content="Sanskar Man Pradhan — Interactive 3D Website Support Desk portfolio" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -100,7 +105,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="styles.min.css?v=20261226a" />
+    <link rel="stylesheet" href="styles.min.css?v=20261226f" />
   </head>
   <body>
     <a class="skip-link" href="#mobile-nav">Skip to navigation</a>
@@ -109,7 +114,7 @@
     <div class="site-loader" id="site-loader" role="status" aria-live="polite">
       <div class="loader-card">
         <div class="loader-emblem" aria-hidden="true">
-          <img src="assets/icons/favicon.svg?v=6" alt="" width="56" height="56" />
+          <img src="assets/icons/favicon.svg?v=7" alt="" width="56" height="56" />
         </div>
         <p class="loader-kicker">Website Support &amp; Content Management</p>
         <p class="loader-name">Sanskar Man Pradhan</p>
@@ -163,6 +168,14 @@
       <div class="scene-hint" id="scene-hint" aria-hidden="true">
         <span class="hint-desktop">Click an object to explore · Ring the bell · Drag to look around</span>
         <span class="hint-touch">Tap a station below or drag the desk</span>
+      </div>
+
+      <div class="view-switcher" id="view-switcher" role="group" aria-label="Camera views around the studio">
+        <button type="button" class="view-btn is-active" data-view="desk" title="Default desk view">Desk</button>
+        <button type="button" class="view-btn" data-view="overview" title="Elevated overview">Overview</button>
+        <button type="button" class="view-btn" data-view="window" title="View toward Patan &amp; the Himalayas">Valley</button>
+        <button type="button" class="view-btn" data-view="room" title="Back &amp; side studio view">Studio</button>
+        <button type="button" class="view-btn" data-view="orbit" title="Auto-orbit around surroundings" aria-pressed="false">Orbit</button>
       </div>
 
       <div class="webgl-fallback" id="webgl-fallback" hidden>
@@ -235,8 +248,8 @@
     </div>
 
     <script src="assets/vendor/three.min.js" defer></script>
-    <script src="js/bundle.min.js?v=20261225o" defer></script>
-    <script src="js/interactive.js?v=20261225o" defer></script>
+    <script src="js/bundle.min.js?v=20261226f" defer></script>
+    <script src="js/interactive.js?v=20261226f" defer></script>
     <script>
       document.addEventListener('DOMContentLoaded', function () {
         var workBtn = document.getElementById('btn-hero-work');

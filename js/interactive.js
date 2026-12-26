@@ -413,6 +413,9 @@
     }
     document.body.appendChild(fx);
     requestAnimationFrame(function () { fx.classList.add('is-active'); });
+    if (typeof window.__sceneTriggerStationFx === 'function') {
+      window.__sceneTriggerStationFx(type);
+    }
     setTimeout(function () {
       fx.classList.remove('is-active');
       setTimeout(function () { if (fx.parentNode) fx.remove(); }, 220);
@@ -445,6 +448,9 @@
         document.body.appendChild(lamp);
       }
       lamp.classList.toggle('is-on', isLampOn);
+      if (typeof window.__setScenePhase === 'function') {
+        window.__setScenePhase(phase);
+      }
     }
     applyNptPhase();
     setInterval(applyNptPhase, 60000);
