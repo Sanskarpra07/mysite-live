@@ -19,11 +19,13 @@ A personal portfolio website for **Sanskar Man Pradhan** (Lalitpur, Nepal), pres
 - **Station labels/pills** in the scene and a **mobile quick-nav** for touch devices.
 - **Animated/detail panel** that opens per station with previous/next navigation and close action.
 - **Station exploration tracking** with a `0/6 explored` progress pill and a **6/6 reward card** (thank-you note + CV download + contact action).
-- **WebGL fallback**: if 3D is unavailable, a clean service grid is shown so content remains accessible.
+- **Clickable notebook & bell** on the desk as secondary props (they do not affect the `0/6 explored` station progress). Clicking the notebook lifts its cover and wiggles the pen, then opens the **Guestbook & Desk Notes** panel.
+- **Guestbook / desk notes**: short desk notes from Sanskar plus a visitor note form saved in browser `localStorage` (up to 12 notes, with remove/clear controls). Any note can be pre-filled into the contact form via **Send to Sanskar**.
+- **WebGL fallback**: if 3D is unavailable, a clean service grid (with a notebook button) is shown so content remains accessible.
 
 ### Navigation & Controls
-- Click/tap desk objects or station pills to open details.
-- Keyboard shortcuts: `1–6` jump to stations, `←` / `→` cycle panels, `Esc` closes the panel.
+- Click/tap desk objects or station pills to open details; ring the bell for a greeting or click the notebook to sign the guestbook.
+- Keyboard shortcuts: `1–6` jump to stations, `N` opens the notebook guestbook, `←` / `→` cycle panels, `Esc` closes the panel.
 - Top bar actions: home/brand reset, “Let’s talk” contact CTA, and reset view.
 - Intro hero card with CTAs: **Explore how I can help** and **See my work**.
 
@@ -65,7 +67,7 @@ A personal portfolio website for **Sanskar Man Pradhan** (Lalitpur, Nepal), pres
 - **JSON-LD structured data** (`WebPage` + `ProfilePage`/`Person`).
 - `robots.txt`, `sitemap.xml` (includes image metadata), and `ads.txt`.
 - Google Analytics (`gtag`, GA4 ID: `G-1VE7BB62MY`).
-- Event tracking for outbound links, mailto clicks, CV downloads, email copy, contact form submissions/errors, and AI-referral UTM detection.
+- Event tracking for outbound links, mailto clicks, CV downloads, email copy, guestbook signs, contact form submissions/errors, and AI-referral UTM detection.
 
 ### PWA / Site Assets
 - Web app manifest (`site.webmanifest`) with standalone display settings and icons.
