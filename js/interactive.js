@@ -1,4 +1,4 @@
-/* Interactive desk widgets: Bell greeting, Email preview, Toolbox fixer, Projects before/after sliders, Phone chat flow */
+/* Interactive desk widgets: Bell greeting, Tabbed panel demos, Launch replay, and Unified Contact flow */
 (function () {
   'use strict';
 
@@ -44,7 +44,7 @@
     box.innerHTML =
       '<div class="ix-head">' +
         '<span class="ix-title">Try your business email</span>' +
-        '<span class="ix-badge">Example</span>' +
+        '<span class="ix-badge">Interactive</span>' +
       '</div>' +
       '<label class="ix-label" for="ix-biz-input">Your business or hotel name</label>' +
       '<input id="ix-biz-input" class="field-input ix-input" type="text" placeholder="e.g. Himalaya Lodge" autocomplete="off" />' +
@@ -53,7 +53,7 @@
         '<div class="ix-email-row"><span class="ix-email-tag">Bookings</span><code class="ix-addr" data-prefix="bookings">bookings@theirhotel.com</code></div>' +
         '<div class="ix-email-row"><span class="ix-email-tag">Support</span><code class="ix-addr" data-prefix="support">support@theirhotel.com</code></div>' +
       '</div>' +
-      '<p class="ix-note">Example preview only — I set up real accounts on your domain in Outlook or webmail.</p>';
+      '<p class="ix-note">Preview only — I set up real accounts on your domain in Outlook or webmail.</p>';
 
     var input = box.querySelector('#ix-biz-input');
     var addrs = box.querySelectorAll('.ix-addr');
@@ -130,7 +130,7 @@
     return box;
   }
 
-  /* ── 4. Projects: Fanned Cards with Before / After Sliders ── */
+  /* ── 4. Projects: Before / After Sliders ── */
   function buildBeforeAfterDeck() {
     var box = document.createElement('section');
     box.className = 'ix-card ix-deck';
@@ -139,15 +139,33 @@
         title: 'Hotel Homepage Refresh',
         beforeLabel: 'Before',
         afterLabel: 'After',
-        beforeHTML: '<div class="ba-mock ba-bad"><div class="ba-bad-nav">home | ROOMS | ??? | click</div><div class="ba-bad-hero">WELCOME TO HOTEL<br><small>best price call now!!!</small></div><div class="ba-bad-btn">Broken Link</div></div>',
-        afterHTML: '<div class="ba-mock ba-good"><div class="ba-good-nav"><b>Vista Stay</b><span>Rooms &middot; Book</span></div><div class="ba-good-hero">Calm stays in Lalitpur<br><small>Direct booking &middot; Fast mobile load</small></div><div class="ba-good-btn">Book Direct &rarr;</div></div>'
+        beforeHTML:
+          '<div class="ba-mock ba-bad">' +
+            '<div class="ba-bad-nav">home | rooms | ???</div>' +
+            '<div class="ba-bad-hero">HOTEL SITE<br><small>call now!!!</small></div>' +
+            '<div class="ba-bad-btn">Broken link</div>' +
+          '</div>',
+        afterHTML:
+          '<div class="ba-mock ba-good">' +
+            '<div class="ba-good-nav"><b>Vista Stay</b></div>' +
+            '<div class="ba-good-hero">Calm stays<br><small>Fast mobile booking</small></div>' +
+            '<div class="ba-good-btn">Book Direct &rarr;</div>' +
+          '</div>'
       },
       {
         title: 'Mobile Layout Fix',
         beforeLabel: 'Before',
         afterLabel: 'After',
-        beforeHTML: '<div class="ba-mock ba-bad ba-mob"><div class="ba-bad-hero">TEXTCUTOFFONSMALLSCREENS</div><div class="ba-bad-box">Image missing</div></div>',
-        afterHTML: '<div class="ba-mock ba-good ba-mob"><div class="ba-good-hero">Crisp mobile cards<br><small>Readable on every phone</small></div><div class="ba-good-box">Photo &amp; CTA aligned &#10003;</div></div>'
+        beforeHTML:
+          '<div class="ba-mock ba-bad ba-mob">' +
+            '<div class="ba-bad-hero">TEXTCUTOFF<br><small>tiny buttons</small></div>' +
+            '<div class="ba-bad-box">Missing photo</div>' +
+          '</div>',
+        afterHTML:
+          '<div class="ba-mock ba-good ba-mob">' +
+            '<div class="ba-good-hero">Crisp cards<br><small>Readable on mobile</small></div>' +
+            '<div class="ba-good-box">Aligned &#10003;</div>' +
+          '</div>'
       }
     ];
 
@@ -187,93 +205,171 @@
     return box;
   }
 
-  /* ── 5. Phone: Chat-Style Contact Flow ── */
-  function buildChatContact() {
+  /* ── 5. Phone: Unified Quick Topic Selector + Form Sync ── */
+  function mountContactQuickSelect(body) {
+    var form = body.querySelector('#contact-form');
+    var select = form ? form.querySelector('select[name="subject"]') : null;
+    var messageInput = form ? form.querySelector('textarea[name="message"]') : null;
+
+    var topics = [
+      { label: 'Website launch', formValue: 'Website launch / DNS', topic: 'Website launch & DNS' },
+      { label: 'Business email', formValue: 'Business email setup', topic: 'Business email setup' },
+      { label: 'Fix / update site', formValue: 'Content update / website care', topic: 'Website fix or update' },
+      { label: 'Hotel website', formValue: 'Something else', topic: 'Hotel website support' },
+      { label: 'Free mini check-up', formValue: 'Content update / website care', topic: 'Free mini check-up (send your website URL for 3 improvement tips)' }
+    ];
+
     var box = document.createElement('section');
     box.className = 'ix-card ix-chat';
     box.innerHTML =
       '<div class="ix-head">' +
-        '<span class="ix-title">Quick chat</span>' +
-        '<span class="ix-badge">Direct reply</span>' +
+        '<span class="ix-title">Quick topic</span>' +
+        '<span class="ix-badge">Pre-fills form</span>' +
       '</div>' +
       '<div class="ix-chat-thread" id="ix-chat-thread">' +
-        '<div class="ix-bubble ix-bubble-bot">Namaste! What do you need help with?</div>' +
+        '<div class="ix-bubble ix-bubble-bot">Namaste! Pick a topic below to pre-fill your message:</div>' +
       '</div>' +
       '<div class="ix-chips" id="ix-chips">' +
-        '<button type="button" class="ix-chip" data-topic="Website launch & DNS">Website launch</button>' +
-        '<button type="button" class="ix-chip" data-topic="Business email setup">Business email</button>' +
-        '<button type="button" class="ix-chip" data-topic="Website fix or update">Fix / update site</button>' +
-        '<button type="button" class="ix-chip" data-topic="Hotel website support">Hotel website</button>' +
+        topics.map(function (t, idx) {
+          return '<button type="button" class="ix-chip" data-idx="' + idx + '">' + t.label + '</button>';
+        }).join('') +
       '</div>' +
-      '<div class="ix-chat-send" id="ix-chat-send" hidden>' +
-        '<input type="text" class="field-input ix-input" id="ix-chat-note" placeholder="Add a short detail (optional)..." />' +
-        '<div class="ix-chat-actions">' +
-          '<a class="btn-primary ix-btn-sm" id="ix-send-email" href="mailto:' + EMAIL_TO + '">Send via Email</a>' +
-          '<a class="btn-secondary ix-btn-sm" id="ix-send-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>' +
-        '</div>' +
-      '</div>';
+      (WHATSAPP_NUMBER
+        ? '<div class="ix-chat-actions" id="ix-chat-wa-wrap" hidden>' +
+            '<a class="btn-secondary ix-btn-sm" id="ix-send-wa" href="https://wa.me/' + WHATSAPP_NUMBER + '" target="_blank" rel="noopener noreferrer">Or message on WhatsApp</a>' +
+          '</div>'
+        : '');
 
     var thread = box.querySelector('#ix-chat-thread');
-    var sendWrap = box.querySelector('#ix-chat-send');
-    var noteInput = box.querySelector('#ix-chat-note');
-    var emailLink = box.querySelector('#ix-send-email');
+    var waWrap = box.querySelector('#ix-chat-wa-wrap');
     var waLink = box.querySelector('#ix-send-wa');
-    var selectedTopic = '';
-
-    function updateLinks() {
-      var extra = noteInput.value.trim();
-      var body = 'Hi Sanskar,\n\nI need help with: ' + selectedTopic + (extra ? '\nDetails: ' + extra : '') + '\n\nThanks!';
-      emailLink.href = 'mailto:' + EMAIL_TO + '?subject=' + encodeURIComponent(selectedTopic) + '&body=' + encodeURIComponent(body);
-      var waBase = WHATSAPP_NUMBER ? 'https://wa.me/' + WHATSAPP_NUMBER : 'https://wa.me/';
-      waLink.href = waBase + '?text=' + encodeURIComponent(body);
-    }
 
     box.querySelectorAll('.ix-chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
-        selectedTopic = chip.getAttribute('data-topic');
+        var item = topics[Number(chip.getAttribute('data-idx'))];
+        if (!item) return;
+
         box.querySelectorAll('.ix-chip').forEach(function (c) { c.classList.remove('is-selected'); });
         chip.classList.add('is-selected');
 
-        var oldUser = thread.querySelector('.ix-bubble-user');
-        if (oldUser) oldUser.remove();
         var oldReply = thread.querySelector('.ix-bubble-reply');
         if (oldReply) oldReply.remove();
 
-        var userMsg = document.createElement('div');
-        userMsg.className = 'ix-bubble ix-bubble-user';
-        userMsg.textContent = selectedTopic;
-        thread.appendChild(userMsg);
-
         var botMsg = document.createElement('div');
         botMsg.className = 'ix-bubble ix-bubble-bot ix-bubble-reply';
-        botMsg.textContent = 'Great! Share a quick detail below and send it on WhatsApp or email.';
+        botMsg.textContent = 'Selected "' + item.label + '" — just add your details in the form below.';
         thread.appendChild(botMsg);
 
-        sendWrap.hidden = false;
-        updateLinks();
+        if (select) {
+          select.value = item.formValue;
+        }
+        if (messageInput && !messageInput.value.trim()) {
+          messageInput.placeholder = 'Tell me a bit about your ' + item.label.toLowerCase() + ' needs...';
+        }
+        if (waWrap && waLink && WHATSAPP_NUMBER) {
+          var bodyText = 'Hi Sanskar,\n\nI need help with: ' + item.topic + '\n\nThanks!';
+          waLink.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(bodyText);
+          waWrap.hidden = false;
+        }
       });
     });
 
-    noteInput.addEventListener('input', updateLinks);
-    return box;
+    // Place Quick Topic right above the contact form so Email/Location cards stay visible first
+    if (form) {
+      body.insertBefore(box, form);
+    } else {
+      body.insertBefore(box, body.firstChild);
+    }
+  }
+
+  /* ── 6. Tabbed Wrapper for Overview + Interactive Demo ── */
+  function mountTabbedDemo(body, overviewLabel, demoLabel, buildWidgetFn) {
+    var existingNodes = Array.prototype.slice.call(body.childNodes);
+
+    var tabBar = document.createElement('div');
+    tabBar.className = 'ix-tabs';
+    tabBar.setAttribute('role', 'tablist');
+    tabBar.innerHTML =
+      '<button type="button" class="ix-tab is-active" role="tab" aria-selected="true" data-tab="overview">' + overviewLabel + '</button>' +
+      '<button type="button" class="ix-tab" role="tab" aria-selected="false" data-tab="demo">' + demoLabel + '</button>';
+
+    var overviewPane = document.createElement('div');
+    overviewPane.className = 'ix-pane is-active';
+    existingNodes.forEach(function (node) {
+      overviewPane.appendChild(node);
+    });
+
+    var demoPane = document.createElement('div');
+    demoPane.className = 'ix-pane';
+    demoPane.hidden = true;
+    demoPane.appendChild(buildWidgetFn());
+
+    body.innerHTML = '';
+    body.appendChild(tabBar);
+    body.appendChild(overviewPane);
+    body.appendChild(demoPane);
+
+    var tabs = tabBar.querySelectorAll('.ix-tab');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('data-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        var showDemo = target === 'demo';
+        overviewPane.hidden = showDemo;
+        overviewPane.classList.toggle('is-active', !showDemo);
+        demoPane.hidden = !showDemo;
+        demoPane.classList.toggle('is-active', showDemo);
+        body.scrollTop = 0;
+      });
+    });
+  }
+
+  /* ── 7. Website Launch: Replay Rocket Button ── */
+  function mountLaunchReplay(body) {
+    var actions = body.querySelector('.panel-actions');
+    if (!actions || actions.querySelector('.ix-replay-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-secondary ix-replay-btn';
+    btn.textContent = 'Replay launch';
+    btn.addEventListener('click', function () {
+      if (typeof window.__runLaunchChecklist === 'function') {
+        window.__runLaunchChecklist();
+      }
+    });
+    actions.appendChild(btn);
   }
 
   /* ── Mount widgets when matching station panel opens ── */
   function injectForTitle(title) {
     var body = document.getElementById('panel-body');
     if (!body) return;
-    var existing = body.querySelector('.ix-card');
-    if (existing) existing.remove();
 
     var t = (title || '').trim();
-    var widget = null;
-    if (t === 'Email Setup') widget = buildEmailPreview();
-    else if (t === 'Content & Care') widget = buildSiteFixer();
-    else if (t === 'Projects') widget = buildBeforeAfterDeck();
-    else if (t === 'Contact') widget = buildChatContact();
-
-    if (widget) {
-      body.insertBefore(widget, body.firstChild);
+    if (typeof window.__triggerStationAnim === 'function') {
+      var animMap = {
+        'Email Setup': 'email',
+        'Content & Care': 'care',
+        'Projects': 'work',
+        'About & Resume': 'about',
+        'Contact': 'contact'
+      };
+      if (animMap[t]) window.__triggerStationAnim(animMap[t]);
+    }
+    if (t === 'Website Launch') {
+      mountLaunchReplay(body);
+    } else if (t === 'Email Setup') {
+      mountTabbedDemo(body, 'Overview & Checklist', 'Try Email Preview', buildEmailPreview);
+    } else if (t === 'Content & Care') {
+      mountTabbedDemo(body, 'Overview & Checklist', 'Try Site Fixer', buildSiteFixer);
+    } else if (t === 'Projects') {
+      mountTabbedDemo(body, 'Projects', 'Before & After', buildBeforeAfterDeck);
+    } else if (t === 'Contact') {
+      mountContactQuickSelect(body);
     }
   }
 
@@ -294,5 +390,135 @@
 
     new MutationObserver(check).observe(panel, { attributes: true, attributeFilter: ['class'] });
     new MutationObserver(check).observe(pTitle, { childList: true, characterData: true, subtree: true });
+
+    initNepalTimeDesk();
+    initLocalTouches();
+    initExploredReward();
   });
+
+  /* ── 1. Service-specific <1s animations (Email envelope, Content & Care toolbox) ── */
+  window.__triggerStationAnim = function (type) {
+    if (type !== 'email' && type !== 'care') return;
+    var existing = document.getElementById('ix-station-fx');
+    if (existing) existing.remove();
+
+    var fx = document.createElement('div');
+    fx.id = 'ix-station-fx';
+    fx.className = 'ix-station-fx ix-fx-' + type;
+    fx.setAttribute('aria-hidden', 'true');
+    if (type === 'email') {
+      fx.innerHTML = '<span class="ix-fx-icon">&#9993;</span><span class="ix-fx-label">Sending&hellip;</span>';
+    } else {
+      fx.innerHTML = '<span class="ix-fx-icon">&#129520;</span><span class="ix-fx-label">Toolbox ready</span>';
+    }
+    document.body.appendChild(fx);
+    requestAnimationFrame(function () { fx.classList.add('is-active'); });
+    setTimeout(function () {
+      fx.classList.remove('is-active');
+      setTimeout(function () { if (fx.parentNode) fx.remove(); }, 220);
+    }, 750);
+  };
+
+  /* ── 2. Match desk lighting to Nepal Time (NPT, UTC+5:45) ── */
+  function initNepalTimeDesk() {
+    function applyNptPhase() {
+      var now = new Date();
+      var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      var npt = new Date(utcMs + 345 * 60000); // +5h 45m
+      var h = npt.getHours() + npt.getMinutes() / 60;
+      var phase = 'day';
+      if (h >= 5.5 && h < 9.5) phase = 'morning';
+      else if (h >= 9.5 && h < 17.5) phase = 'day';
+      else if (h >= 17.5 && h < 20.5) phase = 'evening';
+      else phase = 'night';
+
+      document.body.setAttribute('data-npt-phase', phase);
+      var isLampOn = phase === 'evening' || phase === 'night';
+      document.body.classList.toggle('npt-lamp-on', isLampOn);
+
+      var lamp = document.getElementById('npt-desk-lamp');
+      if (!lamp) {
+        lamp = document.createElement('div');
+        lamp.id = 'npt-desk-lamp';
+        lamp.className = 'npt-desk-lamp';
+        lamp.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(lamp);
+      }
+      lamp.classList.toggle('is-on', isLampOn);
+    }
+    applyNptPhase();
+    setInterval(applyNptPhase, 60000);
+  }
+
+  /* ── 3. Local Lalitpur touches (Patan silhouette, prayer flags, Dashain/Tihar) ── */
+  function initLocalTouches() {
+    var wrap = document.getElementById('scene-wrap');
+    if (!wrap || document.getElementById('lalitpur-touch')) return;
+
+    var now = new Date();
+    var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    var npt = new Date(utcMs + 345 * 60000);
+    var month = npt.getMonth() + 1; // 1-12
+    var isFestival = month === 10 || month === 11; // Dashain / Tihar season
+
+    var el = document.createElement('div');
+    el.id = 'lalitpur-touch';
+    el.className = 'lalitpur-touch' + (isFestival ? ' is-festival' : '');
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML =
+      '<svg class="prayer-flags-svg" viewBox="0 0 220 44" width="220" height="44" fill="none">' +
+        '<path d="M4 6 Q110 34 216 6" stroke="rgba(36,50,61,0.22)" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<polygon points="24,12 40,15 30,29" fill="#2563eb" opacity="0.72"/>' +
+        '<polygon points="56,18 72,20 63,34" fill="#f8fafc" stroke="rgba(36,50,61,0.18)" stroke-width="0.8"/>' +
+        '<polygon points="90,22 106,23 98,37" fill="#dc2626" opacity="0.72"/>' +
+        '<polygon points="124,22 140,21 132,35" fill="#16a34a" opacity="0.72"/>' +
+        '<polygon points="158,18 174,16 167,30" fill="#eab308" opacity="0.75"/>' +
+        '<polygon points="188,12 204,9 197,23" fill="#2563eb" opacity="0.72"/>' +
+      '</svg>' +
+      '<svg class="patan-silhouette" viewBox="0 0 120 72" width="180" height="108" fill="currentColor">' +
+        '<path d="M10 68h100v4H10zM24 60h72v8H24zM32 48h56v12H32zM40 35h40v13H40zM48 23h24v12H48zM54 13h12v10H54zM58 4h4v9h-4zM56 2h8v2h-8z"/>' +
+      '</svg>' +
+      (isFestival ? '<span class="festival-badge" title="Dashain &amp; Tihar greetings from Lalitpur">&#129684; Shubha Dashain &amp; Tihar</span>' : '');
+    wrap.appendChild(el);
+  }
+
+  /* ── 4. Reward 6/6 explored: Thank-you note + CV download + Contact ── */
+  function initExploredReward() {
+    var pill = document.getElementById('explored-pill');
+    if (!pill) return;
+    var shown = false;
+
+    function checkSix() {
+      if (shown) return;
+      if ((pill.textContent || '').trim().indexOf('6/6') === 0) {
+        shown = true;
+        var card = document.createElement('div');
+        card.id = 'reward-6-6';
+        card.className = 'reward-6-6';
+        card.setAttribute('role', 'status');
+        card.innerHTML =
+          '<button type="button" class="reward-close" aria-label="Dismiss">&times;</button>' +
+          '<p class="reward-kicker">6/6 Stations Explored</p>' +
+          '<p class="reward-msg">Thanks for exploring my desk! Grab my CV or send a quick message.</p>' +
+          '<div class="reward-actions">' +
+            '<a class="btn-primary" href="assets/Sanskar-Man-Pradhan-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>' +
+            '<button type="button" class="btn-secondary" id="reward-contact-btn">Contact me</button>' +
+          '</div>';
+        document.body.appendChild(card);
+        requestAnimationFrame(function () { card.classList.add('is-show'); });
+        card.querySelector('.reward-close').addEventListener('click', function () {
+          card.classList.remove('is-show');
+          setTimeout(function () { if (card.parentNode) card.remove(); }, 260);
+        });
+        card.querySelector('#reward-contact-btn').addEventListener('click', function () {
+          card.classList.remove('is-show');
+          var topContact = document.getElementById('btn-top-contact');
+          if (topContact) topContact.click();
+        });
+      }
+    }
+
+    new MutationObserver(checkSix).observe(pill, { childList: true, characterData: true, subtree: true });
+    checkSix();
+  }
 })();
