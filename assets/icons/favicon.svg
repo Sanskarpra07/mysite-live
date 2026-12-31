@@ -1,26 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#25a484"/>
-      <stop offset="100%" stop-color="#17725b"/>
+    <linearGradient id="obs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f232b"/>
+      <stop offset="100%" stop-color="#0c0d10"/>
     </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ff8a6d"/>
-      <stop offset="100%" stop-color="#df5d45"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e1c39f"/>
+      <stop offset="55%" stop-color="#c49a6c"/>
+      <stop offset="100%" stop-color="#8c643c"/>
     </linearGradient>
   </defs>
-  <!-- Warm editorial cream frame -->
-  <rect width="64" height="64" rx="16" fill="#fffaf5"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#e4d6c2" stroke-width="2"/>
-  <!-- Deep teal badge -->
-  <rect x="6.5" y="6.5" width="51" height="51" rx="12.5" fill="url(#bg)"/>
-  <rect x="7.5" y="7.5" width="49" height="49" rx="11.5" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
-  <!-- Crisp geometric S monogram -->
-  <path d="M40.5 22.5H26.5C23.8 22.5 21.8 24.3 21.8 26.8V28.4C21.8 30.8 23.7 32.2 26.5 32.4L37.5 33.1C40.3 33.3 42.2 34.8 42.2 37.2V38.8C42.2 41.3 40.2 43 37.5 43H23.5" fill="none" stroke="#fffaf5" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Subtle warm coral beacon dot -->
-  <circle cx="48.5" cy="15.5" r="5.2" fill="url(#coral)" stroke="#fffaf5" stroke-width="2.2"/>
+  <!-- Editorial obsidian badge -->
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#obs)"/>
+  <!-- Refined champagne-gold inner ring -->
+  <rect x="5" y="5" width="54" height="54" rx="15" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.85"/>
+  <!-- Classic italic serif S monogram -->
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="38" fill="#f5f2ec">S</text>
+  <!-- Signature brass diamond accent -->
+  <circle cx="48.5" cy="15.5" r="3.4" fill="url(#gold)"/>
 </svg>

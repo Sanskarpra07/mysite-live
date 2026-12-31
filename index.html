@@ -2,35 +2,845 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sanskar Man Pradhan</title>
-    <meta name="description" content="Portfolio of Sanskar Man Pradhan." />
-    <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=7" />
-    <style>
-      :root { color-scheme: light; --bg:#fffaf5; --ink:#2b2b28; --muted:#6f6a63; --line:#e8ddd0; --accent:#6f8f7a; }
-      *{box-sizing:border-box} body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px;background:radial-gradient(900px 500px at 20% 10%,#f3e7d8,transparent),var(--bg);font:16px/1.6 "DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-      main{max-width:720px;width:100%;padding:40px 32px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(43,43,40,.05)}
-      .kicker{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
-      h1{margin:0 0 10px;font:600 clamp(32px,6vw,52px)/1.1 Georgia,"Times New Roman",serif}
-      p{margin:0 0 18px;color:var(--muted);max-width:56ch}
-      .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-      a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--ink);background:#fff}
-      a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-      a:hover{transform:translateY(-1px)}
-      .note{margin-top:24px;font-size:13px;color:#8a837a}
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sanskar Man Pradhan — Website Support &amp; Digital Stewardship</title>
+    <meta name="description" content="Sanskar Man Pradhan brings calm precision to website launches, DNS architecture, business email setup, and ongoing content management. Based in Lalitpur, Nepal." />
+    <meta name="author" content="Sanskar Man Pradhan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0e1014" />
+    <link rel="canonical" href="https://www.sanskarmanpradhan.com.np/" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=8" />
+    <link rel="shortcut icon" href="assets/icons/favicon.svg?v=8" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=8" />
+    <link rel="manifest" href="site.webmanifest?v=8" />
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE7BB62MY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1VE7BB62MY', { send_page_view: true });
+
+      (function () {
+        var ref = document.referrer || '';
+        var aiSources = [
+          { name: 'ChatGPT', pattern: /chatgpt\.com|chat\.openai\.com/i },
+          { name: 'Perplexity', pattern: /perplexity\.ai/i },
+          { name: 'Microsoft Copilot', pattern: /copilot\.microsoft\.com|bing\.com\/chat/i },
+          { name: 'Google Gemini', pattern: /gemini\.google\.com|bard\.google\.com/i },
+          { name: 'Claude', pattern: /claude\.ai/i },
+          { name: 'Poe', pattern: /poe\.com/i },
+          { name: 'You.com', pattern: /you\.com/i }
+        ];
+        for (var i = 0; i < aiSources.length; i++) {
+          if (aiSources[i].pattern.test(ref)) {
+            gtag('event', 'ai_referral', {
+              ai_source: aiSources[i].name,
+              referrer: ref,
+              page_location: window.location.href
+            });
+            break;
+          }
+        }
+      })();
+    </script>
+
+    <!-- Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sanskar Man Pradhan" />
+    <meta property="og:title" content="Sanskar Man Pradhan — Website Support &amp; Digital Stewardship" />
+    <meta property="og:description" content="Thoughtful website launches, domain &amp; DNS setup, business email configuration, and ongoing content care from Lalitpur, Nepal." />
+    <meta property="og:url" content="https://www.sanskarmanpradhan.com.np/" />
+    <meta property="og:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=7" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sanskar Man Pradhan — Portfolio" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sanskar Man Pradhan — Website Support &amp; Digital Stewardship" />
+    <meta name="twitter:description" content="Thoughtful website launches, domain &amp; DNS setup, business email configuration, and ongoing content care from Lalitpur, Nepal." />
+    <meta name="twitter:image" content="https://www.sanskarmanpradhan.com.np/assets/og-cover.jpg?v=7" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://www.sanskarmanpradhan.com.np/#website",
+            "url": "https://www.sanskarmanpradhan.com.np/",
+            "name": "Sanskar Man Pradhan",
+            "description": "Portfolio of Sanskar Man Pradhan — website support, content management, and curated web projects.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.sanskarmanpradhan.com.np/#webpage",
+            "url": "https://www.sanskarmanpradhan.com.np/",
+            "name": "Sanskar Man Pradhan — Website Support & Content Management",
+            "isPartOf": { "@id": "https://www.sanskarmanpradhan.com.np/#website" },
+            "about": { "@id": "https://www.sanskarmanpradhan.com.np/#person" },
+            "mainEntity": { "@id": "https://www.sanskarmanpradhan.com.np/#person" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.sanskarmanpradhan.com.np/#person",
+            "name": "Sanskar Man Pradhan",
+            "url": "https://www.sanskarmanpradhan.com.np/",
+            "image": "https://www.sanskarmanpradhan.com.np/assets/sanskar-man-pradhan-profile-640.webp",
+            "jobTitle": "Website Support & Content Management",
+            "email": "mailto:pradhansanskar86@gmail.com",
+            "address": { "@type": "PostalAddress", "addressLocality": "Lalitpur", "addressCountry": "NP" },
+            "homeLocation": { "@type": "Place", "name": "Lalitpur, Nepal" },
+            "worksFor": { "@type": "Organization", "name": "Longtail e-Media" },
+            "sameAs": [
+              "https://www.linkedin.com/in/sanskar-pradhan-246622282/",
+              "https://github.com/Sanskarpra07",
+              "https://www.instagram.com/theofficial_sanskar/"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="css/portfolio.css?v=5" />
   </head>
   <body>
-    <main>
-      <p class="kicker">Portfolio</p>
-      <h1>Sanskar Man Pradhan</h1>
-      <p>A new 2D portfolio is being built here. The interactive 3D desk version is still available.</p>
-      <div class="actions">
-        <a class="primary" href="/3d-desk/">Open 3D desk portfolio</a>
-        <a href="mailto:pradhansanskar86@gmail.com">Email me</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Sanskar Man Pradhan — Home">
+          <span class="brand-monogram" aria-hidden="true">S</span>
+          <span class="brand-name">Sanskar Man Pradhan</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="#work">Work</a>
+          <a class="nav-link" href="#services">Practice</a>
+          <a class="nav-link" href="#about">Profile</a>
+          <a class="nav-link" href="#contact">Inquire</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="clock-pill" title="Lalitpur, Nepal (UTC+5:45)">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span id="local-time">NPT · --:--</span>
+          </div>
+          <a class="btn btn-subtle btn-sm" href="/3d-desk/" data-track="open_3d_desk" data-track-label="header_3d">3D Desk &#8599;</a>
+          <a class="btn btn-primary btn-sm" href="#contact">Inquire</a>
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 8h16" />
+              <path d="M4 16h16" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <p class="note">Root is now reserved for the new 2D portfolio.</p>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu-links" aria-label="Mobile navigation">
+        <a href="#work">Selected Work</a>
+        <a href="#services">Practice</a>
+        <a href="#about">Profile</a>
+        <a href="#contact">Inquire</a>
+      </nav>
+      <div class="mobile-menu-actions">
+        <a class="btn btn-primary" href="#contact">Start an Inquiry</a>
+        <a class="btn btn-outline" href="/3d-desk/" data-track="open_3d_desk" data-track-label="mobile_3d">Open 3D Desk Portfolio &#8599;</a>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-availability">
+              <span class="dot-live" aria-hidden="true"></span>
+              Lalitpur, Nepal &middot; Accepting select inquiries
+            </p>
+            <h1 class="hero-title">
+              Thoughtful <em>stewardship</em> for the modern web.
+            </h1>
+            <p class="hero-lead">
+              I&rsquo;m Sanskar Man Pradhan—a Website Support &amp; Content Management specialist dedicated to ensuring digital properties launch seamlessly, remain dependable, and present themselves with quiet clarity.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#work">Explore Selected Work</a>
+              <a class="btn btn-outline" href="assets/Sanskar-Man-Pradhan-CV.pdf" target="_blank" rel="noopener noreferrer" data-track="cv_download" data-track-label="hero_cv">Curriculum Vitae</a>
+              <a class="text-link" href="/3d-desk/" data-track="open_3d_desk" data-track-label="hero_3d">Visit 3D Desk &#8599;</a>
+            </div>
+
+            <div class="hero-strip">
+              <div>
+                <p class="hero-stat-label">Current Role</p>
+                <p class="hero-stat-value">Longtail e-Media</p>
+              </div>
+              <div>
+                <p class="hero-stat-label">Academics</p>
+                <p class="hero-stat-value">BCA &middot; Mega College</p>
+              </div>
+              <div>
+                <p class="hero-stat-label">Specialty</p>
+                <p class="hero-stat-value">Launch, DNS &amp; Care</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="portrait-frame">
+            <div class="portrait-card">
+              <img src="assets/sanskar-man-pradhan-profile-640.webp" alt="Portrait of Sanskar Man Pradhan" width="640" height="800" fetchpriority="high" />
+              <figcaption class="portrait-overlay">
+                <div>
+                  <p class="portrait-caption-name">Sanskar Man Pradhan</p>
+                  <p class="portrait-caption-role">Website Support &amp; Content</p>
+                </div>
+                <p class="portrait-coords">27.66&deg; N<br />85.32&deg; E</p>
+              </figcaption>
+            </div>
+            <div class="portrait-float" aria-hidden="true">
+              <span class="dot-live"></span>
+              <div>
+                <p class="portrait-float-label">Response Window</p>
+                <p class="portrait-float-val">Within 1 business day</p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Selected Work (Browser-Framed Showcase Rows) -->
+      <section class="section section-dark" id="work">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-head-copy">
+              <p class="kicker">Selected Work</p>
+              <h2 class="display-title">Featured websites &amp; <em>browser previews</em></h2>
+              <p class="section-lead">Each project is framed in a live browser viewport. Select a frame to visit directly, or inspect notes and architecture details.</p>
+            </div>
+            <a class="text-link" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-track-label="github_projects">Archive on GitHub &#8599;</a>
+          </div>
+
+          <div class="showcase-filters" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn-dark is-active" type="button" data-project-filter="all" aria-pressed="true">All (4)</button>
+            <button class="filter-btn-dark" type="button" data-project-filter="3d" aria-pressed="false">3D &amp; Web</button>
+            <button class="filter-btn-dark" type="button" data-project-filter="ecommerce" aria-pressed="false">E-Commerce</button>
+            <button class="filter-btn-dark" type="button" data-project-filter="systems" aria-pressed="false">Systems</button>
+          </div>
+
+          <div class="showcase-list">
+            <!-- 01 · Interactive 3D Desk Portfolio -->
+            <article class="showcase-row" data-project-cat="3d">
+              <a class="browser-shot" href="/3d-desk/" data-site="sanskarmanpradhan.com.np/3d-desk/" data-track="open_3d_desk" data-track-label="shot_3d" aria-label="Visit Interactive 3D Desk Portfolio">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">sanskarmanpradhan.com.np/3d-desk/</span>
+                  <span class="browser-live"><i class="dot-live"></i> Live</span>
+                </div>
+                <div class="browser-viewport has-live-iframe" data-live-src="/3d-desk/">
+                  <img class="shot-fallback" src="assets/og-cover.jpg?v=7" alt="" loading="lazy" aria-hidden="true" />
+                  <iframe class="live-iframe" title="Live preview of Interactive 3D Desk Portfolio" src="/3d-desk/" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </a>
+              <div class="showcase-about">
+                <p class="showcase-index">01 &middot; 2026 &middot; 3D Experience</p>
+                <h3 class="showcase-title">Interactive 3D Desk Portfolio</h3>
+                <p class="showcase-desc">A tactile, sunlit WebGL workspace built with vanilla Three.js—inviting visitors to navigate services across clickable desk stations, Patan valley views, and a personal guestbook.</p>
+                <div class="project-tags">
+                  <span class="tag-dark">Three.js</span>
+                  <span class="tag-dark">WebGL</span>
+                  <span class="tag-dark">JavaScript</span>
+                  <span class="tag-dark">UI Craft</span>
+                </div>
+                <div class="showcase-actions">
+                  <a class="btn btn-champagne btn-sm" href="/3d-desk/" data-track="open_3d_desk" data-track-label="project_card_3d">Visit /3d-desk/ &#8599;</a>
+                  <a class="btn btn-outline-light btn-sm" href="https://github.com/Sanskarpra07/mysite-live" target="_blank" rel="noopener noreferrer">Source</a>
+                  <button class="text-link" type="button" data-preview="portfolio">Inspect</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 · MegaFoot Shoe Store -->
+            <article class="showcase-row is-reverse" data-project-cat="ecommerce">
+              <a class="browser-shot" href="shoe-store/" data-site="sanskarmanpradhan.com.np/shoe-store/" data-track="outbound_click" data-track-label="shot_shoe_store" aria-label="Visit MegaFoot Shoe Store live demo">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">sanskarmanpradhan.com.np/shoe-store/</span>
+                  <span class="browser-live"><i class="dot-live"></i> Live</span>
+                </div>
+                <div class="browser-viewport has-live-iframe" data-live-src="shoe-store/">
+                  <img class="shot-fallback" src="shoe-store/assets/img/megafoot.jpg" alt="" loading="lazy" aria-hidden="true" />
+                  <iframe class="live-iframe" title="Live preview of MegaFoot Shoe Store" src="shoe-store/" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </a>
+              <div class="showcase-about">
+                <p class="showcase-index">02 &middot; 2025 &middot; E-Commerce</p>
+                <h3 class="showcase-title">MegaFoot Shoe Store</h3>
+                <p class="showcase-desc">A refined footwear retail concept combining intuitive collection filtering with cart and wishlist interactions, order tracking, customer accounts, and an administrative suite.</p>
+                <div class="project-tags">
+                  <span class="tag-dark">PHP</span>
+                  <span class="tag-dark">MySQL</span>
+                  <span class="tag-dark">JavaScript</span>
+                  <span class="tag-dark">Storefront</span>
+                </div>
+                <div class="showcase-actions">
+                  <a class="btn btn-champagne btn-sm" href="shoe-store/" data-track="outbound_click" data-track-label="live_shoe_store">Visit /shoe-store/ &#8599;</a>
+                  <a class="btn btn-outline-light btn-sm" href="https://github.com/Sanskarpra07/shoe_store" target="_blank" rel="noopener noreferrer">Source</a>
+                  <button class="text-link" type="button" data-preview="shoe">Inspect</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 · Medical IMS -->
+            <article class="showcase-row" data-project-cat="systems">
+              <a class="browser-shot" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer" data-site="github.com/Sanskarpra07/Medical-IMS" aria-label="View Medical IMS on GitHub">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">github.com/Sanskarpra07/Medical-IMS</span>
+                </div>
+                <div class="browser-viewport">
+                  <div class="preview-medical" id="tpl-medical-preview">
+                    <div class="ui-frame">
+                      <div class="ui-bar">
+                        <span class="ui-title">MEDICAL IMS · INVENTORY OVERVIEW</span>
+                        <span class="ui-dot-ok">Synced</span>
+                      </div>
+                      <div class="ui-kpis">
+                        <div class="ui-kpi">
+                          <p class="ui-kpi-label">Active SKUs</p>
+                          <p class="ui-kpi-num">1,284</p>
+                        </div>
+                        <div class="ui-kpi">
+                          <p class="ui-kpi-label">Low Stock</p>
+                          <p class="ui-kpi-num">14</p>
+                        </div>
+                        <div class="ui-kpi">
+                          <p class="ui-kpi-label">Movements</p>
+                          <p class="ui-kpi-num">92</p>
+                        </div>
+                      </div>
+                      <div class="ui-rows">
+                        <div class="ui-row"><span>Amoxicillin 500mg</span><span>420 units</span><span class="ui-badge-in">Optimal</span></div>
+                        <div class="ui-row"><span>Paracetamol Syrup</span><span>18 units</span><span class="ui-badge-low">Reorder</span></div>
+                        <div class="ui-row"><span>Surgical Gloves (L)</span><span>310 boxes</span><span class="ui-badge-in">Optimal</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <div class="showcase-about">
+                <p class="showcase-index">03 &middot; 2025 &middot; Web System</p>
+                <h3 class="showcase-title">Medical IMS</h3>
+                <p class="showcase-desc">An operations-first medical inventory management platform engineered for clarity—pairing stock analytics, product categorization, movement audit logs, and secure user access.</p>
+                <div class="project-tags">
+                  <span class="tag-dark">PHP</span>
+                  <span class="tag-dark">MySQL</span>
+                  <span class="tag-dark">Dashboard</span>
+                  <span class="tag-dark">Auth</span>
+                </div>
+                <div class="showcase-actions">
+                  <a class="btn btn-outline-light btn-sm" href="https://github.com/Sanskarpra07/Medical-IMS" target="_blank" rel="noopener noreferrer">View Source &#8599;</a>
+                  <button class="text-link" type="button" data-preview="medical">Inspect</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 · Daura & Co. -->
+            <article class="showcase-row is-reverse" data-project-cat="ecommerce">
+              <a class="browser-shot" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer" data-site="dauraandco.vercel.app" data-track="outbound_click" data-track-label="shot_daura" aria-label="Visit Daura and Co. live site">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-url">dauraandco.vercel.app</span>
+                  <span class="browser-live"><i class="dot-live"></i> Live</span>
+                </div>
+                <div class="browser-viewport has-live-iframe" data-live-src="https://dauraandco.vercel.app">
+                  <div class="preview-daura" id="tpl-daura-preview">
+                    <div class="daura-frame">
+                      <div class="daura-nav">
+                        <span>Collections</span>
+                        <span class="daura-logo">DAURA &amp; CO.</span>
+                        <span>Bag (02)</span>
+                      </div>
+                      <div class="daura-hero">
+                        <div>
+                          <p class="daura-headline">Tailored heritage for modern gentlemen.</p>
+                          <p class="daura-sub">Contemporary Nepali menswear shaped with disciplined silhouettes and natural weaves.</p>
+                          <span class="daura-cta">Explore Edition</span>
+                        </div>
+                        <div class="daura-swatch-card">
+                          <span>Autumn Capsule</span>
+                          <strong>Dhaka &amp; Linen</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <iframe class="live-iframe" title="Live preview of Daura &amp; Co." src="https://dauraandco.vercel.app" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </a>
+              <div class="showcase-about">
+                <p class="showcase-index">04 &middot; 2025 &middot; Brand Flagship</p>
+                <h3 class="showcase-title">Daura &amp; Co.</h3>
+                <p class="showcase-desc">A mobile-first digital flagship for a Nepali menswear label, balancing cultural identity with composed editorial layouts, curated collections, and effortless cart flows.</p>
+                <div class="project-tags">
+                  <span class="tag-dark">HTML</span>
+                  <span class="tag-dark">CSS</span>
+                  <span class="tag-dark">JavaScript</span>
+                  <span class="tag-dark">Bootstrap</span>
+                </div>
+                <div class="showcase-actions">
+                  <a class="btn btn-champagne btn-sm" href="https://dauraandco.vercel.app" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-track-label="live_daura">Visit dauraandco.vercel.app &#8599;</a>
+                  <a class="btn btn-outline-light btn-sm" href="https://github.com/Sanskarpra07/clothes-store" target="_blank" rel="noopener noreferrer">Source</a>
+                  <button class="text-link" type="button" data-preview="daura">Inspect</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services / Practice -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-head-copy">
+              <p class="kicker">Practice</p>
+              <h2 class="display-title">Quiet reliability across <em>every launch</em> and update</h2>
+              <p class="section-lead">Focused technical stewardship designed for teams that value accuracy, clean execution, and calm communication.</p>
+            </div>
+            <a class="text-link" href="#contact">Discuss a requirement &rarr;</a>
+          </div>
+
+          <div class="services-grid">
+            <!-- 01 -->
+            <article class="service-card reveal">
+              <span class="service-num">01</span>
+              <p class="service-kicker">Domain &middot; DNS &middot; Go-Live</p>
+              <h3 class="service-title">Website Launch &amp; DNS</h3>
+              <p class="service-lead">From final staging build to live production domain—every record, certificate, and redirect verified with care.</p>
+              <ul class="service-points">
+                <li>Domain linking and hosting environment alignment</li>
+                <li>DNS record configuration (A, CNAME, TXT, MX)</li>
+                <li>SSL/HTTPS verification and accessibility checks</li>
+                <li>Post-launch desktop and mobile confirmation</li>
+              </ul>
+
+              <div class="checklist-box">
+                <button class="checklist-toggle" type="button" aria-expanded="false">
+                  <span>Go-live readiness checklist</span>
+                  <span class="checklist-meta">
+                    <span class="checklist-count">0/6</span>
+                    <svg class="checklist-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </span>
+                </button>
+                <div class="checklist-panel" hidden>
+                  <ul class="checklist-items">
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Domain connected to production host</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>DNS records propagated &amp; verified</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>HTTPS / SSL certificate active</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Primary pages load cleanly</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Mobile responsiveness confirmed</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Pre-launch backup archived</span></label></li>
+                  </ul>
+                </div>
+                <a class="btn btn-outline btn-sm service-cta" href="#contact" data-select-topic="Website Launch & DNS">Request Launch Support</a>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="service-card reveal">
+              <span class="service-num">02</span>
+              <p class="service-kicker">Outlook &middot; Webmail</p>
+              <h3 class="service-title">Business Email Setup</h3>
+              <p class="service-lead">Dependable domain email configured properly across Outlook and webmail so every message arrives as intended.</p>
+              <ul class="service-points">
+                <li>Microsoft Outlook &amp; webmail provisioning</li>
+                <li>Incoming and outgoing mail server configuration</li>
+                <li>MX, SPF, and DKIM guidance with providers</li>
+                <li>Resolution of login, sync, and delivery issues</li>
+              </ul>
+
+              <div class="checklist-box">
+                <button class="checklist-toggle" type="button" aria-expanded="false">
+                  <span>Email provisioning checklist</span>
+                  <span class="checklist-meta">
+                    <span class="checklist-count">0/5</span>
+                    <svg class="checklist-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </span>
+                </button>
+                <div class="checklist-panel" hidden>
+                  <ul class="checklist-items">
+                    <li class="checklist-item"><label><input type="checkbox" /><span>MX records properly directed</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Outlook &amp; webmail login verified</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Outbound test email delivered</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Inbound test email received</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Deliverability &amp; spam check passed</span></label></li>
+                  </ul>
+                </div>
+                <a class="btn btn-outline btn-sm service-cta" href="#contact" data-select-topic="Business Email Setup">Request Email Setup</a>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="service-card reveal">
+              <span class="service-num">03</span>
+              <p class="service-kicker">Updates &middot; Backups &middot; Care</p>
+              <h3 class="service-title">Content &amp; Site Care</h3>
+              <p class="service-lead">Steady, attentive upkeep that preserves visual polish, keeps information current, and protects your work before changes.</p>
+              <ul class="service-points">
+                <li>Refined text, imagery, and page updates</li>
+                <li>Routine backups ahead of structural edits</li>
+                <li>Front-end troubleshooting and minor fixes</li>
+                <li>Direct coordination with hosting support teams</li>
+              </ul>
+
+              <div class="checklist-box">
+                <button class="checklist-toggle" type="button" aria-expanded="false">
+                  <span>Maintenance review checklist</span>
+                  <span class="checklist-meta">
+                    <span class="checklist-count">0/5</span>
+                    <svg class="checklist-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </span>
+                </button>
+                <div class="checklist-panel" hidden>
+                  <ul class="checklist-items">
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Content edited with accuracy</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Links and actions verified</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Backup saved before updates</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Reported issue resolved &amp; tested</span></label></li>
+                    <li class="checklist-item"><label><input type="checkbox" /><span>Final cross-device review complete</span></label></li>
+                  </ul>
+                </div>
+                <a class="btn btn-outline btn-sm service-cta" href="#contact" data-select-topic="Content Updates & Website Care">Request Site Care</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Profile -->
+      <section class="section section-border-top" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-head-copy">
+              <p class="kicker">Profile</p>
+              <h2 class="display-title">Clarity, precision, and <em>dependable</em> execution</h2>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy reveal">
+              <p class="about-statement">A great website is rarely noticed for its plumbing—only for how <em>effortlessly</em> it works.</p>
+              <p>Based in Lalitpur, Nepal, I support businesses and teams through the practical details that keep a digital presence reliable. Whether preparing a new site for launch, configuring Microsoft Outlook and webmail, or refining live content, I approach every task methodically.</p>
+              <p>When deeper server or infrastructure issues arise, I act as a calm bridge—researching thoroughly with modern tools and coordinating directly with hosting providers until the matter is cleanly resolved.</p>
+            </div>
+
+            <aside class="dossier-card reveal" aria-label="Profile dossier">
+              <h3 class="dossier-title">Curriculum Snapshot</h3>
+              <dl>
+                <div class="dossier-row">
+                  <dt>Discipline</dt>
+                  <dd>Website Support &amp; Content Management</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Practice</dt>
+                  <dd>Longtail e-Media</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Focus</dt>
+                  <dd>Launches, DNS &amp; Business Email</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Education</dt>
+                  <dd>BCA &mdash; Mega College</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Location</dt>
+                  <dd>Lalitpur, Nepal (UTC+5:45)</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Stack</dt>
+                  <dd>HTML, CSS, JS, WordPress, DNS, Outlook</dd>
+                </div>
+              </dl>
+              <div class="dossier-actions">
+                <a class="btn btn-primary btn-sm" href="assets/Sanskar-Man-Pradhan-CV.pdf" target="_blank" rel="noopener noreferrer" data-track="cv_download" data-track-label="about_cv">Download CV (PDF)</a>
+                <a class="btn btn-subtle btn-sm" href="#contact">Inquire</a>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Experience Ledger -->
+          <div class="subsection">
+            <div class="subsection-head reveal">
+              <h3 class="subsection-title">Experience &amp; Education</h3>
+            </div>
+            <div class="timeline-ledger reveal">
+              <article class="ledger-row">
+                <p class="ledger-period">Current</p>
+                <div>
+                  <h4 class="ledger-org">Longtail e-Media</h4>
+                  <p class="ledger-role">Website Support &amp; Content Management</p>
+                </div>
+                <div>
+                  <p class="ledger-desc">Managing website launches, domain and DNS configurations, Outlook and webmail provisioning, content updates, backups, and hosting-provider coordination across live client properties.</p>
+                  <div class="tag-row">
+                    <span class="tag">Website Launches</span>
+                    <span class="tag">DNS &amp; Email</span>
+                    <span class="tag">Content Care</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ledger-row">
+                <p class="ledger-period">Ongoing</p>
+                <div>
+                  <h4 class="ledger-org">Mega College</h4>
+                  <p class="ledger-role">Bachelor of Computer Applications</p>
+                </div>
+                <div>
+                  <p class="ledger-desc">Developing strong academic foundations in web systems, databases, software engineering, and modern frontend craft while applying them directly to live projects.</p>
+                  <div class="tag-row">
+                    <span class="tag">Web Systems</span>
+                    <span class="tag">Databases</span>
+                    <span class="tag">PHP / MySQL</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="ledger-row">
+                <p class="ledger-period">2024 &mdash; 2026</p>
+                <div>
+                  <h4 class="ledger-org">Independent Practice</h4>
+                  <p class="ledger-role">Static Web Design &amp; Content</p>
+                </div>
+                <div>
+                  <p class="ledger-desc">Crafting lightweight portfolios, editorial pages, and storefront concepts defined by restraint, speed, and thoughtful visual hierarchy.</p>
+                  <div class="tag-row">
+                    <span class="tag">HTML / CSS / JS</span>
+                    <span class="tag">Editorial Web</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="subsection">
+            <div class="subsection-head reveal">
+              <h3 class="subsection-title">Capabilities &amp; Tools</h3>
+              <div class="filter-bar" role="group" aria-label="Filter capabilities">
+                <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" type="button" data-filter="Support" aria-pressed="false">Support</button>
+                <button class="filter-btn" type="button" data-filter="Content" aria-pressed="false">Content</button>
+                <button class="filter-btn" type="button" data-filter="Web" aria-pressed="false">Web</button>
+                <button class="filter-btn" type="button" data-filter="cms-design" aria-pressed="false">CMS &amp; Design</button>
+              </div>
+            </div>
+
+            <div class="skills-grid reveal">
+              <div class="skill-card" data-cat="Support">
+                <div class="skill-top"><span class="skill-name">DNS &amp; Domain Connection</span><span class="skill-pct">80%</span></div>
+                <p class="skill-cat">Support</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 80%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Support">
+                <div class="skill-top"><span class="skill-name">Hosting Coordination</span><span class="skill-pct">78%</span></div>
+                <p class="skill-cat">Support</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 78%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Support">
+                <div class="skill-top"><span class="skill-name">Outlook &amp; Webmail Setup</span><span class="skill-pct">82%</span></div>
+                <p class="skill-cat">Support</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 82%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Content">
+                <div class="skill-top"><span class="skill-name">Website Content Updates</span><span class="skill-pct">88%</span></div>
+                <p class="skill-cat">Content</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 88%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Content">
+                <div class="skill-top"><span class="skill-name">Content Writing</span><span class="skill-pct">92%</span></div>
+                <p class="skill-cat">Content</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 92%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Content">
+                <div class="skill-top"><span class="skill-name">SEO Foundations</span><span class="skill-pct">80%</span></div>
+                <p class="skill-cat">Content</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 80%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Web">
+                <div class="skill-top"><span class="skill-name">HTML &amp; CSS</span><span class="skill-pct">90%</span></div>
+                <p class="skill-cat">Web</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Web">
+                <div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-pct">78%</span></div>
+                <p class="skill-cat">Web</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 78%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Web">
+                <div class="skill-top"><span class="skill-name">PHP &amp; MySQL</span><span class="skill-pct">76%</span></div>
+                <p class="skill-cat">Web</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 76%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="CMS">
+                <div class="skill-top"><span class="skill-name">WordPress</span><span class="skill-pct">84%</span></div>
+                <p class="skill-cat">CMS</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 84%"></div></div>
+              </div>
+              <div class="skill-card" data-cat="Design">
+                <div class="skill-top"><span class="skill-name">Figma &amp; Photoshop</span><span class="skill-pct">78%</span></div>
+                <p class="skill-cat">Design</p>
+                <div class="skill-track"><div class="skill-fill" style="width: 78%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section section-border-top" id="contact">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-head-copy">
+              <p class="kicker">Inquire</p>
+              <h2 class="display-title">Let&rsquo;s start a <em>conversation</em></h2>
+              <p class="section-lead">Whether you are preparing a launch, untangling DNS and email, or refining live content, send a brief note below.</p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-panel reveal">
+              <div class="contact-ledger">
+                <div class="contact-item">
+                  <div>
+                    <p class="contact-label">Direct Email</p>
+                    <a class="contact-value" href="mailto:pradhansanskar86@gmail.com" data-track="email_click" data-track-label="contact_mailto">pradhansanskar86@gmail.com</a>
+                  </div>
+                  <button class="btn btn-subtle btn-sm" id="btn-copy-email" type="button">Copy</button>
+                </div>
+                <div class="contact-item">
+                  <div>
+                    <p class="contact-label">Base</p>
+                    <p class="contact-value">Lalitpur, Nepal (UTC+5:45)</p>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div>
+                    <p class="contact-label">Elsewhere</p>
+                    <div class="social-row">
+                      <a class="text-link" href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+                      <a class="text-link" href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                      <a class="text-link" href="https://www.instagram.com/theofficial_sanskar/" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="desk-banner">
+                <div>
+                  <p class="desk-banner-title">Prefer a spatial tour?</p>
+                  <p class="desk-banner-copy">Explore the interactive 3D Desk edition in WebGL.</p>
+                </div>
+                <a class="btn btn-champagne btn-sm" href="/3d-desk/" data-track="open_3d_desk" data-track-label="contact_3d">Open 3D Desk &#8599;</a>
+              </div>
+            </div>
+
+            <div class="form-card reveal">
+              <form id="contact-form" action="https://formspree.io/f/xvzedvlq" method="POST">
+                <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="name" type="text" placeholder="Your full name" required autocomplete="name" />
+                  </div>
+                  <div class="field">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" placeholder="you@domain.com" required autocomplete="email" />
+                  </div>
+                  <div class="field field-full">
+                    <label for="contact-topic">Subject</label>
+                    <select id="contact-topic" name="topic">
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Website Launch & DNS">Website Launch &amp; DNS</option>
+                      <option value="Business Email Setup">Business Email Setup</option>
+                      <option value="Content Updates & Website Care">Content Updates &amp; Website Care</option>
+                      <option value="Web Project / Collaboration">Web Project / Collaboration</option>
+                    </select>
+                  </div>
+                  <div class="field field-full">
+                    <label for="contact-message">Brief</label>
+                    <textarea id="contact-message" name="message" placeholder="Share a few words about your website, timeline, or question..." required></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <span class="form-note">Typically responds within 1 business day.</span>
+                  <button class="btn btn-primary" id="contact-submit" type="submit">Send Inquiry</button>
+                </div>
+                <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          <span class="footer-brand">Sanskar Man Pradhan</span>
+          &copy; <span id="year">2026</span> &middot; Lalitpur, Nepal
+        </p>
+        <div class="footer-links">
+          <a href="#work">Work</a>
+          <a href="#services">Practice</a>
+          <a href="#about">Profile</a>
+          <a href="/3d-desk/" data-track="open_3d_desk" data-track-label="footer_3d">3D Desk &#8599;</a>
+          <a href="https://www.linkedin.com/in/sanskar-pradhan-246622282/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Sanskarpra07" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Quick Preview Modal -->
+    <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div>
+            <p class="modal-kicker" id="modal-kicker">Project</p>
+            <h3 class="modal-title" id="modal-title">Title</h3>
+          </div>
+          <button class="modal-close" id="modal-close" type="button" aria-label="Close preview">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-preview">
+          <div class="modal-preview-frame" id="modal-preview-frame"></div>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc" id="modal-desc"></p>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+          <div class="modal-actions" id="modal-actions"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/portfolio.js?v=4" defer></script>
   </body>
 </html>
